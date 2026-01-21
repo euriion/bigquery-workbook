@@ -1,0 +1,4785 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    
+<!-- 웹폰트 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google Sans (영문용) + Noto Sans KR (한글용) + Noto Serif (Serif 영문용) - Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<!-- 리디바탕 (Serif용) - 눈누 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/RIDIBatang/RIDIBatang.css" type="text/css"/>
+<!-- Cascadia Code (코드용) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@4.2.1/index.css" type="text/css"/>
+
+
+<meta charset="UTF-8">
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"><title>빅쿼리 ML · BigQuery Workbook</title><meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="description" content="BigQuery 기능에 대한 종합 문서 및 실습 예제">
+
+<meta name="generator" content="Jekyll (using jekyll-chapterbook theme)"><meta name="author" content="Seonghak Hong"><link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/style.css">
+<link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-fontsettings/website.css"><!--
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/search.css">
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.css">
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/rouge/colorful.css">
+  --><link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/custom.css">
+<link rel="stylesheet" href="/bigquery-workbook/assets/chapterbook/chapterbook.css">
+
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<!--
+<link
+  rel="apple-touch-icon-precomposed"
+  sizes="152x152"
+  href="/bigquery-workbook/assets/gitbook/images/apple-touch-icon-precomposed-152.png">
+-->
+
+
+
+
+
+
+<script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']]
+    },
+    svg: {
+      fontCache: 'global'
+    }
+  };
+</script>
+
+    
+      
+        <link rel="prev" href="/bigquery-workbook/chapters/050-ml/000-index.html" />
+      
+
+      
+        <link rel="next" href="/bigquery-workbook/chapters/060-governance/000-index.html" />
+      
+    
+
+  </head>
+  <body>
+    <div class="book">
+      
+  <div class="book-summary">
+    <nav role="navigation">
+      <div class="google-colors">
+        <span class="blue"></span>
+        <span class="red"></span>
+        <span class="yellow"></span>
+        <span class="green"></span>
+      </div>
+      <ul class="summary chapter-summary">
+
+        
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="/bigquery-workbook/index.html" class="">Home</a>
+            </li>
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="https://github.com/mz-seonghak/bigquery-workbook" class="">GitHub</a>
+            </li>
+          
+          <li class="divider"></li>
+        
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/contents.html">
+              
+              목차
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/010-core/000-index.html">
+              
+              Part 1: Core
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/010-slot.html">
+              
+                1.
+              
+              빅쿼리 슬롯
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/020-partition.html">
+              
+                2.
+              
+              빅쿼리 파티션
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/025-partition-timezone.html">
+              
+                3.
+              
+              빅쿼리 파티션 타임존
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/030-cluster.html">
+              
+                4.
+              
+              빅쿼리 클러스터
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/040-view.html">
+              
+                5.
+              
+              빅쿼리 뷰
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/050-materialized-view.html">
+              
+                6.
+              
+              빅쿼리 Materialized View
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/055-materialized-view-history.html">
+              
+                7.
+              
+              Materialized View 히스토리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/020-performance/000-index.html">
+              
+              Part 2: Performance
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/010-advanced-optimization.html">
+              
+                8.
+              
+              성능 최적화 고급
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/020-scan-cost-optimization.html">
+              
+                9.
+              
+              스캔 비용 최적화
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/030-scan-cost-caution.html">
+              
+                10.
+              
+              스캔 비용 주의사항
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/030-data/000-index.html">
+              
+              Part 3: Data
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/010-streaming.html">
+              
+                11.
+              
+              빅쿼리 스트리밍
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/020-external-table.html">
+              
+                12.
+              
+              빅쿼리 익스터널 테이블
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/030-json.html">
+              
+                13.
+              
+              빅쿼리 JSON 처리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/040-array-struct.html">
+              
+                14.
+              
+              빅쿼리 배열과 구조체
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/040-sql/000-index.html">
+              
+              Part 4: Sql
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/010-cte.html">
+              
+                15.
+              
+              빅쿼리 CTE
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/020-window-function.html">
+              
+                16.
+              
+              빅쿼리 윈도우 함수
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/030-geospatial.html">
+              
+                17.
+              
+              빅쿼리 지리공간 함수
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/040-ctas.html">
+              
+                18.
+              
+              빅쿼리 CTAS
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/050-ml/000-index.html">
+              
+              Part 5: Ml
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter active">
+          
+
+            <a href="/bigquery-workbook/chapters/050-ml/010-bigquery-ml.html">
+              
+                19.
+              
+              빅쿼리 ML
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+              
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/060-governance/000-index.html">
+              
+              Part 6: Governance
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/060-governance/010-data-governance.html">
+              
+                20.
+              
+              데이터 거버넌스
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/060-governance/020-security.html">
+              
+                21.
+              
+              보안 관리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/070-operations/000-index.html">
+              
+              Part 7: Operations
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/010-slot-pricing.html">
+              
+                22.
+              
+              슬롯 요금제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/020-slot-autoscaling.html">
+              
+                23.
+              
+              슬롯 자동 스케일링
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/030-monitoring.html">
+              
+                24.
+              
+              빅쿼리 모니터링
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/040-scheduled-query.html">
+              
+                25.
+              
+              스케줄된 쿼리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/080-workflow/000-index.html">
+              
+              Part 8: Workflow
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/010-dataform.html">
+              
+                26.
+              
+              빅쿼리 데이터폼
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/020-dataform-ui.html">
+              
+                27.
+              
+              데이터폼 UI
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/030-api.html">
+              
+                28.
+              
+              API 활용
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/090-migration/000-index.html">
+              
+              Part 9: Migration
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/010-oracle-procedure.html">
+              
+                29.
+              
+              Oracle 스토어드 프로시저 이관
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/020-oracle-function.html">
+              
+                30.
+              
+              Oracle Function 이관
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/030-duckdb.html">
+              
+                31.
+              
+              DuckDB 연동
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/100-examples/000-index.html">
+              
+              Part 10: Examples
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/100-examples/010-slot-examples.html">
+              
+                32.
+              
+              슬롯 관리 예제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/100-examples/020-partition-examples.html">
+              
+                33.
+              
+              파티션 활용 예제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+        
+          <li class="divider"></li>
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="https://cloud.google.com/bigquery/docs" class="">BigQuery 공식 문서</a>
+            </li>
+          
+        
+
+      </ul>
+    </nav>
+  </div>
+  
+
+      <div class="book-body">
+        <div class="book-header" role="navigation">
+          
+            <a
+              href="https://github.com/mz-seonghak/bigquery-workbook/edit/main/docs/_chapters/050-ml/010-bigquery-ml.md"
+              target="_blank"
+              title="Edit on GitHub"
+              class="github-edit-link">
+              <i class="fa fa-github"></i>
+            </a>
+          
+          <h1>
+            <a href="/bigquery-workbook/index.html">BigQuery Workbook</a>
+          </h1>
+        </div>
+        <!-- .book-header -->
+
+        <div class="body-inner">
+          <div
+            class="page-wrapper"
+            tabindex="-1"
+            role="main">
+            <div class="page-inner ">
+
+              
+
+              
+
+
+
+
+  <nav aria-label="Breadcrumb" class="breadcrumb markdown-section">
+    <ul>
+      
+        
+          <li>
+              
+              <a href="/bigquery-workbook/contents.html">
+            
+              
+              Book
+            
+              </a>
+            
+          </li>
+      
+
+      
+        
+        <li >
+          
+            <a href="/bigquery-workbook/contents.html">
+          
+            Contents
+          
+            </a>
+          
+        </li>
+      
+
+      
+
+      
+        
+
+          
+            
+              <li class="breadcrumb-part">
+                
+                  <a href="/bigquery-workbook/chapters/050-ml/000-index.html">
+                
+                Part 5: Ml
+                
+                  </a>
+                
+              </li>
+            
+          
+
+          
+            <li class="no-arrow">
+              Chapter 19.
+            </li>
+          
+
+        
+      
+    </ul>
+  </nav>
+
+  
+    <h1
+      id="bigquery-ml"
+      data-level="1.1"
+      class="heading-chapter-title no_toc">빅쿼리 ML</h1>
+  
+
+
+<section class="normal markdown-section">
+
+  
+    <div class="chapter-abstract color-callout-dark">
+      BigQuery ML 활용
+    </div>
+  
+
+  
+
+  <p>BigQuery ML을 활용한 머신러닝 모델 개발, 학습, 예측을 위한 종합 가이드입니다.</p>
+
+<hr />
+
+<h2 id="목차">목차</h2>
+
+<ol>
+  <li><a href="#1-bigquery-ml-개요">BigQuery ML 개요</a></li>
+  <li><a href="#2-지원하는-모델-유형">지원하는 모델 유형</a></li>
+  <li><a href="#3-선형-회귀-모델">선형 회귀 모델</a></li>
+  <li><a href="#4-로지스틱-회귀-모델">로지스틱 회귀 모델</a></li>
+  <li><a href="#5-클러스터링-모델">클러스터링 모델</a></li>
+  <li><a href="#6-시계열-예측-모델">시계열 예측 모델</a></li>
+  <li><a href="#7-딥러닝-모델">딥러닝 모델</a></li>
+  <li><a href="#8-모델-평가-및-해석">모델 평가 및 해석</a></li>
+  <li><a href="#9-모델-배포-및-운영">모델 배포 및 운영</a></li>
+  <li><a href="#10-실제-활용-사례">실제 활용 사례</a></li>
+</ol>
+
+<hr />
+
+<h2 id="1-bigquery-ml-개요">1. BigQuery ML 개요</h2>
+
+<h3 id="11-bigquery-ml이란">1.1 BigQuery ML이란?</h3>
+
+<p><strong>BigQuery ML</strong>은 BigQuery 내에서 SQL을 사용하여 머신러닝 모델을 생성, 학습, 평가, 예측할 수 있는 서비스입니다.</p>
+
+<h3 id="12-주요-장점">1.2 주요 장점</h3>
+
+<ul>
+  <li><strong>SQL 기반</strong>: 별도 ML 프레임워크 학습 불필요</li>
+  <li><strong>확장성</strong>: 대용량 데이터 처리 가능</li>
+  <li><strong>통합성</strong>: 데이터 파이프라인과 원활한 통합</li>
+  <li><strong>비용 효율성</strong>: 별도 인프라 구축 불필요</li>
+</ul>
+
+<h3 id="13-기본-워크플로우">1.3 기본 워크플로우</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 1. 모델 생성 및 학습</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="n">MODEL</span> <span class="nv">`project.dataset.model_name`</span>
+<span class="k">OPTIONS</span><span class="p">(</span><span class="n">model_type</span><span class="o">=</span><span class="s1">'linear_reg'</span><span class="p">)</span> <span class="k">AS</span>
+<span class="k">SELECT</span> <span class="n">feature1</span><span class="p">,</span> <span class="n">feature2</span><span class="p">,</span> <span class="n">label</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.training_data`</span><span class="p">;</span>
+
+<span class="c1">-- 2. 모델 평가</span>
+<span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">ML</span><span class="p">.</span><span class="n">EVALUATE</span><span class="p">(</span><span class="n">MODEL</span> <span class="nv">`project.dataset.model_name`</span><span class="p">);</span>
+
+<span class="c1">-- 3. 예측 실행</span>
+<span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">ML</span><span class="p">.</span><span class="n">PREDICT</span><span class="p">(</span><span class="n">MODEL</span> <span class="nv">`project.dataset.model_name`</span><span class="p">,</span>
+  <span class="k">SELECT</span> <span class="n">feature1</span><span class="p">,</span> <span class="n">feature2</span> <span class="k">FROM</span> <span class="nv">`project.dataset.new_data`</span><span class="p">);</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="2-지원하는-모델-유형">2. 지원하는 모델 유형</h2>
+
+<h3 id="21-지도-학습-모델">2.1 지도 학습 모델</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 선형 회귀 (Linear Regression)</span>
+<span class="k">CREATE</span> <span class="n">MODEL</span> <span class="nv">`project.dataset.linear_model`</span>
+<span class="k">OPTIONS</span><span class="p">(</span><span class="n">model_type</span><span class="o">=</span><span class="s1">'linear_reg'</span><span class="p">)</span> <span class="k">AS</span>
+<span class="k">SELECT</span> <span class="n">features</span><span class="p">,</span> <span class="n">target</span> <span class="k">FROM</span> <span class="n">training_data</span><span class="p">;</span>
+
+<span class="c1">-- 로지스틱 회귀 (Logistic Regression)  </span>
+<span class="k">CREATE</span> <span class="n">MODEL</span> <span class="nv">`project.dataset.logistic_model`</span>
+<span class="k">OPTIONS</span><span class="p">(</span><span class="n">model_type</span><span class="o">=</span><span class="s1">'logistic_reg'</span><span class="p">)</span> <span class="k">AS</span>
+<span class="k">SELECT</span> <span class="n">features</span><span class="p">,</span> <span class="n">label</span> <span class="k">FROM</span> <span class="n">training_data</span><span class="p">;</span>
+
+<span class="c1">-- 부스트 트리 (Boosted Tree)</span>
+<span class="k">CREATE</span> <span class="n">MODEL</span> <span class="nv">`project.dataset.boosted_tree_model`</span>
+<span class="k">OPTIONS</span><span class="p">(</span><span class="n">model_type</span><span class="o">=</span><span class="s1">'boosted_tree_classifier'</span><span class="p">)</span> <span class="k">AS</span>
+<span class="k">SELECT</span> <span class="n">features</span><span class="p">,</span> <span class="n">label</span> <span class="k">FROM</span> <span class="n">training_data</span><span class="p">;</span>
+
+<span class="c1">-- 랜덤 포레스트 (Random Forest)</span>
+<span class="k">CREATE</span> <span class="n">MODEL</span> <span class="nv">`project.dataset.random_forest_model`</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">model_type</span><span class="o">=</span><span class="s1">'random_forest_classifier'</span><span class="p">,</span>
+  <span class="n">num_parallel_tree</span><span class="o">=</span><span class="mi">100</span>
+<span class="p">)</span> <span class="k">AS</span>
+<span class="k">SELECT</span> <span class="n">features</span><span class="p">,</span> <span class="n">label</span> <span class="k">FROM</span> <span class="n">training_data</span><span class="p">;</span>
+
+<span class="c1">-- DNN (Deep Neural Network)</span>
+<span class="k">CREATE</span> <span class="n">MODEL</span> <span class="nv">`project.dataset.dnn_model`</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">model_type</span><span class="o">=</span><span class="s1">'dnn_classifier'</span><span class="p">,</span>
+  <span class="n">hidden_units</span><span class="o">=</span><span class="p">[</span><span class="mi">128</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">32</span><span class="p">]</span>
+<span class="p">)</span> <span class="k">AS</span>
+<span class="k">SELECT</span> <span class="n">features</span><span class="p">,</span> <span class="n">label</span> <span class="k">FROM</span> <span class="n">training_data</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="22-비지도-학습-모델">2.2 비지도 학습 모델</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- K-평균 클러스터링</span>
+<span class="k">CREATE</span> <span class="n">MODEL</span> <span class="nv">`project.dataset.kmeans_model`</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">model_type</span><span class="o">=</span><span class="s1">'kmeans'</span><span class="p">,</span>
+  <span class="n">num_clusters</span><span class="o">=</span><span class="mi">4</span>
+<span class="p">)</span> <span class="k">AS</span>
+<span class="k">SELECT</span> <span class="n">feature1</span><span class="p">,</span> <span class="n">feature2</span><span class="p">,</span> <span class="n">feature3</span> <span class="k">FROM</span> <span class="n">training_data</span><span class="p">;</span>
+
+<span class="c1">-- PCA (Principal Component Analysis)</span>
+<span class="k">CREATE</span> <span class="n">MODEL</span> <span class="nv">`project.dataset.pca_model`</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">model_type</span><span class="o">=</span><span class="s1">'pca'</span><span class="p">,</span>
+  <span class="n">num_principal_components</span><span class="o">=</span><span class="mi">3</span>
+<span class="p">)</span> <span class="k">AS</span>
+<span class="k">SELECT</span> <span class="n">feature1</span><span class="p">,</span> <span class="n">feature2</span><span class="p">,</span> <span class="n">feature3</span><span class="p">,</span> <span class="n">feature4</span> <span class="k">FROM</span> <span class="n">training_data</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="23-시계열-예측-모델">2.3 시계열 예측 모델</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ARIMA_PLUS 모델</span>
+<span class="k">CREATE</span> <span class="n">MODEL</span> <span class="nv">`project.dataset.arima_model`</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">model_type</span><span class="o">=</span><span class="s1">'arima_plus'</span><span class="p">,</span>
+  <span class="n">time_series_timestamp_col</span><span class="o">=</span><span class="s1">'timestamp'</span><span class="p">,</span>
+  <span class="n">time_series_data_col</span><span class="o">=</span><span class="s1">'sales'</span>
+<span class="p">)</span> <span class="k">AS</span>
+<span class="k">SELECT</span> <span class="nb">timestamp</span><span class="p">,</span> <span class="n">sales</span> <span class="k">FROM</span> <span class="n">time_series_data</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="3-선형-회귀-모델">3. 선형 회귀 모델</h2>
+
+<h3 id="31-기본-선형-회귀">3.1 기본 선형 회귀</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 주택 가격 예측 모델</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="n">MODEL</span> <span class="nv">`project.ml_models.house_price_model`</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">model_type</span><span class="o">=</span><span class="s1">'linear_reg'</span><span class="p">,</span>
+  <span class="n">input_label_cols</span><span class="o">=</span><span class="p">[</span><span class="s1">'price'</span><span class="p">]</span>
+<span class="p">)</span> <span class="k">AS</span>
+<span class="k">SELECT</span>
+  <span class="n">bedrooms</span><span class="p">,</span>
+  <span class="n">bathrooms</span><span class="p">,</span>
+  <span class="n">sqft_living</span><span class="p">,</span>
+  <span class="n">sqft_lot</span><span class="p">,</span>
+  <span class="n">floors</span><span class="p">,</span>
+  <span class="n">waterfront</span><span class="p">,</span>
+  <span class="n">view_rating</span><span class="p">,</span>
+  <span class="n">condition_rating</span><span class="p">,</span>
+  <span class="n">grade</span><span class="p">,</span>
+  <span class="n">yr_built</span><span class="p">,</span>
+  <span class="n">yr_renovated</span><span class="p">,</span>
+  <span class="n">zipcode</span><span class="p">,</span>
+  <span class="n">price</span>  <span class="c1">-- 타겟 변수</span>
+<span class="k">FROM</span> <span class="nv">`project.real_estate.house_data`</span>
+<span class="k">WHERE</span> <span class="n">price</span> <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+  <span class="k">AND</span> <span class="n">price</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="32-고급-선형-회귀-설정">3.2 고급 선형 회귀 설정</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 정규화 및 고급 설정을 포함한 모델</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="n">MODEL</span> <span class="nv">`project.ml_models.advanced_regression_model`</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">model_type</span><span class="o">=</span><span class="s1">'linear_reg'</span><span class="p">,</span>
+  <span class="n">input_label_cols</span><span class="o">=</span><span class="p">[</span><span class="s1">'revenue'</span><span class="p">],</span>
+  <span class="n">l1_reg</span><span class="o">=</span><span class="mi">0</span><span class="p">.</span><span class="mi">1</span><span class="p">,</span>                    <span class="c1">-- L1 정규화</span>
+  <span class="n">l2_reg</span><span class="o">=</span><span class="mi">0</span><span class="p">.</span><span class="mi">05</span><span class="p">,</span>                   <span class="c1">-- L2 정규화</span>
+  <span class="n">max_iterations</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>             <span class="c1">-- 최대 반복 횟수</span>
+  <span class="n">learn_rate</span><span class="o">=</span><span class="mi">0</span><span class="p">.</span><span class="mi">01</span><span class="p">,</span>              <span class="c1">-- 학습률</span>
+  <span class="n">early_stop</span><span class="o">=</span><span class="k">true</span><span class="p">,</span>              <span class="c1">-- 조기 중단</span>
+  <span class="n">min_rel_progress</span><span class="o">=</span><span class="mi">0</span><span class="p">.</span><span class="mi">005</span><span class="p">,</span>       <span class="c1">-- 최소 상대 진전도</span>
+  <span class="n">data_split_method</span><span class="o">=</span><span class="s1">'seq'</span><span class="p">,</span>      <span class="c1">-- 데이터 분할 방식</span>
+  <span class="n">data_split_eval_fraction</span><span class="o">=</span><span class="mi">0</span><span class="p">.</span><span class="mi">2</span>  <span class="c1">-- 검증 데이터 비율</span>
+<span class="p">)</span> <span class="k">AS</span>
+<span class="k">SELECT</span>
+  <span class="n">marketing_spend</span><span class="p">,</span>
+  <span class="n">sales_team_size</span><span class="p">,</span>
+  <span class="n">product_launches</span><span class="p">,</span>
+  <span class="n">seasonality_index</span><span class="p">,</span>
+  <span class="n">competitor_count</span><span class="p">,</span>
+  <span class="n">economic_indicator</span><span class="p">,</span>
+  <span class="k">EXTRACT</span><span class="p">(</span><span class="k">MONTH</span> <span class="k">FROM</span> <span class="nb">date</span><span class="p">)</span> <span class="k">as</span> <span class="k">month</span><span class="p">,</span>
+  <span class="k">EXTRACT</span><span class="p">(</span><span class="n">QUARTER</span> <span class="k">FROM</span> <span class="nb">date</span><span class="p">)</span> <span class="k">as</span> <span class="n">quarter</span><span class="p">,</span>
+  <span class="n">revenue</span>
+<span class="k">FROM</span> <span class="nv">`project.sales.monthly_data`</span>
+<span class="k">WHERE</span> <span class="nb">date</span> <span class="o">&gt;=</span> <span class="s1">'2020-01-01'</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="33-범주형-변수-처리">3.3 범주형 변수 처리</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 범주형 변수가 포함된 회귀 모델</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="n">MODEL</span> <span class="nv">`project.ml_models.categorical_regression`</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">model_type</span><span class="o">=</span><span class="s1">'linear_reg'</span><span class="p">,</span>
+  <span class="n">input_label_cols</span><span class="o">=</span><span class="p">[</span><span class="s1">'salary'</span><span class="p">]</span>
+<span class="p">)</span> <span class="k">AS</span>
+<span class="k">SELECT</span>
+  <span class="c1">-- 수치 변수</span>
+  <span class="n">years_experience</span><span class="p">,</span>
+  <span class="n">education_years</span><span class="p">,</span>
+  
+  <span class="c1">-- 범주형 변수 (자동 원-핫 인코딩)</span>
+  <span class="n">department</span><span class="p">,</span>        <span class="c1">-- 'Engineering', 'Sales', 'Marketing'</span>
+  <span class="n">job_level</span><span class="p">,</span>        <span class="c1">-- 'Junior', 'Mid', 'Senior', 'Lead'</span>
+  <span class="k">location</span><span class="p">,</span>         <span class="c1">-- 'NYC', 'SF', 'LA', 'Remote'</span>
+  
+  <span class="c1">-- 타겟 변수</span>
+  <span class="n">salary</span>
+<span class="k">FROM</span> <span class="nv">`project.hr.employee_data`</span>
+<span class="k">WHERE</span> <span class="n">salary</span> <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="4-로지스틱-회귀-모델">4. 로지스틱 회귀 모델</h2>
+
+<h3 id="41-이진-분류">4.1 이진 분류</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 고객 이탈 예측 모델 (Binary Classification)</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="n">MODEL</span> <span class="nv">`project.ml_models.customer_churn_model`</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">model_type</span><span class="o">=</span><span class="s1">'logistic_reg'</span><span class="p">,</span>
+  <span class="n">input_label_cols</span><span class="o">=</span><span class="p">[</span><span class="s1">'churned'</span><span class="p">],</span>
+  <span class="n">auto_class_weights</span><span class="o">=</span><span class="k">true</span>  <span class="c1">-- 클래스 불균형 자동 조정</span>
+<span class="p">)</span> <span class="k">AS</span>
+<span class="k">SELECT</span>
+  <span class="c1">-- 고객 특성</span>
+  <span class="n">tenure_months</span><span class="p">,</span>
+  <span class="n">monthly_charges</span><span class="p">,</span>
+  <span class="n">total_charges</span><span class="p">,</span>
+  
+  <span class="c1">-- 서비스 사용 패턴</span>
+  <span class="n">phone_service</span><span class="p">,</span>
+  <span class="n">internet_service</span><span class="p">,</span>
+  <span class="n">online_security</span><span class="p">,</span>
+  <span class="n">tech_support</span><span class="p">,</span>
+  
+  <span class="c1">-- 계약 정보  </span>
+  <span class="n">contract_type</span><span class="p">,</span>
+  <span class="n">payment_method</span><span class="p">,</span>
+  <span class="n">paperless_billing</span><span class="p">,</span>
+  
+  <span class="c1">-- 타겟 (0: 유지, 1: 이탈)</span>
+  <span class="k">CASE</span> <span class="k">WHEN</span> <span class="n">churn_date</span> <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="mi">1</span> <span class="k">ELSE</span> <span class="mi">0</span> <span class="k">END</span> <span class="k">as</span> <span class="n">churned</span>
+  
+<span class="k">FROM</span> <span class="nv">`project.customers.customer_data`</span>
+<span class="k">WHERE</span> <span class="n">signup_date</span> <span class="o">&lt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">30</span> <span class="k">DAY</span><span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="42-다중-클래스-분류">4.2 다중 클래스 분류</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 제품 카테고리 분류 모델 (Multi-class Classification)</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="n">MODEL</span> <span class="nv">`project.ml_models.product_category_model`</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">model_type</span><span class="o">=</span><span class="s1">'logistic_reg'</span><span class="p">,</span>
+  <span class="n">input_label_cols</span><span class="o">=</span><span class="p">[</span><span class="s1">'category'</span><span class="p">]</span>
+<span class="p">)</span> <span class="k">AS</span>
+<span class="k">SELECT</span>
+  <span class="c1">-- 제품 설명에서 추출한 특징들</span>
+  <span class="k">LENGTH</span><span class="p">(</span><span class="n">product_description</span><span class="p">)</span> <span class="k">as</span> <span class="n">description_length</span><span class="p">,</span>
+  <span class="p">(</span><span class="k">SELECT</span> <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">SPLIT</span><span class="p">(</span><span class="n">product_description</span><span class="p">,</span> <span class="s1">' '</span><span class="p">))</span> <span class="k">as</span> <span class="n">word</span><span class="p">)</span> <span class="k">as</span> <span class="n">word_count</span><span class="p">,</span>
+  
+  <span class="c1">-- 가격 관련 특징</span>
+  <span class="n">price</span><span class="p">,</span>
+  <span class="n">LOG</span><span class="p">(</span><span class="n">price</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">as</span> <span class="n">log_price</span><span class="p">,</span>
+  
+  <span class="c1">-- 브랜드 특성</span>
+  <span class="n">brand</span><span class="p">,</span>
+  
+  <span class="c1">-- 평점 정보</span>
+  <span class="n">avg_rating</span><span class="p">,</span>
+  <span class="n">review_count</span><span class="p">,</span>
+  
+  <span class="c1">-- 타겟 카테고리</span>
+  <span class="n">category</span>  <span class="c1">-- 'Electronics', 'Clothing', 'Home', 'Books', 'Sports'</span>
+  
+<span class="k">FROM</span> <span class="nv">`project.products.product_catalog`</span>
+<span class="k">WHERE</span> <span class="n">category</span> <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="43-클래스-가중치-설정">4.3 클래스 가중치 설정</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 불균형 데이터셋을 위한 가중치 설정</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="n">MODEL</span> <span class="nv">`project.ml_models.fraud_detection_model`</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">model_type</span><span class="o">=</span><span class="s1">'logistic_reg'</span><span class="p">,</span>
+  <span class="n">input_label_cols</span><span class="o">=</span><span class="p">[</span><span class="s1">'is_fraud'</span><span class="p">],</span>
+  <span class="c1">-- 수동 클래스 가중치 설정 (정상:사기 = 1:10)</span>
+  <span class="n">class_weights</span><span class="o">=</span><span class="p">[(</span><span class="s1">'0'</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="s1">'1'</span><span class="p">,</span> <span class="mi">10</span><span class="p">)]</span>
+<span class="p">)</span> <span class="k">AS</span>
+<span class="k">SELECT</span>
+  <span class="n">transaction_amount</span><span class="p">,</span>
+  <span class="n">LOG</span><span class="p">(</span><span class="n">transaction_amount</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">as</span> <span class="n">log_amount</span><span class="p">,</span>
+  <span class="n">hour_of_day</span><span class="p">,</span>
+  <span class="n">day_of_week</span><span class="p">,</span>
+  <span class="n">merchant_category</span><span class="p">,</span>
+  <span class="n">payment_method</span><span class="p">,</span>
+  
+  <span class="c1">-- 사용자 행동 패턴</span>
+  <span class="n">transactions_last_hour</span><span class="p">,</span>
+  <span class="n">transactions_last_day</span><span class="p">,</span>
+  <span class="n">avg_transaction_amount</span><span class="p">,</span>
+  
+  <span class="c1">-- 지리적 정보</span>
+  <span class="n">merchant_state</span><span class="p">,</span>
+  <span class="n">user_home_state</span><span class="p">,</span>
+  <span class="k">CASE</span> <span class="k">WHEN</span> <span class="n">merchant_state</span> <span class="o">=</span> <span class="n">user_home_state</span> <span class="k">THEN</span> <span class="mi">1</span> <span class="k">ELSE</span> <span class="mi">0</span> <span class="k">END</span> <span class="k">as</span> <span class="n">same_state</span><span class="p">,</span>
+  
+  <span class="c1">-- 타겟 (0: 정상, 1: 사기)</span>
+  <span class="n">is_fraud</span>
+  
+<span class="k">FROM</span> <span class="nv">`project.payments.transaction_data`</span>
+<span class="k">WHERE</span> <span class="n">transaction_date</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">365</span> <span class="k">DAY</span><span class="p">);</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="5-클러스터링-모델">5. 클러스터링 모델</h2>
+
+<h3 id="51-k-평균-클러스터링">5.1 K-평균 클러스터링</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 고객 세그멘테이션을 위한 K-평균 클러스터링</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="n">MODEL</span> <span class="nv">`project.ml_models.customer_segments`</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">model_type</span><span class="o">=</span><span class="s1">'kmeans'</span><span class="p">,</span>
+  <span class="n">num_clusters</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+  <span class="n">standardize_features</span><span class="o">=</span><span class="k">true</span><span class="p">,</span>  <span class="c1">-- 특성 표준화</span>
+  <span class="n">kmeans_init_method</span><span class="o">=</span><span class="s1">'kmeans++'</span>
+<span class="p">)</span> <span class="k">AS</span>
+<span class="k">SELECT</span>
+  <span class="c1">-- RFM 특성</span>
+  <span class="n">recency_days</span><span class="p">,</span>
+  <span class="n">frequency_orders</span><span class="p">,</span>
+  <span class="n">monetary_total</span><span class="p">,</span>
+  
+  <span class="c1">-- 추가 고객 특성</span>
+  <span class="n">avg_order_value</span><span class="p">,</span>
+  <span class="n">tenure_months</span><span class="p">,</span>
+  
+  <span class="c1">-- 행동 패턴</span>
+  <span class="n">mobile_app_usage</span><span class="p">,</span>
+  <span class="n">email_open_rate</span><span class="p">,</span>
+  <span class="n">support_tickets</span><span class="p">,</span>
+  
+  <span class="c1">-- 선호도 점수</span>
+  <span class="n">discount_sensitivity</span><span class="p">,</span>
+  <span class="n">premium_product_ratio</span>
+  
+<span class="k">FROM</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">customer_id</span><span class="p">,</span>
+    <span class="n">DATE_DIFF</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="k">MAX</span><span class="p">(</span><span class="n">order_date</span><span class="p">),</span> <span class="k">DAY</span><span class="p">)</span> <span class="k">as</span> <span class="n">recency_days</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">order_id</span><span class="p">)</span> <span class="k">as</span> <span class="n">frequency_orders</span><span class="p">,</span>
+    <span class="k">SUM</span><span class="p">(</span><span class="n">order_value</span><span class="p">)</span> <span class="k">as</span> <span class="n">monetary_total</span><span class="p">,</span>
+    <span class="k">AVG</span><span class="p">(</span><span class="n">order_value</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_order_value</span><span class="p">,</span>
+    <span class="n">DATE_DIFF</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="k">MIN</span><span class="p">(</span><span class="n">signup_date</span><span class="p">),</span> <span class="k">DAY</span><span class="p">)</span> <span class="o">/</span> <span class="mi">30</span> <span class="k">as</span> <span class="n">tenure_months</span><span class="p">,</span>
+    <span class="k">SUM</span><span class="p">(</span><span class="n">mobile_orders</span><span class="p">)</span> <span class="o">/</span> <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">mobile_app_usage</span><span class="p">,</span>
+    <span class="k">AVG</span><span class="p">(</span><span class="n">email_opens</span><span class="p">)</span> <span class="k">as</span> <span class="n">email_open_rate</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="n">support_ticket_id</span><span class="p">)</span> <span class="k">as</span> <span class="n">support_tickets</span><span class="p">,</span>
+    <span class="k">AVG</span><span class="p">(</span><span class="n">discount_used</span><span class="p">)</span> <span class="k">as</span> <span class="n">discount_sensitivity</span><span class="p">,</span>
+    <span class="k">SUM</span><span class="p">(</span><span class="k">CASE</span> <span class="k">WHEN</span> <span class="n">product_tier</span> <span class="o">=</span> <span class="s1">'Premium'</span> <span class="k">THEN</span> <span class="mi">1</span> <span class="k">ELSE</span> <span class="mi">0</span> <span class="k">END</span><span class="p">)</span> <span class="o">/</span> <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">premium_product_ratio</span>
+  <span class="k">FROM</span> <span class="nv">`project.customers.customer_activity`</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="n">customer_id</span>
+  <span class="k">HAVING</span> <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">order_id</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">3</span>  <span class="c1">-- 최소 3회 구매 고객만</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="52-클러스터-분석-및-해석">5.2 클러스터 분석 및 해석</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 클러스터별 특성 분석</span>
+<span class="k">WITH</span> <span class="n">cluster_predictions</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">customer_id</span><span class="p">,</span>
+    <span class="n">CENTROID_ID</span> <span class="k">as</span> <span class="n">cluster_id</span>
+  <span class="k">FROM</span> <span class="n">ML</span><span class="p">.</span><span class="n">PREDICT</span><span class="p">(</span>
+    <span class="n">MODEL</span> <span class="nv">`project.ml_models.customer_segments`</span><span class="p">,</span>
+    <span class="p">(</span><span class="k">SELECT</span> <span class="n">customer_id</span><span class="p">,</span> <span class="n">recency_days</span><span class="p">,</span> <span class="n">frequency_orders</span><span class="p">,</span> <span class="n">monetary_total</span><span class="p">,</span> 
+            <span class="n">avg_order_value</span><span class="p">,</span> <span class="n">tenure_months</span><span class="p">,</span> <span class="n">mobile_app_usage</span><span class="p">,</span> 
+            <span class="n">email_open_rate</span><span class="p">,</span> <span class="n">support_tickets</span><span class="p">,</span> <span class="n">discount_sensitivity</span><span class="p">,</span> 
+            <span class="n">premium_product_ratio</span>
+     <span class="k">FROM</span> <span class="n">customer_features</span><span class="p">)</span>
+  <span class="p">)</span>
+<span class="p">),</span>
+<span class="n">cluster_summary</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">cp</span><span class="p">.</span><span class="n">cluster_id</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">customer_count</span><span class="p">,</span>
+    <span class="n">ROUND</span><span class="p">(</span><span class="k">AVG</span><span class="p">(</span><span class="n">cf</span><span class="p">.</span><span class="n">recency_days</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_recency</span><span class="p">,</span>
+    <span class="n">ROUND</span><span class="p">(</span><span class="k">AVG</span><span class="p">(</span><span class="n">cf</span><span class="p">.</span><span class="n">frequency_orders</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_frequency</span><span class="p">,</span>
+    <span class="n">ROUND</span><span class="p">(</span><span class="k">AVG</span><span class="p">(</span><span class="n">cf</span><span class="p">.</span><span class="n">monetary_total</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_monetary</span><span class="p">,</span>
+    <span class="n">ROUND</span><span class="p">(</span><span class="k">AVG</span><span class="p">(</span><span class="n">cf</span><span class="p">.</span><span class="n">avg_order_value</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_order_value</span><span class="p">,</span>
+    <span class="n">ROUND</span><span class="p">(</span><span class="k">AVG</span><span class="p">(</span><span class="n">cf</span><span class="p">.</span><span class="n">tenure_months</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_tenure</span><span class="p">,</span>
+    <span class="n">ROUND</span><span class="p">(</span><span class="k">AVG</span><span class="p">(</span><span class="n">cf</span><span class="p">.</span><span class="n">mobile_app_usage</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="k">as</span> <span class="n">mobile_usage_pct</span><span class="p">,</span>
+    <span class="n">ROUND</span><span class="p">(</span><span class="k">AVG</span><span class="p">(</span><span class="n">cf</span><span class="p">.</span><span class="n">discount_sensitivity</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="k">as</span> <span class="n">discount_sensitivity_pct</span>
+  <span class="k">FROM</span> <span class="n">cluster_predictions</span> <span class="n">cp</span>
+  <span class="k">JOIN</span> <span class="n">customer_features</span> <span class="n">cf</span> <span class="k">ON</span> <span class="n">cp</span><span class="p">.</span><span class="n">customer_id</span> <span class="o">=</span> <span class="n">cf</span><span class="p">.</span><span class="n">customer_id</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="n">cp</span><span class="p">.</span><span class="n">cluster_id</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">cluster_id</span><span class="p">,</span>
+  <span class="n">customer_count</span><span class="p">,</span>
+  <span class="c1">-- 클러스터 특성 기반 라벨링</span>
+  <span class="k">CASE</span> <span class="n">cluster_id</span>
+    <span class="k">WHEN</span> <span class="mi">1</span> <span class="k">THEN</span> <span class="s1">'VIP Customers'</span>
+    <span class="k">WHEN</span> <span class="mi">2</span> <span class="k">THEN</span> <span class="s1">'Loyal Regulars'</span> 
+    <span class="k">WHEN</span> <span class="mi">3</span> <span class="k">THEN</span> <span class="s1">'Price Sensitive'</span>
+    <span class="k">WHEN</span> <span class="mi">4</span> <span class="k">THEN</span> <span class="s1">'New Customers'</span>
+    <span class="k">WHEN</span> <span class="mi">5</span> <span class="k">THEN</span> <span class="s1">'At Risk'</span>
+  <span class="k">END</span> <span class="k">as</span> <span class="n">cluster_label</span><span class="p">,</span>
+  <span class="n">avg_recency</span><span class="p">,</span>
+  <span class="n">avg_frequency</span><span class="p">,</span>
+  <span class="n">avg_monetary</span><span class="p">,</span>
+  <span class="n">avg_order_value</span><span class="p">,</span>
+  <span class="n">mobile_usage_pct</span>
+<span class="k">FROM</span> <span class="n">cluster_summary</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">cluster_id</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="6-시계열-예측-모델">6. 시계열 예측 모델</h2>
+
+<h3 id="61-arima_plus-모델">6.1 ARIMA_PLUS 모델</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 매출 예측을 위한 ARIMA_PLUS 모델</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="n">MODEL</span> <span class="nv">`project.ml_models.sales_forecast_model`</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">model_type</span><span class="o">=</span><span class="s1">'arima_plus'</span><span class="p">,</span>
+  <span class="n">time_series_timestamp_col</span><span class="o">=</span><span class="s1">'date'</span><span class="p">,</span>
+  <span class="n">time_series_data_col</span><span class="o">=</span><span class="s1">'daily_sales'</span><span class="p">,</span>
+  <span class="n">auto_arima</span><span class="o">=</span><span class="k">true</span><span class="p">,</span>              <span class="c1">-- 자동 ARIMA 파라미터 선택</span>
+  <span class="n">data_frequency</span><span class="o">=</span><span class="s1">'daily'</span><span class="p">,</span>       <span class="c1">-- 데이터 주기</span>
+  <span class="n">decompose_time_series</span><span class="o">=</span><span class="k">true</span><span class="p">,</span>   <span class="c1">-- 시계열 분해</span>
+  <span class="n">holiday_region</span><span class="o">=</span><span class="s1">'US'</span>           <span class="c1">-- 휴일 효과 고려</span>
+<span class="p">)</span> <span class="k">AS</span>
+<span class="k">SELECT</span>
+  <span class="nb">date</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">sales_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">daily_sales</span>
+<span class="k">FROM</span> <span class="nv">`project.sales.daily_transactions`</span>
+<span class="k">WHERE</span> <span class="nb">date</span> <span class="k">BETWEEN</span> <span class="s1">'2020-01-01'</span> <span class="k">AND</span> <span class="s1">'2023-12-31'</span>
+  <span class="k">AND</span> <span class="n">sales_amount</span> <span class="o">&gt;</span> <span class="mi">0</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="nb">date</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="nb">date</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="62-외부-변수를-포함한-시계열-모델">6.2 외부 변수를 포함한 시계열 모델</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 외부 요인을 고려한 수요 예측 모델</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="n">MODEL</span> <span class="nv">`project.ml_models.demand_forecast_with_regressors`</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">model_type</span><span class="o">=</span><span class="s1">'arima_plus'</span><span class="p">,</span>
+  <span class="n">time_series_timestamp_col</span><span class="o">=</span><span class="s1">'date'</span><span class="p">,</span>
+  <span class="n">time_series_data_col</span><span class="o">=</span><span class="s1">'demand'</span><span class="p">,</span>
+  <span class="n">time_series_id_col</span><span class="o">=</span><span class="s1">'product_id'</span><span class="p">,</span>  <span class="c1">-- 제품별 개별 모델</span>
+  <span class="n">auto_arima</span><span class="o">=</span><span class="k">true</span><span class="p">,</span>
+  <span class="n">holiday_region</span><span class="o">=</span><span class="s1">'US'</span>
+<span class="p">)</span> <span class="k">AS</span>
+<span class="k">SELECT</span>
+  <span class="n">product_id</span><span class="p">,</span>
+  <span class="nb">date</span><span class="p">,</span>
+  <span class="n">demand</span><span class="p">,</span>
+  
+  <span class="c1">-- 외부 회귀 변수들</span>
+  <span class="n">marketing_spend</span><span class="p">,</span>
+  <span class="n">competitor_price_ratio</span><span class="p">,</span>
+  <span class="n">weather_temperature</span><span class="p">,</span>
+  <span class="n">economic_index</span><span class="p">,</span>
+  
+  <span class="c1">-- 시간 특성</span>
+  <span class="k">EXTRACT</span><span class="p">(</span><span class="k">MONTH</span> <span class="k">FROM</span> <span class="nb">date</span><span class="p">)</span> <span class="k">as</span> <span class="k">month</span><span class="p">,</span>
+  <span class="k">EXTRACT</span><span class="p">(</span><span class="n">DAYOFWEEK</span> <span class="k">FROM</span> <span class="nb">date</span><span class="p">)</span> <span class="k">as</span> <span class="n">day_of_week</span><span class="p">,</span>
+  
+  <span class="c1">-- 이벤트 변수</span>
+  <span class="k">CASE</span> <span class="k">WHEN</span> <span class="nb">date</span> <span class="k">IN</span> <span class="p">(</span><span class="k">SELECT</span> <span class="n">holiday_date</span> <span class="k">FROM</span> <span class="n">holidays</span><span class="p">)</span> <span class="k">THEN</span> <span class="mi">1</span> <span class="k">ELSE</span> <span class="mi">0</span> <span class="k">END</span> <span class="k">as</span> <span class="n">is_holiday</span><span class="p">,</span>
+  <span class="k">CASE</span> <span class="k">WHEN</span> <span class="k">EXTRACT</span><span class="p">(</span><span class="n">DAYOFWEEK</span> <span class="k">FROM</span> <span class="nb">date</span><span class="p">)</span> <span class="k">IN</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span> <span class="k">THEN</span> <span class="mi">1</span> <span class="k">ELSE</span> <span class="mi">0</span> <span class="k">END</span> <span class="k">as</span> <span class="n">is_weekend</span>
+  
+<span class="k">FROM</span> <span class="nv">`project.supply_chain.daily_demand`</span>
+<span class="k">WHERE</span> <span class="nb">date</span> <span class="k">BETWEEN</span> <span class="s1">'2021-01-01'</span> <span class="k">AND</span> <span class="s1">'2023-12-31'</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">product_id</span><span class="p">,</span> <span class="nb">date</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="63-시계열-예측-실행">6.3 시계열 예측 실행</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 향후 30일 예측</span>
+<span class="k">SELECT</span> 
+  <span class="n">product_id</span><span class="p">,</span>
+  <span class="n">forecast_timestamp</span> <span class="k">as</span> <span class="n">forecast_date</span><span class="p">,</span>
+  <span class="n">forecast_value</span> <span class="k">as</span> <span class="n">predicted_demand</span><span class="p">,</span>
+  <span class="n">prediction_interval_lower_bound</span> <span class="k">as</span> <span class="n">lower_bound</span><span class="p">,</span>
+  <span class="n">prediction_interval_upper_bound</span> <span class="k">as</span> <span class="n">upper_bound</span><span class="p">,</span>
+  <span class="n">standard_error</span>
+<span class="k">FROM</span> <span class="n">ML</span><span class="p">.</span><span class="n">FORECAST</span><span class="p">(</span>
+  <span class="n">MODEL</span> <span class="nv">`project.ml_models.demand_forecast_with_regressors`</span><span class="p">,</span>
+  <span class="n">STRUCT</span><span class="p">(</span>
+    <span class="mi">30</span> <span class="k">AS</span> <span class="n">horizon</span><span class="p">,</span>              <span class="c1">-- 30일 예측</span>
+    <span class="mi">0</span><span class="p">.</span><span class="mi">95</span> <span class="k">AS</span> <span class="n">confidence_level</span>    <span class="c1">-- 95% 신뢰구간</span>
+  <span class="p">)</span>
+<span class="p">)</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">product_id</span><span class="p">,</span> <span class="n">forecast_date</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="7-딥러닝-모델">7. 딥러닝 모델</h2>
+
+<h3 id="71-dnn-분류기">7.1 DNN 분류기</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 이미지 메타데이터 기반 분류를 위한 DNN</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="n">MODEL</span> <span class="nv">`project.ml_models.image_classification_dnn`</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">model_type</span><span class="o">=</span><span class="s1">'dnn_classifier'</span><span class="p">,</span>
+  <span class="n">input_label_cols</span><span class="o">=</span><span class="p">[</span><span class="s1">'category'</span><span class="p">],</span>
+  <span class="n">hidden_units</span><span class="o">=</span><span class="p">[</span><span class="mi">512</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">64</span><span class="p">],</span>   <span class="c1">-- 4개 은닉층</span>
+  <span class="n">dropout</span><span class="o">=</span><span class="mi">0</span><span class="p">.</span><span class="mi">3</span><span class="p">,</span>                        <span class="c1">-- 드롭아웃 비율</span>
+  <span class="n">batch_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>                      <span class="c1">-- 배치 크기  </span>
+  <span class="n">max_iterations</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>                 <span class="c1">-- 최대 에포크</span>
+  <span class="n">learn_rate</span><span class="o">=</span><span class="mi">0</span><span class="p">.</span><span class="mi">001</span><span class="p">,</span>                   <span class="c1">-- 학습률</span>
+  <span class="n">activation_fn</span><span class="o">=</span><span class="s1">'relu'</span><span class="p">,</span>               <span class="c1">-- 활성화 함수</span>
+  <span class="n">optimizer</span><span class="o">=</span><span class="s1">'adam'</span>                    <span class="c1">-- 옵티마이저</span>
+<span class="p">)</span> <span class="k">AS</span>
+<span class="k">SELECT</span>
+  <span class="c1">-- 이미지 메타데이터 특성들</span>
+  <span class="n">image_width</span><span class="p">,</span>
+  <span class="n">image_height</span><span class="p">,</span>
+  <span class="n">image_channels</span><span class="p">,</span>
+  <span class="n">file_size_kb</span><span class="p">,</span>
+  
+  <span class="c1">-- 색상 히스토그램 특성</span>
+  <span class="n">red_mean</span><span class="p">,</span> <span class="n">red_std</span><span class="p">,</span>
+  <span class="n">green_mean</span><span class="p">,</span> <span class="n">green_std</span><span class="p">,</span> 
+  <span class="n">blue_mean</span><span class="p">,</span> <span class="n">blue_std</span><span class="p">,</span>
+  
+  <span class="c1">-- 텍스처 특성</span>
+  <span class="n">contrast_score</span><span class="p">,</span>
+  <span class="n">brightness_score</span><span class="p">,</span>
+  <span class="n">saturation_score</span><span class="p">,</span>
+  
+  <span class="c1">-- 기하학적 특성</span>
+  <span class="n">aspect_ratio</span><span class="p">,</span>
+  <span class="n">edge_density</span><span class="p">,</span>
+  
+  <span class="c1">-- 라벨</span>
+  <span class="n">category</span>
+<span class="k">FROM</span> <span class="nv">`project.images.image_features`</span>
+<span class="k">WHERE</span> <span class="n">category</span> <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="72-텍스트-분류를-위한-dnn">7.2 텍스트 분류를 위한 DNN</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 리뷰 감정 분석을 위한 DNN</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="n">MODEL</span> <span class="nv">`project.ml_models.sentiment_analysis_dnn`</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">model_type</span><span class="o">=</span><span class="s1">'dnn_classifier'</span><span class="p">,</span>
+  <span class="n">input_label_cols</span><span class="o">=</span><span class="p">[</span><span class="s1">'sentiment'</span><span class="p">],</span>
+  <span class="n">hidden_units</span><span class="o">=</span><span class="p">[</span><span class="mi">256</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="mi">64</span><span class="p">],</span>
+  <span class="n">dropout</span><span class="o">=</span><span class="mi">0</span><span class="p">.</span><span class="mi">4</span><span class="p">,</span>
+  <span class="n">l2_reg</span><span class="o">=</span><span class="mi">0</span><span class="p">.</span><span class="mi">01</span><span class="p">,</span>
+  <span class="n">max_iterations</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+  <span class="n">early_stop</span><span class="o">=</span><span class="k">true</span>
+<span class="p">)</span> <span class="k">AS</span>
+<span class="k">SELECT</span>
+  <span class="c1">-- 텍스트 길이 특성</span>
+  <span class="k">LENGTH</span><span class="p">(</span><span class="n">review_text</span><span class="p">)</span> <span class="k">as</span> <span class="n">text_length</span><span class="p">,</span>
+  <span class="n">ARRAY_LENGTH</span><span class="p">(</span><span class="n">SPLIT</span><span class="p">(</span><span class="n">review_text</span><span class="p">,</span> <span class="s1">' '</span><span class="p">))</span> <span class="k">as</span> <span class="n">word_count</span><span class="p">,</span>
+  <span class="n">ARRAY_LENGTH</span><span class="p">(</span><span class="n">SPLIT</span><span class="p">(</span><span class="n">review_text</span><span class="p">,</span> <span class="s1">'.'</span><span class="p">))</span> <span class="k">as</span> <span class="n">sentence_count</span><span class="p">,</span>
+  
+  <span class="c1">-- 감정 어휘 점수 (사전 계산된 특성)</span>
+  <span class="n">positive_word_count</span><span class="p">,</span>
+  <span class="n">negative_word_count</span><span class="p">,</span>
+  <span class="n">neutral_word_count</span><span class="p">,</span>
+  
+  <span class="c1">-- 구두점 사용 패턴</span>
+  <span class="n">exclamation_count</span><span class="p">,</span>
+  <span class="n">question_count</span><span class="p">,</span>
+  
+  <span class="c1">-- 대소문자 사용 패턴</span>
+  <span class="n">uppercase_ratio</span><span class="p">,</span>
+  
+  <span class="c1">-- 평점 정보 (있는 경우)</span>
+  <span class="n">rating</span><span class="p">,</span>
+  
+  <span class="c1">-- 타겟 (positive, negative, neutral)</span>
+  <span class="n">sentiment</span>
+<span class="k">FROM</span> <span class="nv">`project.reviews.processed_reviews`</span>
+<span class="k">WHERE</span> <span class="n">sentiment</span> <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="8-모델-평가-및-해석">8. 모델 평가 및 해석</h2>
+
+<h3 id="81-회귀-모델-평가">8.1 회귀 모델 평가</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 선형 회귀 모델 평가</span>
+<span class="k">SELECT</span> 
+  <span class="n">mean_absolute_error</span><span class="p">,</span>
+  <span class="n">mean_squared_error</span><span class="p">,</span>
+  <span class="n">mean_squared_log_error</span><span class="p">,</span>
+  <span class="n">median_absolute_error</span><span class="p">,</span>
+  <span class="n">r2_score</span><span class="p">,</span>
+  <span class="n">explained_variance</span>
+<span class="k">FROM</span> <span class="n">ML</span><span class="p">.</span><span class="n">EVALUATE</span><span class="p">(</span>
+  <span class="n">MODEL</span> <span class="nv">`project.ml_models.house_price_model`</span>
+<span class="p">);</span>
+
+<span class="c1">-- 예측 vs 실제값 비교</span>
+<span class="k">WITH</span> <span class="n">predictions</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">actual</span><span class="p">.</span><span class="n">price</span> <span class="k">as</span> <span class="n">actual_price</span><span class="p">,</span>
+    <span class="n">predicted_price</span><span class="p">,</span>
+    <span class="k">ABS</span><span class="p">(</span><span class="n">actual</span><span class="p">.</span><span class="n">price</span> <span class="o">-</span> <span class="n">predicted_price</span><span class="p">)</span> <span class="k">as</span> <span class="n">absolute_error</span><span class="p">,</span>
+    <span class="k">ABS</span><span class="p">((</span><span class="n">actual</span><span class="p">.</span><span class="n">price</span> <span class="o">-</span> <span class="n">predicted_price</span><span class="p">)</span> <span class="o">/</span> <span class="n">actual</span><span class="p">.</span><span class="n">price</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span> <span class="k">as</span> <span class="n">percentage_error</span>
+  <span class="k">FROM</span> <span class="n">ML</span><span class="p">.</span><span class="n">PREDICT</span><span class="p">(</span>
+    <span class="n">MODEL</span> <span class="nv">`project.ml_models.house_price_model`</span><span class="p">,</span>
+    <span class="p">(</span><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="nv">`project.real_estate.test_data`</span><span class="p">)</span>
+  <span class="p">)</span> <span class="n">pred</span>
+  <span class="k">JOIN</span> <span class="nv">`project.real_estate.test_data`</span> <span class="n">actual</span>
+  <span class="k">ON</span> <span class="n">pred</span><span class="p">.</span><span class="n">house_id</span> <span class="o">=</span> <span class="n">actual</span><span class="p">.</span><span class="n">house_id</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">ROUND</span><span class="p">(</span><span class="k">AVG</span><span class="p">(</span><span class="n">percentage_error</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span> <span class="k">as</span> <span class="n">mean_percentage_error</span><span class="p">,</span>
+  <span class="n">ROUND</span><span class="p">(</span><span class="n">PERCENTILE_CONT</span><span class="p">(</span><span class="n">percentage_error</span><span class="p">,</span> <span class="mi">0</span><span class="p">.</span><span class="mi">5</span><span class="p">)</span> <span class="n">OVER</span><span class="p">(),</span> <span class="mi">2</span><span class="p">)</span> <span class="k">as</span> <span class="n">median_percentage_error</span><span class="p">,</span>
+  <span class="n">ROUND</span><span class="p">(</span><span class="k">MAX</span><span class="p">(</span><span class="n">percentage_error</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span> <span class="k">as</span> <span class="n">max_percentage_error</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_predictions</span>
+<span class="k">FROM</span> <span class="n">predictions</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="82-분류-모델-평가">8.2 분류 모델 평가</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 분류 모델 종합 평가</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="n">ML</span><span class="p">.</span><span class="n">EVALUATE</span><span class="p">(</span>
+  <span class="n">MODEL</span> <span class="nv">`project.ml_models.customer_churn_model`</span>
+<span class="p">);</span>
+
+<span class="c1">-- 혼동 행렬 (Confusion Matrix)</span>
+<span class="k">SELECT</span> 
+  <span class="n">actual_label</span><span class="p">,</span>
+  <span class="n">predicted_label</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="k">count</span>
+<span class="k">FROM</span> <span class="n">ML</span><span class="p">.</span><span class="n">PREDICT</span><span class="p">(</span>
+  <span class="n">MODEL</span> <span class="nv">`project.ml_models.customer_churn_model`</span><span class="p">,</span>
+  <span class="p">(</span><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="nv">`project.customers.test_data`</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">actual_label</span><span class="p">,</span> <span class="n">predicted_label</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">actual_label</span><span class="p">,</span> <span class="n">predicted_label</span><span class="p">;</span>
+
+<span class="c1">-- ROC 곡선 데이터</span>
+<span class="k">SELECT</span> 
+  <span class="n">threshold</span><span class="p">,</span>
+  <span class="n">recall</span><span class="p">,</span>
+  <span class="n">false_positive_rate</span><span class="p">,</span>
+  <span class="n">true_negatives</span><span class="p">,</span>
+  <span class="n">false_positives</span><span class="p">,</span>
+  <span class="n">true_positives</span><span class="p">,</span>
+  <span class="n">false_negatives</span><span class="p">,</span>
+  <span class="nb">precision</span>
+<span class="k">FROM</span> <span class="n">ML</span><span class="p">.</span><span class="n">ROC_CURVE</span><span class="p">(</span>
+  <span class="n">MODEL</span> <span class="nv">`project.ml_models.customer_churn_model`</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="83-특성-중요도-분석">8.3 특성 중요도 분석</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 트리 기반 모델의 특성 중요도</span>
+<span class="k">SELECT</span> 
+  <span class="n">feature</span><span class="p">,</span>
+  <span class="n">importance_weight</span><span class="p">,</span>
+  <span class="n">importance_gain</span><span class="p">,</span>
+  <span class="n">importance_cover</span>
+<span class="k">FROM</span> <span class="n">ML</span><span class="p">.</span><span class="n">FEATURE_IMPORTANCE</span><span class="p">(</span>
+  <span class="n">MODEL</span> <span class="nv">`project.ml_models.boosted_tree_model`</span>
+<span class="p">)</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">importance_weight</span> <span class="k">DESC</span><span class="p">;</span>
+
+<span class="c1">-- 선형 모델의 계수</span>
+<span class="k">SELECT</span> 
+  <span class="n">feature</span><span class="p">,</span>
+  <span class="n">weight</span><span class="p">,</span>
+  <span class="k">ABS</span><span class="p">(</span><span class="n">weight</span><span class="p">)</span> <span class="k">as</span> <span class="n">abs_weight</span>
+<span class="k">FROM</span> <span class="n">ML</span><span class="p">.</span><span class="n">WEIGHTS</span><span class="p">(</span>
+  <span class="n">MODEL</span> <span class="nv">`project.ml_models.linear_model`</span>
+<span class="p">)</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">abs_weight</span> <span class="k">DESC</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="84-모델-해석">8.4 모델 해석</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- EXPLAIN_PREDICT를 사용한 개별 예측 설명</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">predicted_churn_prob</span><span class="p">,</span>
+  <span class="c1">-- 상위 기여 특성들</span>
+  <span class="p">(</span><span class="k">SELECT</span> <span class="n">feature</span> <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">top_feature_attributions</span><span class="p">)</span> <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">attribution</span> <span class="k">DESC</span> <span class="k">LIMIT</span> <span class="mi">1</span><span class="p">)</span> <span class="k">as</span> <span class="n">top_feature</span><span class="p">,</span>
+  <span class="p">(</span><span class="k">SELECT</span> <span class="n">attribution</span> <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">top_feature_attributions</span><span class="p">)</span> <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">attribution</span> <span class="k">DESC</span> <span class="k">LIMIT</span> <span class="mi">1</span><span class="p">)</span> <span class="k">as</span> <span class="n">top_attribution</span>
+<span class="k">FROM</span> <span class="n">ML</span><span class="p">.</span><span class="n">EXPLAIN_PREDICT</span><span class="p">(</span>
+  <span class="n">MODEL</span> <span class="nv">`project.ml_models.customer_churn_model`</span><span class="p">,</span>
+  <span class="p">(</span><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="nv">`project.customers.high_risk_customers`</span> <span class="k">LIMIT</span> <span class="mi">10</span><span class="p">),</span>
+  <span class="n">STRUCT</span><span class="p">(</span><span class="mi">3</span> <span class="k">as</span> <span class="n">top_k_features</span><span class="p">)</span>  <span class="c1">-- 상위 3개 특성만</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="9-모델-배포-및-운영">9. 모델 배포 및 운영</h2>
+
+<h3 id="91-배치-예측">9.1 배치 예측</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 대용량 배치 예측</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="nv">`project.predictions.daily_churn_predictions`</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">predicted_churned_probs</span><span class="p">[</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span> <span class="k">as</span> <span class="n">churn_probability</span><span class="p">,</span>
+  <span class="k">CASE</span> 
+    <span class="k">WHEN</span> <span class="n">predicted_churned_probs</span><span class="p">[</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">.</span><span class="mi">7</span> <span class="k">THEN</span> <span class="s1">'High Risk'</span>
+    <span class="k">WHEN</span> <span class="n">predicted_churned_probs</span><span class="p">[</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">.</span><span class="mi">3</span> <span class="k">THEN</span> <span class="s1">'Medium Risk'</span> 
+    <span class="k">ELSE</span> <span class="s1">'Low Risk'</span>
+  <span class="k">END</span> <span class="k">as</span> <span class="n">risk_category</span><span class="p">,</span>
+  <span class="k">CURRENT_TIMESTAMP</span><span class="p">()</span> <span class="k">as</span> <span class="n">prediction_timestamp</span>
+<span class="k">FROM</span> <span class="n">ML</span><span class="p">.</span><span class="n">PREDICT</span><span class="p">(</span>
+  <span class="n">MODEL</span> <span class="nv">`project.ml_models.customer_churn_model`</span><span class="p">,</span>
+  <span class="p">(</span><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="nv">`project.customers.active_customers`</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="k">WHERE</span> <span class="n">predicted_churned_probs</span><span class="p">[</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">.</span><span class="mi">1</span><span class="p">;</span>  <span class="c1">-- 최소 임계값 적용</span>
+</code></pre></div></div>
+
+<h3 id="92-실시간-예측-스트리밍">9.2 실시간 예측 (스트리밍)</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 실시간 사기 탐지 예측</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">VIEW</span> <span class="nv">`project.realtime.fraud_alerts`</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">transaction_id</span><span class="p">,</span>
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">transaction_amount</span><span class="p">,</span>
+  <span class="n">predicted_is_fraud_probs</span><span class="p">[</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span> <span class="k">as</span> <span class="n">fraud_probability</span><span class="p">,</span>
+  <span class="k">CASE</span> 
+    <span class="k">WHEN</span> <span class="n">predicted_is_fraud_probs</span><span class="p">[</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">.</span><span class="mi">9</span> <span class="k">THEN</span> <span class="s1">'BLOCK'</span>
+    <span class="k">WHEN</span> <span class="n">predicted_is_fraud_probs</span><span class="p">[</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">.</span><span class="mi">5</span> <span class="k">THEN</span> <span class="s1">'REVIEW'</span>
+    <span class="k">ELSE</span> <span class="s1">'APPROVE'</span>
+  <span class="k">END</span> <span class="k">as</span> <span class="n">recommendation</span><span class="p">,</span>
+  <span class="k">CURRENT_TIMESTAMP</span><span class="p">()</span> <span class="k">as</span> <span class="n">prediction_time</span>
+<span class="k">FROM</span> <span class="n">ML</span><span class="p">.</span><span class="n">PREDICT</span><span class="p">(</span>
+  <span class="n">MODEL</span> <span class="nv">`project.ml_models.fraud_detection_model`</span><span class="p">,</span>
+  <span class="p">(</span><span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="nv">`project.payments.streaming_transactions`</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="k">WHERE</span> <span class="n">predicted_is_fraud_probs</span><span class="p">[</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">.</span><span class="mi">3</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="93-모델-성능-모니터링">9.3 모델 성능 모니터링</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 모델 성능 drift 감지</span>
+<span class="k">WITH</span> <span class="n">recent_predictions</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="nb">DATE</span><span class="p">(</span><span class="n">prediction_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">prediction_date</span><span class="p">,</span>
+    <span class="k">AVG</span><span class="p">(</span><span class="n">churn_probability</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_churn_prob</span><span class="p">,</span>
+    <span class="n">STDDEV</span><span class="p">(</span><span class="n">churn_probability</span><span class="p">)</span> <span class="k">as</span> <span class="n">std_churn_prob</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">prediction_count</span>
+  <span class="k">FROM</span> <span class="nv">`project.predictions.daily_churn_predictions`</span>
+  <span class="k">WHERE</span> <span class="n">prediction_timestamp</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">30</span> <span class="k">DAY</span><span class="p">)</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="n">prediction_date</span>
+<span class="p">),</span>
+<span class="n">baseline_stats</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="k">AVG</span><span class="p">(</span><span class="n">avg_churn_prob</span><span class="p">)</span> <span class="k">as</span> <span class="n">baseline_avg</span><span class="p">,</span>
+    <span class="k">AVG</span><span class="p">(</span><span class="n">std_churn_prob</span><span class="p">)</span> <span class="k">as</span> <span class="n">baseline_std</span>
+  <span class="k">FROM</span> <span class="n">recent_predictions</span>
+  <span class="k">WHERE</span> <span class="n">prediction_date</span> <span class="o">&lt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">7</span> <span class="k">DAY</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">rp</span><span class="p">.</span><span class="n">prediction_date</span><span class="p">,</span>
+  <span class="n">rp</span><span class="p">.</span><span class="n">avg_churn_prob</span><span class="p">,</span>
+  <span class="n">bs</span><span class="p">.</span><span class="n">baseline_avg</span><span class="p">,</span>
+  <span class="k">ABS</span><span class="p">(</span><span class="n">rp</span><span class="p">.</span><span class="n">avg_churn_prob</span> <span class="o">-</span> <span class="n">bs</span><span class="p">.</span><span class="n">baseline_avg</span><span class="p">)</span> <span class="k">as</span> <span class="n">drift_magnitude</span><span class="p">,</span>
+  <span class="k">CASE</span> 
+    <span class="k">WHEN</span> <span class="k">ABS</span><span class="p">(</span><span class="n">rp</span><span class="p">.</span><span class="n">avg_churn_prob</span> <span class="o">-</span> <span class="n">bs</span><span class="p">.</span><span class="n">baseline_avg</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">bs</span><span class="p">.</span><span class="n">baseline_std</span> <span class="k">THEN</span> <span class="s1">'HIGH_DRIFT'</span>
+    <span class="k">WHEN</span> <span class="k">ABS</span><span class="p">(</span><span class="n">rp</span><span class="p">.</span><span class="n">avg_churn_prob</span> <span class="o">-</span> <span class="n">bs</span><span class="p">.</span><span class="n">baseline_avg</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">bs</span><span class="p">.</span><span class="n">baseline_std</span> <span class="k">THEN</span> <span class="s1">'MEDIUM_DRIFT'</span>
+    <span class="k">ELSE</span> <span class="s1">'NORMAL'</span>
+  <span class="k">END</span> <span class="k">as</span> <span class="n">drift_status</span>
+<span class="k">FROM</span> <span class="n">recent_predictions</span> <span class="n">rp</span>
+<span class="k">CROSS</span> <span class="k">JOIN</span> <span class="n">baseline_stats</span> <span class="n">bs</span>
+<span class="k">WHERE</span> <span class="n">rp</span><span class="p">.</span><span class="n">prediction_date</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">7</span> <span class="k">DAY</span><span class="p">)</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">rp</span><span class="p">.</span><span class="n">prediction_date</span> <span class="k">DESC</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="94-모델-재학습-자동화">9.4 모델 재학습 자동화</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 모델 재학습 조건 확인 및 실행</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">PROCEDURE</span> <span class="nv">`project.ml_ops.retrain_churn_model`</span><span class="p">()</span>
+<span class="k">BEGIN</span>
+  <span class="k">DECLARE</span> <span class="n">model_age_days</span> <span class="n">INT64</span><span class="p">;</span>
+  <span class="k">DECLARE</span> <span class="n">recent_accuracy</span> <span class="n">FLOAT64</span><span class="p">;</span>
+  <span class="k">DECLARE</span> <span class="n">retrain_needed</span> <span class="nb">BOOL</span> <span class="k">DEFAULT</span> <span class="k">FALSE</span><span class="p">;</span>
+  
+  <span class="c1">-- 모델 나이 확인</span>
+  <span class="k">SET</span> <span class="n">model_age_days</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="k">SELECT</span> <span class="n">DATE_DIFF</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="k">EXTRACT</span><span class="p">(</span><span class="nb">DATE</span> <span class="k">FROM</span> <span class="n">creation_time</span><span class="p">),</span> <span class="k">DAY</span><span class="p">)</span>
+    <span class="k">FROM</span> <span class="nv">`project.ml_models.INFORMATION_SCHEMA.MODELS`</span>
+    <span class="k">WHERE</span> <span class="n">model_name</span> <span class="o">=</span> <span class="s1">'customer_churn_model'</span>
+  <span class="p">);</span>
+  
+  <span class="c1">-- 최근 정확도 확인</span>
+  <span class="k">SET</span> <span class="n">recent_accuracy</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="k">SELECT</span> <span class="n">accuracy</span> 
+    <span class="k">FROM</span> <span class="nv">`project.ml_ops.model_performance_log`</span>
+    <span class="k">WHERE</span> <span class="n">model_name</span> <span class="o">=</span> <span class="s1">'customer_churn_model'</span>
+      <span class="k">AND</span> <span class="n">evaluation_date</span> <span class="o">=</span> <span class="k">CURRENT_DATE</span><span class="p">()</span>
+  <span class="p">);</span>
+  
+  <span class="c1">-- 재학습 조건 확인</span>
+  <span class="n">IF</span> <span class="n">model_age_days</span> <span class="o">&gt;</span> <span class="mi">30</span> <span class="k">OR</span> <span class="n">recent_accuracy</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">.</span><span class="mi">85</span> <span class="k">THEN</span>
+    <span class="k">SET</span> <span class="n">retrain_needed</span> <span class="o">=</span> <span class="k">TRUE</span><span class="p">;</span>
+  <span class="k">END</span> <span class="n">IF</span><span class="p">;</span>
+  
+  <span class="c1">-- 재학습 실행</span>
+  <span class="n">IF</span> <span class="n">retrain_needed</span> <span class="k">THEN</span>
+    <span class="c1">-- 새로운 학습 데이터로 모델 재생성</span>
+    <span class="k">EXECUTE</span> <span class="k">IMMEDIATE</span> <span class="nv">"</span><span class="se">""</span><span class="nv">
+      CREATE OR REPLACE MODEL `project.ml_models.customer_churn_model`
+      OPTIONS(
+        model_type='logistic_reg',
+        input_label_cols=['churned'],
+        auto_class_weights=true
+      ) AS
+      SELECT * FROM `project.customers.updated_training_data`
+      WHERE training_date &gt;= DATE_SUB(CURRENT_DATE(), INTERVAL 365 DAY)
+    </span><span class="se">""</span><span class="nv">"</span><span class="p">;</span>
+    
+    <span class="c1">-- 재학습 로그 기록</span>
+    <span class="k">INSERT</span> <span class="k">INTO</span> <span class="nv">`project.ml_ops.retraining_log`</span> <span class="p">(</span>
+      <span class="n">model_name</span><span class="p">,</span>
+      <span class="n">retrain_date</span><span class="p">,</span>
+      <span class="n">trigger_reason</span><span class="p">,</span>
+      <span class="n">previous_accuracy</span><span class="p">,</span>
+      <span class="n">model_age_days</span>
+    <span class="p">)</span> <span class="k">VALUES</span> <span class="p">(</span>
+      <span class="s1">'customer_churn_model'</span><span class="p">,</span>
+      <span class="k">CURRENT_DATE</span><span class="p">(),</span>
+      <span class="k">CASE</span> 
+        <span class="k">WHEN</span> <span class="n">model_age_days</span> <span class="o">&gt;</span> <span class="mi">30</span> <span class="k">THEN</span> <span class="s1">'MODEL_AGE'</span>
+        <span class="k">ELSE</span> <span class="s1">'LOW_ACCURACY'</span>
+      <span class="k">END</span><span class="p">,</span>
+      <span class="n">recent_accuracy</span><span class="p">,</span>
+      <span class="n">model_age_days</span>
+    <span class="p">);</span>
+  <span class="k">END</span> <span class="n">IF</span><span class="p">;</span>
+<span class="k">END</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="10-실제-활용-사례">10. 실제 활용 사례</h2>
+
+<h3 id="101-추천-시스템">10.1 추천 시스템</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 협업 필터링 기반 상품 추천</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="n">MODEL</span> <span class="nv">`project.ml_models.product_recommendation`</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">model_type</span><span class="o">=</span><span class="s1">'matrix_factorization'</span><span class="p">,</span>
+  <span class="n">user_col</span><span class="o">=</span><span class="s1">'customer_id'</span><span class="p">,</span>
+  <span class="n">item_col</span><span class="o">=</span><span class="s1">'product_id'</span><span class="p">,</span> 
+  <span class="n">rating_col</span><span class="o">=</span><span class="s1">'rating'</span><span class="p">,</span>
+  <span class="n">l2_reg</span><span class="o">=</span><span class="mi">0</span><span class="p">.</span><span class="mi">01</span><span class="p">,</span>
+  <span class="n">num_factors</span><span class="o">=</span><span class="mi">50</span>
+<span class="p">)</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">product_id</span><span class="p">,</span>
+  <span class="n">rating</span>
+<span class="k">FROM</span> <span class="nv">`project.ecommerce.customer_ratings`</span>
+<span class="k">WHERE</span> <span class="n">rating</span> <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span><span class="p">;</span>
+
+<span class="c1">-- 개인화된 상품 추천</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">product_id</span><span class="p">,</span>
+  <span class="n">predicted_rating</span><span class="p">,</span>
+  <span class="n">ROW_NUMBER</span><span class="p">()</span> <span class="n">OVER</span> <span class="p">(</span>
+    <span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">customer_id</span> 
+    <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">predicted_rating</span> <span class="k">DESC</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">recommendation_rank</span>
+<span class="k">FROM</span> <span class="n">ML</span><span class="p">.</span><span class="n">RECOMMEND</span><span class="p">(</span>
+  <span class="n">MODEL</span> <span class="nv">`project.ml_models.product_recommendation`</span>
+<span class="p">)</span>
+<span class="k">WHERE</span> <span class="n">customer_id</span> <span class="k">IN</span> <span class="p">(</span><span class="s1">'CUST001'</span><span class="p">,</span> <span class="s1">'CUST002'</span><span class="p">,</span> <span class="s1">'CUST003'</span><span class="p">)</span>
+  <span class="k">AND</span> <span class="n">predicted_rating</span> <span class="o">&gt;=</span> <span class="mi">4</span><span class="p">.</span><span class="mi">0</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">customer_id</span><span class="p">,</span> <span class="n">recommendation_rank</span>
+<span class="k">LIMIT</span> <span class="mi">30</span><span class="p">;</span>  <span class="c1">-- 각 고객에게 상위 10개 추천</span>
+</code></pre></div></div>
+
+<h3 id="102-수요-예측">10.2 수요 예측</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 소매점 수요 예측 파이프라인</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="n">MODEL</span> <span class="nv">`project.ml_models.retail_demand_forecast`</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">model_type</span><span class="o">=</span><span class="s1">'arima_plus'</span><span class="p">,</span>
+  <span class="n">time_series_timestamp_col</span><span class="o">=</span><span class="s1">'date'</span><span class="p">,</span>
+  <span class="n">time_series_data_col</span><span class="o">=</span><span class="s1">'demand'</span><span class="p">,</span>
+  <span class="n">time_series_id_col</span><span class="o">=</span><span class="s1">'store_product_id'</span><span class="p">,</span>
+  <span class="n">auto_arima</span><span class="o">=</span><span class="k">true</span><span class="p">,</span>
+  <span class="n">holiday_region</span><span class="o">=</span><span class="s1">'US'</span>
+<span class="p">)</span> <span class="k">AS</span>
+<span class="k">SELECT</span>
+  <span class="n">CONCAT</span><span class="p">(</span><span class="n">store_id</span><span class="p">,</span> <span class="s1">'_'</span><span class="p">,</span> <span class="n">product_id</span><span class="p">)</span> <span class="k">as</span> <span class="n">store_product_id</span><span class="p">,</span>
+  <span class="nb">date</span><span class="p">,</span>
+  <span class="n">quantity_sold</span> <span class="k">as</span> <span class="n">demand</span><span class="p">,</span>
+  
+  <span class="c1">-- 외부 요인</span>
+  <span class="n">promotion_flag</span><span class="p">,</span>
+  <span class="n">competitor_promo_count</span><span class="p">,</span>
+  <span class="n">temperature</span><span class="p">,</span>
+  <span class="n">precipitation</span><span class="p">,</span>
+  <span class="n">local_events_count</span>
+<span class="k">FROM</span> <span class="nv">`project.retail.daily_sales`</span>
+<span class="k">WHERE</span> <span class="nb">date</span> <span class="k">BETWEEN</span> <span class="s1">'2021-01-01'</span> <span class="k">AND</span> <span class="s1">'2023-12-31'</span>
+  <span class="k">AND</span> <span class="n">quantity_sold</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">;</span>
+
+<span class="c1">-- 재고 최적화를 위한 예측</span>
+<span class="k">WITH</span> <span class="n">demand_forecast</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">SPLIT</span><span class="p">(</span><span class="n">forecast_id</span><span class="p">,</span> <span class="s1">'_'</span><span class="p">)[</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span> <span class="k">as</span> <span class="n">store_id</span><span class="p">,</span>
+    <span class="n">SPLIT</span><span class="p">(</span><span class="n">forecast_id</span><span class="p">,</span> <span class="s1">'_'</span><span class="p">)[</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span> <span class="k">as</span> <span class="n">product_id</span><span class="p">,</span>
+    <span class="n">forecast_timestamp</span><span class="p">,</span>
+    <span class="n">forecast_value</span> <span class="k">as</span> <span class="n">predicted_demand</span><span class="p">,</span>
+    <span class="n">prediction_interval_upper_bound</span> <span class="k">as</span> <span class="n">max_demand</span>
+  <span class="k">FROM</span> <span class="n">ML</span><span class="p">.</span><span class="n">FORECAST</span><span class="p">(</span>
+    <span class="n">MODEL</span> <span class="nv">`project.ml_models.retail_demand_forecast`</span><span class="p">,</span>
+    <span class="n">STRUCT</span><span class="p">(</span><span class="mi">7</span> <span class="k">AS</span> <span class="n">horizon</span><span class="p">,</span> <span class="mi">0</span><span class="p">.</span><span class="mi">95</span> <span class="k">AS</span> <span class="n">confidence_level</span><span class="p">)</span>
+  <span class="p">)</span>
+<span class="p">),</span>
+<span class="n">inventory_recommendations</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">df</span><span class="p">.</span><span class="o">*</span><span class="p">,</span>
+    <span class="c1">-- 안전재고 계산 (95% 신뢰구간 상한 + 버퍼)</span>
+    <span class="n">CEIL</span><span class="p">(</span><span class="n">df</span><span class="p">.</span><span class="n">max_demand</span> <span class="o">*</span> <span class="mi">1</span><span class="p">.</span><span class="mi">1</span><span class="p">)</span> <span class="k">as</span> <span class="n">recommended_stock</span><span class="p">,</span>
+    
+    <span class="c1">-- 현재 재고와 비교</span>
+    <span class="n">COALESCE</span><span class="p">(</span><span class="n">inv</span><span class="p">.</span><span class="n">current_stock</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="k">as</span> <span class="n">current_stock</span><span class="p">,</span>
+    <span class="n">GREATEST</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">CEIL</span><span class="p">(</span><span class="n">df</span><span class="p">.</span><span class="n">max_demand</span> <span class="o">*</span> <span class="mi">1</span><span class="p">.</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">COALESCE</span><span class="p">(</span><span class="n">inv</span><span class="p">.</span><span class="n">current_stock</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span> <span class="k">as</span> <span class="n">reorder_quantity</span>
+    
+  <span class="k">FROM</span> <span class="n">demand_forecast</span> <span class="n">df</span>
+  <span class="k">LEFT</span> <span class="k">JOIN</span> <span class="nv">`project.retail.current_inventory`</span> <span class="n">inv</span>
+    <span class="k">ON</span> <span class="n">df</span><span class="p">.</span><span class="n">store_id</span> <span class="o">=</span> <span class="n">inv</span><span class="p">.</span><span class="n">store_id</span> 
+    <span class="k">AND</span> <span class="n">df</span><span class="p">.</span><span class="n">product_id</span> <span class="o">=</span> <span class="n">inv</span><span class="p">.</span><span class="n">product_id</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">store_id</span><span class="p">,</span>
+  <span class="n">product_id</span><span class="p">,</span>
+  <span class="n">predicted_demand</span><span class="p">,</span>
+  <span class="n">recommended_stock</span><span class="p">,</span>
+  <span class="n">current_stock</span><span class="p">,</span>
+  <span class="n">reorder_quantity</span><span class="p">,</span>
+  <span class="k">CASE</span> 
+    <span class="k">WHEN</span> <span class="n">reorder_quantity</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">THEN</span> <span class="s1">'REORDER_NEEDED'</span>
+    <span class="k">WHEN</span> <span class="n">current_stock</span> <span class="o">&gt;</span> <span class="n">recommended_stock</span> <span class="o">*</span> <span class="mi">2</span> <span class="k">THEN</span> <span class="s1">'OVERSTOCK'</span>
+    <span class="k">ELSE</span> <span class="s1">'OPTIMAL'</span>
+  <span class="k">END</span> <span class="k">as</span> <span class="n">inventory_status</span>
+<span class="k">FROM</span> <span class="n">inventory_recommendations</span>
+<span class="k">WHERE</span> <span class="n">forecast_timestamp</span> <span class="o">=</span> <span class="n">DATE_ADD</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">1</span> <span class="k">DAY</span><span class="p">)</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">reorder_quantity</span> <span class="k">DESC</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="103-가격-최적화">10.3 가격 최적화</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 동적 가격 책정을 위한 수요 탄력성 모델</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="n">MODEL</span> <span class="nv">`project.ml_models.price_elasticity_model`</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">model_type</span><span class="o">=</span><span class="s1">'linear_reg'</span><span class="p">,</span>
+  <span class="n">input_label_cols</span><span class="o">=</span><span class="p">[</span><span class="s1">'quantity_sold'</span><span class="p">]</span>
+<span class="p">)</span> <span class="k">AS</span>
+<span class="k">SELECT</span>
+  <span class="n">product_id</span><span class="p">,</span>
+  
+  <span class="c1">-- 가격 관련 변수</span>
+  <span class="n">price</span><span class="p">,</span>
+  <span class="n">LOG</span><span class="p">(</span><span class="n">price</span><span class="p">)</span> <span class="k">as</span> <span class="n">log_price</span><span class="p">,</span>
+  
+  <span class="c1">-- 경쟁사 가격 정보</span>
+  <span class="n">competitor_avg_price</span><span class="p">,</span>
+  <span class="n">price</span> <span class="o">/</span> <span class="n">competitor_avg_price</span> <span class="k">as</span> <span class="n">price_ratio</span><span class="p">,</span>
+  
+  <span class="c1">-- 시간 요인</span>
+  <span class="k">EXTRACT</span><span class="p">(</span><span class="k">MONTH</span> <span class="k">FROM</span> <span class="n">sale_date</span><span class="p">)</span> <span class="k">as</span> <span class="k">month</span><span class="p">,</span>
+  <span class="k">EXTRACT</span><span class="p">(</span><span class="n">DAYOFWEEK</span> <span class="k">FROM</span> <span class="n">sale_date</span><span class="p">)</span> <span class="k">as</span> <span class="n">day_of_week</span><span class="p">,</span>
+  
+  <span class="c1">-- 프로모션 효과</span>
+  <span class="n">discount_percent</span><span class="p">,</span>
+  <span class="n">promotion_type</span><span class="p">,</span>
+  
+  <span class="c1">-- 재고 수준</span>
+  <span class="n">inventory_level</span><span class="p">,</span>
+  
+  <span class="c1">-- 고객 특성</span>
+  <span class="n">customer_segment</span><span class="p">,</span>
+  
+  <span class="c1">-- 타겟 변수</span>
+  <span class="n">quantity_sold</span>
+  
+<span class="k">FROM</span> <span class="nv">`project.sales.detailed_transactions`</span>
+<span class="k">WHERE</span> <span class="n">sale_date</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">730</span> <span class="k">DAY</span><span class="p">);</span>
+
+<span class="c1">-- 최적 가격 시뮬레이션</span>
+<span class="k">WITH</span> <span class="n">price_scenarios</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">product_id</span><span class="p">,</span>
+    <span class="n">current_price</span><span class="p">,</span>
+    <span class="n">scenario_price</span><span class="p">,</span>
+    <span class="n">scenario_price</span> <span class="o">/</span> <span class="n">current_price</span> <span class="o">-</span> <span class="mi">1</span> <span class="k">as</span> <span class="n">price_change_pct</span>
+  <span class="k">FROM</span> <span class="p">(</span>
+    <span class="k">SELECT</span> 
+      <span class="n">product_id</span><span class="p">,</span>
+      <span class="n">current_price</span><span class="p">,</span>
+      <span class="c1">-- 가격 시나리오 생성 (-20% ~ +20%)</span>
+      <span class="n">GENERATE_ARRAY</span><span class="p">(</span><span class="n">current_price</span> <span class="o">*</span> <span class="mi">0</span><span class="p">.</span><span class="mi">8</span><span class="p">,</span> <span class="n">current_price</span> <span class="o">*</span> <span class="mi">1</span><span class="p">.</span><span class="mi">2</span><span class="p">,</span> <span class="n">current_price</span> <span class="o">*</span> <span class="mi">0</span><span class="p">.</span><span class="mi">05</span><span class="p">)</span> <span class="k">as</span> <span class="n">price_scenarios</span>
+    <span class="k">FROM</span> <span class="nv">`project.products.current_prices`</span>
+  <span class="p">),</span>
+  <span class="k">UNNEST</span><span class="p">(</span><span class="n">price_scenarios</span><span class="p">)</span> <span class="k">as</span> <span class="n">scenario_price</span>
+<span class="p">),</span>
+<span class="n">demand_predictions</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">ps</span><span class="p">.</span><span class="n">product_id</span><span class="p">,</span>
+    <span class="n">ps</span><span class="p">.</span><span class="n">scenario_price</span><span class="p">,</span>
+    <span class="n">ps</span><span class="p">.</span><span class="n">price_change_pct</span><span class="p">,</span>
+    <span class="n">predicted_quantity_sold</span>
+  <span class="k">FROM</span> <span class="n">price_scenarios</span> <span class="n">ps</span>
+  <span class="k">JOIN</span> <span class="n">ML</span><span class="p">.</span><span class="n">PREDICT</span><span class="p">(</span>
+    <span class="n">MODEL</span> <span class="nv">`project.ml_models.price_elasticity_model`</span><span class="p">,</span>
+    <span class="p">(</span><span class="k">SELECT</span> 
+       <span class="n">product_id</span><span class="p">,</span>
+       <span class="n">scenario_price</span> <span class="k">as</span> <span class="n">price</span><span class="p">,</span>
+       <span class="n">LOG</span><span class="p">(</span><span class="n">scenario_price</span><span class="p">)</span> <span class="k">as</span> <span class="n">log_price</span><span class="p">,</span>
+       <span class="n">competitor_avg_price</span><span class="p">,</span>
+       <span class="n">scenario_price</span> <span class="o">/</span> <span class="n">competitor_avg_price</span> <span class="k">as</span> <span class="n">price_ratio</span><span class="p">,</span>
+       <span class="k">EXTRACT</span><span class="p">(</span><span class="k">MONTH</span> <span class="k">FROM</span> <span class="k">CURRENT_DATE</span><span class="p">())</span> <span class="k">as</span> <span class="k">month</span><span class="p">,</span>
+       <span class="k">EXTRACT</span><span class="p">(</span><span class="n">DAYOFWEEK</span> <span class="k">FROM</span> <span class="k">CURRENT_DATE</span><span class="p">())</span> <span class="k">as</span> <span class="n">day_of_week</span><span class="p">,</span>
+       <span class="mi">0</span> <span class="k">as</span> <span class="n">discount_percent</span><span class="p">,</span>
+       <span class="s1">'none'</span> <span class="k">as</span> <span class="n">promotion_type</span><span class="p">,</span>
+       <span class="mi">100</span> <span class="k">as</span> <span class="n">inventory_level</span><span class="p">,</span>
+       <span class="s1">'regular'</span> <span class="k">as</span> <span class="n">customer_segment</span>
+     <span class="k">FROM</span> <span class="n">price_scenarios</span><span class="p">)</span>
+  <span class="p">)</span> <span class="n">pred</span> <span class="k">USING</span> <span class="p">(</span><span class="n">product_id</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">product_id</span><span class="p">,</span>
+  <span class="n">scenario_price</span><span class="p">,</span>
+  <span class="n">price_change_pct</span><span class="p">,</span>
+  <span class="n">predicted_quantity_sold</span><span class="p">,</span>
+  <span class="c1">-- 수익 계산 (비용은 별도 테이블에서 조인)</span>
+  <span class="n">scenario_price</span> <span class="o">*</span> <span class="n">predicted_quantity_sold</span> <span class="k">as</span> <span class="n">projected_revenue</span><span class="p">,</span>
+  <span class="c1">-- 최적 가격 식별</span>
+  <span class="n">ROW_NUMBER</span><span class="p">()</span> <span class="n">OVER</span> <span class="p">(</span>
+    <span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">product_id</span> 
+    <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">scenario_price</span> <span class="o">*</span> <span class="n">predicted_quantity_sold</span> <span class="k">DESC</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">revenue_rank</span>
+<span class="k">FROM</span> <span class="n">demand_predictions</span>
+<span class="k">WHERE</span> <span class="n">predicted_quantity_sold</span> <span class="o">&gt;</span> <span class="mi">0</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">product_id</span><span class="p">,</span> <span class="n">revenue_rank</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<p>BigQuery ML을 활용하면 복잡한 ML 인프라 구축 없이도 강력한 머신러닝 모델을 개발하고 운영할 수 있습니다. SQL 기반의 간편한 인터페이스와 BigQuery의 확장성을 통해 대규모 데이터 과학 프로젝트를 효율적으로 수행할 수 있습니다.</p>
+
+
+  
+</section>
+
+
+  <div class="chapter-pager">
+
+    
+      
+      <a
+        href="/bigquery-workbook/chapters/060-governance/000-index.html"
+        class="chapter-next "
+        aria-label="Next page: Governance"
+        data-level="1.1"
+        data-path="/bigquery-workbook/chapters/060-governance/000-index.html">
+        <div class="pager-arrow">
+          <i class="fa fa-arrow-right"></i>
+        </div>
+        <div class="pager-labels">
+          <div class="part">
+            Next:
+            
+              Part 6.
+            
+          </div>
+          <div class="chapter-label">
+            Governance
+          </div>
+        </div>
+      </a>
+    
+
+    
+      
+      <a
+        href="/bigquery-workbook/chapters/050-ml/000-index.html"
+        class="chapter-prev "
+        aria-label="Previous page: Ml"
+        data-level="1.1"
+        data-path="/bigquery-workbook/chapters/050-ml/000-index.html">
+        <div class="pager-arrow">
+          <i class="fa fa-arrow-left"></i>
+        </div>
+        <div class="pager-labels">
+          <div class="part">
+            Previous:
+            
+              Part 5.
+            
+          </div>
+          <div class="chapter-label">
+            Ml
+          </div>
+        </div>
+      </a>
+    
+
+    <div style="clear: both;"></div>
+  </div>
+  <!-- .chapter-pager -->
+
+
+
+              
+
+            </div>
+            <!-- .page-inner -->
+          </div>
+          <!-- .page-wrapper -->
+        </div>
+        <!-- .body-inner -->
+        <div class="page-footer">
+          <div class="google-colors">
+  <span class="blue"></span>
+  <span class="red"></span>
+  <span class="yellow"></span>
+  <span class="green"></span>
+</div>
+
+
+          <div class="bottom-nav">
+            <a href="/bigquery-workbook/index.html" class="book-title">BigQuery Workbook</a>
+            <span class="copyright">&copy; 2026 Seonghak Hong</span>
+          </div>
+
+          
+            <div class="copyright">
+              
+              
+              
+              &copy;
+              
+                
+                -
+              2026
+              Seonghak Hong
+              
+            </div>
+          
+
+        </div>
+        <!-- .chapter-footer -->
+
+      </div>
+      <!-- .book-body -->
+    </div>
+    <!-- .book --><!--
+<script src="/bigquery-workbook/assets/chapterbook/require.js"></script>
+<script src="/bigquery-workbook/assets/chapterbook/jquery-3.6.0.min.js"></script>
+-->
+
+<script src="/bigquery-workbook/assets/gitbook/gitbook.js"></script>
+<script src="/bigquery-workbook/assets/gitbook/theme.js"></script>
+
+<script src="/bigquery-workbook/assets/chapterbook/chapterbook.js"></script>
+
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+
+<!--
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-sharing/buttons.js"></script>
+-->
+
+<!-- <script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+<script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search.js"></script> -->
+
+<!-- // JG
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/jquery.mark.min.js"></script>
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/search.js"></script>
+-->
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.js"></script>
+
+<!--
+<script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+-->
+
+
+<script>
+      // var gitbook = gitbook || [];
+      gitbook.push(function() {
+        gitbook.page.hasChanged({
+  "page": {
+    "title": "Introduction",
+    "level": "1.1",
+    "depth": 1,
+    "dir": "ltr"
+  },
+
+  "config": {
+   "plugins": ["fontsettings"],
+    "styles": {
+      "ebook": "styles/ebook.css",
+      "epub": "styles/epub.css",
+      "mobi": "styles/mobi.css",
+      "pdf": "styles/pdf.css",
+      "print": "styles/print.css",
+      "website": "styles/website.css"
+    },
+    "pluginsConfig": {
+      "fontsettings": {
+        "family": "sans",
+        "size": 0,
+        "theme": "white"
+      },
+      "theme-default": {
+        "showLevel": false,
+        "styles": {
+          "ebook": "styles/ebook.css",
+          "epub": "styles/epub.css",
+          "mobi": "styles/mobi.css",
+          "pdf": "styles/pdf.css",
+          "print": "styles/print.css",
+          "website": "styles/website.css"
+        }
+      }
+    },
+    "theme": "default",
+    "author": "",
+    "pdf": {
+      "pageNumbers": true,
+      "fontSize": 12,
+      "fontFamily": "Arial",
+      "paperSize": "a4",
+      "chapterMark": "pagebreak",
+      "pageBreaksBefore": "/",
+      "margin": {
+        "right": 62,
+        "left": 62,
+        "top": 56,
+        "bottom": 56
+      }
+    },
+    "structure": {
+      "langs": "LANGS.md",
+      "readme": "README.md",
+    },
+    "variables": {},
+    "title": "BigQuery Workbook",
+    "language": "en",
+    "gitbook": "*"
+  },
+  "file": {
+    "path": "_chapters/050-ml/010-bigquery-ml.md",
+    "mtime": "2026-01-21 20:14:15 +0900",
+    "type": "markdown"
+  },
+  "gitbook": {
+    "version": "",
+    "time": "2026-01-21 20:14:15 +0900"
+  },
+  "basePath": "/bigquery-workbook",
+  "book": {
+    "language": ""
+  }
+}
+);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,4672 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    
+<!-- 웹폰트 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google Sans (영문용) + Noto Sans KR (한글용) + Noto Serif (Serif 영문용) - Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<!-- 리디바탕 (Serif용) - 눈누 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/RIDIBatang/RIDIBatang.css" type="text/css"/>
+<!-- Cascadia Code (코드용) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@4.2.1/index.css" type="text/css"/>
+
+
+<meta charset="UTF-8">
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"><title>빅쿼리 배열과 구조체 · BigQuery Workbook</title><meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="description" content="BigQuery 기능에 대한 종합 문서 및 실습 예제">
+
+<meta name="generator" content="Jekyll (using jekyll-chapterbook theme)"><meta name="author" content="Seonghak Hong"><link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/style.css">
+<link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-fontsettings/website.css"><!--
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/search.css">
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.css">
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/rouge/colorful.css">
+  --><link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/custom.css">
+<link rel="stylesheet" href="/bigquery-workbook/assets/chapterbook/chapterbook.css">
+
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<!--
+<link
+  rel="apple-touch-icon-precomposed"
+  sizes="152x152"
+  href="/bigquery-workbook/assets/gitbook/images/apple-touch-icon-precomposed-152.png">
+-->
+
+
+
+
+
+
+<script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']]
+    },
+    svg: {
+      fontCache: 'global'
+    }
+  };
+</script>
+
+    
+      
+        <link rel="prev" href="/bigquery-workbook/chapters/030-data/030-json.html" />
+      
+
+      
+        <link rel="next" href="/bigquery-workbook/chapters/040-sql/000-index.html" />
+      
+    
+
+  </head>
+  <body>
+    <div class="book">
+      
+  <div class="book-summary">
+    <nav role="navigation">
+      <div class="google-colors">
+        <span class="blue"></span>
+        <span class="red"></span>
+        <span class="yellow"></span>
+        <span class="green"></span>
+      </div>
+      <ul class="summary chapter-summary">
+
+        
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="/bigquery-workbook/index.html" class="">Home</a>
+            </li>
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="https://github.com/mz-seonghak/bigquery-workbook" class="">GitHub</a>
+            </li>
+          
+          <li class="divider"></li>
+        
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/contents.html">
+              
+              목차
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/010-core/000-index.html">
+              
+              Part 1: Core
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/010-slot.html">
+              
+                1.
+              
+              빅쿼리 슬롯
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/020-partition.html">
+              
+                2.
+              
+              빅쿼리 파티션
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/025-partition-timezone.html">
+              
+                3.
+              
+              빅쿼리 파티션 타임존
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/030-cluster.html">
+              
+                4.
+              
+              빅쿼리 클러스터
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/040-view.html">
+              
+                5.
+              
+              빅쿼리 뷰
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/050-materialized-view.html">
+              
+                6.
+              
+              빅쿼리 Materialized View
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/055-materialized-view-history.html">
+              
+                7.
+              
+              Materialized View 히스토리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/020-performance/000-index.html">
+              
+              Part 2: Performance
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/010-advanced-optimization.html">
+              
+                8.
+              
+              성능 최적화 고급
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/020-scan-cost-optimization.html">
+              
+                9.
+              
+              스캔 비용 최적화
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/030-scan-cost-caution.html">
+              
+                10.
+              
+              스캔 비용 주의사항
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/030-data/000-index.html">
+              
+              Part 3: Data
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/010-streaming.html">
+              
+                11.
+              
+              빅쿼리 스트리밍
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/020-external-table.html">
+              
+                12.
+              
+              빅쿼리 익스터널 테이블
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/030-json.html">
+              
+                13.
+              
+              빅쿼리 JSON 처리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter active">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/040-array-struct.html">
+              
+                14.
+              
+              빅쿼리 배열과 구조체
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+              
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/040-sql/000-index.html">
+              
+              Part 4: Sql
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/010-cte.html">
+              
+                15.
+              
+              빅쿼리 CTE
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/020-window-function.html">
+              
+                16.
+              
+              빅쿼리 윈도우 함수
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/030-geospatial.html">
+              
+                17.
+              
+              빅쿼리 지리공간 함수
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/040-ctas.html">
+              
+                18.
+              
+              빅쿼리 CTAS
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/050-ml/000-index.html">
+              
+              Part 5: Ml
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/050-ml/010-bigquery-ml.html">
+              
+                19.
+              
+              빅쿼리 ML
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/060-governance/000-index.html">
+              
+              Part 6: Governance
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/060-governance/010-data-governance.html">
+              
+                20.
+              
+              데이터 거버넌스
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/060-governance/020-security.html">
+              
+                21.
+              
+              보안 관리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/070-operations/000-index.html">
+              
+              Part 7: Operations
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/010-slot-pricing.html">
+              
+                22.
+              
+              슬롯 요금제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/020-slot-autoscaling.html">
+              
+                23.
+              
+              슬롯 자동 스케일링
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/030-monitoring.html">
+              
+                24.
+              
+              빅쿼리 모니터링
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/040-scheduled-query.html">
+              
+                25.
+              
+              스케줄된 쿼리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/080-workflow/000-index.html">
+              
+              Part 8: Workflow
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/010-dataform.html">
+              
+                26.
+              
+              빅쿼리 데이터폼
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/020-dataform-ui.html">
+              
+                27.
+              
+              데이터폼 UI
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/030-api.html">
+              
+                28.
+              
+              API 활용
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/090-migration/000-index.html">
+              
+              Part 9: Migration
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/010-oracle-procedure.html">
+              
+                29.
+              
+              Oracle 스토어드 프로시저 이관
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/020-oracle-function.html">
+              
+                30.
+              
+              Oracle Function 이관
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/030-duckdb.html">
+              
+                31.
+              
+              DuckDB 연동
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/100-examples/000-index.html">
+              
+              Part 10: Examples
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/100-examples/010-slot-examples.html">
+              
+                32.
+              
+              슬롯 관리 예제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/100-examples/020-partition-examples.html">
+              
+                33.
+              
+              파티션 활용 예제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+        
+          <li class="divider"></li>
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="https://cloud.google.com/bigquery/docs" class="">BigQuery 공식 문서</a>
+            </li>
+          
+        
+
+      </ul>
+    </nav>
+  </div>
+  
+
+      <div class="book-body">
+        <div class="book-header" role="navigation">
+          
+            <a
+              href="https://github.com/mz-seonghak/bigquery-workbook/edit/main/docs/_chapters/030-data/040-array-struct.md"
+              target="_blank"
+              title="Edit on GitHub"
+              class="github-edit-link">
+              <i class="fa fa-github"></i>
+            </a>
+          
+          <h1>
+            <a href="/bigquery-workbook/index.html">BigQuery Workbook</a>
+          </h1>
+        </div>
+        <!-- .book-header -->
+
+        <div class="body-inner">
+          <div
+            class="page-wrapper"
+            tabindex="-1"
+            role="main">
+            <div class="page-inner ">
+
+              
+
+              
+
+
+
+
+  <nav aria-label="Breadcrumb" class="breadcrumb markdown-section">
+    <ul>
+      
+        
+          <li>
+              
+              <a href="/bigquery-workbook/contents.html">
+            
+              
+              Book
+            
+              </a>
+            
+          </li>
+      
+
+      
+        
+        <li >
+          
+            <a href="/bigquery-workbook/contents.html">
+          
+            Contents
+          
+            </a>
+          
+        </li>
+      
+
+      
+
+      
+        
+
+          
+            
+              <li class="breadcrumb-part">
+                
+                  <a href="/bigquery-workbook/chapters/030-data/000-index.html">
+                
+                Part 3: Data
+                
+                  </a>
+                
+              </li>
+            
+          
+
+          
+            <li class="no-arrow">
+              Chapter 14.
+            </li>
+          
+
+        
+      
+    </ul>
+  </nav>
+
+  
+    <h1
+      id="array-struct"
+      data-level="1.1"
+      class="heading-chapter-title no_toc">빅쿼리 배열과 구조체</h1>
+  
+
+
+<section class="normal markdown-section">
+
+  
+    <div class="chapter-abstract color-callout-dark">
+      복합 데이터 타입 활용
+    </div>
+  
+
+  
+
+  <p>BigQuery에서 배열(ARRAY)과 구조체(STRUCT)를 활용한 중첩 데이터 처리 방법을 다루는 종합 가이드입니다.</p>
+
+<hr />
+
+<h2 id="목차">목차</h2>
+
+<ol>
+  <li><a href="#1-배열과-구조체-개념">배열과 구조체 개념</a></li>
+  <li><a href="#2-배열-기본-사용법">배열 기본 사용법</a></li>
+  <li><a href="#3-구조체-기본-사용법">구조체 기본 사용법</a></li>
+  <li><a href="#4-중첩-구조-처리">중첩 구조 처리</a></li>
+  <li><a href="#5-배열-함수">배열 함수</a></li>
+  <li><a href="#6-구조체-함수">구조체 함수</a></li>
+  <li><a href="#7-unnest와-배열-평면화">UNNEST와 배열 평면화</a></li>
+  <li><a href="#8-실제-활용-사례">실제 활용 사례</a></li>
+  <li><a href="#9-성능-최적화">성능 최적화</a></li>
+  <li><a href="#10-모범-사례와-주의점">모범 사례와 주의점</a></li>
+</ol>
+
+<hr />
+
+<h2 id="1-배열과-구조체-개념">1. 배열과 구조체 개념</h2>
+
+<h3 id="11-배열array이란">1.1 배열(ARRAY)이란?</h3>
+
+<p><strong>배열</strong>은 동일한 타입의 값들을 순서대로 저장하는 데이터 구조입니다.</p>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 기본 배열 생성</span>
+<span class="k">SELECT</span> 
+  <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span> <span class="k">as</span> <span class="n">numbers</span><span class="p">,</span>
+  <span class="p">[</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">,</span> <span class="s1">'cherry'</span><span class="p">]</span> <span class="k">as</span> <span class="n">fruits</span><span class="p">,</span>
+  <span class="p">[</span><span class="nb">DATE</span> <span class="s1">'2024-01-01'</span><span class="p">,</span> <span class="nb">DATE</span> <span class="s1">'2024-01-02'</span><span class="p">]</span> <span class="k">as</span> <span class="n">dates</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="12-구조체struct란">1.2 구조체(STRUCT)란?</h3>
+
+<p><strong>구조체</strong>는 서로 다른 타입의 필드들을 가진 복합 데이터 타입입니다.</p>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 기본 구조체 생성</span>
+<span class="k">SELECT</span> 
+  <span class="n">STRUCT</span><span class="p">(</span><span class="s1">'John'</span> <span class="k">as</span> <span class="n">name</span><span class="p">,</span> <span class="mi">25</span> <span class="k">as</span> <span class="n">age</span><span class="p">,</span> <span class="s1">'Engineer'</span> <span class="k">as</span> <span class="n">job</span><span class="p">)</span> <span class="k">as</span> <span class="n">person</span><span class="p">,</span>
+  <span class="n">STRUCT</span><span class="p">(</span>
+    <span class="s1">'Product A'</span> <span class="k">as</span> <span class="n">name</span><span class="p">,</span>
+    <span class="mi">100</span><span class="p">.</span><span class="mi">0</span> <span class="k">as</span> <span class="n">price</span><span class="p">,</span>
+    <span class="p">[</span><span class="s1">'electronics'</span><span class="p">,</span> <span class="s1">'gadget'</span><span class="p">]</span> <span class="k">as</span> <span class="n">categories</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">product</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="13-중첩-구조의-장점">1.3 중첩 구조의 장점</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 관계형 모델 (정규화)</span>
+<span class="c1">-- customers 테이블</span>
+<span class="c1">-- customer_id | name | email</span>
+<span class="c1">-- orders 테이블  </span>
+<span class="c1">-- order_id | customer_id | amount</span>
+<span class="c1">-- order_items 테이블</span>
+<span class="c1">-- item_id | order_id | product | quantity</span>
+
+<span class="c1">-- BigQuery 중첩 모델 (비정규화)</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">customer_info</span><span class="p">.</span><span class="n">name</span><span class="p">,</span>
+  <span class="n">customer_info</span><span class="p">.</span><span class="n">email</span><span class="p">,</span>
+  <span class="n">orders</span> <span class="c1">-- 배열</span>
+<span class="k">FROM</span> <span class="n">customer_orders_nested</span>
+<span class="k">WHERE</span> <span class="n">customer_id</span> <span class="o">=</span> <span class="mi">123</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="2-배열-기본-사용법">2. 배열 기본 사용법</h2>
+
+<h3 id="21-배열-생성">2.1 배열 생성</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 리터럴로 배열 생성</span>
+<span class="k">SELECT</span> 
+  <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="k">as</span> <span class="n">simple_array</span><span class="p">,</span>
+  <span class="p">[</span><span class="s1">'a'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">,</span> <span class="s1">'c'</span><span class="p">]</span> <span class="k">as</span> <span class="n">string_array</span><span class="p">,</span>
+  <span class="p">[</span><span class="k">true</span><span class="p">,</span> <span class="k">false</span><span class="p">,</span> <span class="k">true</span><span class="p">]</span> <span class="k">as</span> <span class="n">bool_array</span><span class="p">;</span>
+
+<span class="c1">-- 쿼리 결과로 배열 생성</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">ARRAY_AGG</span><span class="p">(</span><span class="n">product_name</span><span class="p">)</span> <span class="k">as</span> <span class="n">purchased_products</span><span class="p">,</span>
+  <span class="n">ARRAY_AGG</span><span class="p">(</span><span class="n">order_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_amounts</span>
+<span class="k">FROM</span> <span class="n">orders</span> 
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">customer_id</span><span class="p">;</span>
+
+<span class="c1">-- 조건부 배열 생성</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">ARRAY_AGG</span><span class="p">(</span><span class="n">product_name</span> <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">order_date</span> <span class="k">DESC</span> <span class="k">LIMIT</span> <span class="mi">5</span><span class="p">)</span> <span class="k">as</span> <span class="n">recent_products</span>
+<span class="k">FROM</span> <span class="n">orders</span> 
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">customer_id</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="22-배열-접근">2.2 배열 접근</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 인덱스로 접근 (0부터 시작)</span>
+<span class="k">WITH</span> <span class="n">sample_data</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> <span class="p">[</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">,</span> <span class="s1">'cherry'</span><span class="p">,</span> <span class="s1">'date'</span><span class="p">]</span> <span class="k">as</span> <span class="n">fruits</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">fruits</span><span class="p">,</span>
+  <span class="n">fruits</span><span class="p">[</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span> <span class="k">as</span> <span class="n">first_fruit</span><span class="p">,</span>      <span class="c1">-- 'apple'</span>
+  <span class="n">fruits</span><span class="p">[</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span> <span class="k">as</span> <span class="n">second_fruit</span><span class="p">,</span>     <span class="c1">-- 'banana'</span>
+  <span class="n">fruits</span><span class="p">[</span><span class="n">SAFE_OFFSET</span><span class="p">(</span><span class="mi">10</span><span class="p">)]</span> <span class="k">as</span> <span class="n">safe_access</span> <span class="c1">-- NULL (안전한 접근)</span>
+<span class="k">FROM</span> <span class="n">sample_data</span><span class="p">;</span>
+
+<span class="c1">-- ORDINAL 사용 (1부터 시작)</span>
+<span class="k">SELECT</span> 
+  <span class="n">fruits</span><span class="p">,</span>
+  <span class="n">fruits</span><span class="p">[</span><span class="n">ORDINAL</span><span class="p">(</span><span class="mi">1</span><span class="p">)]</span> <span class="k">as</span> <span class="n">first_fruit</span><span class="p">,</span>     <span class="c1">-- 'apple'</span>
+  <span class="n">fruits</span><span class="p">[</span><span class="n">ORDINAL</span><span class="p">(</span><span class="mi">2</span><span class="p">)]</span> <span class="k">as</span> <span class="n">second_fruit</span>     <span class="c1">-- 'banana'</span>
+<span class="k">FROM</span> <span class="p">(</span><span class="k">SELECT</span> <span class="p">[</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">,</span> <span class="s1">'cherry'</span><span class="p">]</span> <span class="k">as</span> <span class="n">fruits</span><span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="23-배열-조건부-접근">2.3 배열 조건부 접근</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 조건에 맞는 배열 요소 처리</span>
+<span class="k">WITH</span> <span class="n">user_scores</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="s1">'user1'</span> <span class="k">as</span> <span class="n">user_id</span><span class="p">,</span>
+    <span class="p">[</span><span class="mi">85</span><span class="p">,</span> <span class="mi">92</span><span class="p">,</span> <span class="mi">78</span><span class="p">,</span> <span class="mi">96</span><span class="p">,</span> <span class="mi">88</span><span class="p">]</span> <span class="k">as</span> <span class="n">test_scores</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">user_id</span><span class="p">,</span>
+  <span class="n">test_scores</span><span class="p">,</span>
+  
+<span class="c1">-- 특정 점수 이상 개수</span>
+  <span class="p">(</span><span class="k">SELECT</span> <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> 
+   <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">test_scores</span><span class="p">)</span> <span class="k">as</span> <span class="n">score</span> 
+   <span class="k">WHERE</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">90</span><span class="p">)</span> <span class="k">as</span> <span class="n">high_scores_count</span><span class="p">,</span>
+   
+<span class="c1">-- 최고점과 최저점</span>
+  <span class="p">(</span><span class="k">SELECT</span> <span class="k">MAX</span><span class="p">(</span><span class="n">score</span><span class="p">)</span> <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">test_scores</span><span class="p">)</span> <span class="k">as</span> <span class="n">score</span><span class="p">)</span> <span class="k">as</span> <span class="n">max_score</span><span class="p">,</span>
+  <span class="p">(</span><span class="k">SELECT</span> <span class="k">MIN</span><span class="p">(</span><span class="n">score</span><span class="p">)</span> <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">test_scores</span><span class="p">)</span> <span class="k">as</span> <span class="n">score</span><span class="p">)</span> <span class="k">as</span> <span class="n">min_score</span>
+<span class="k">FROM</span> <span class="n">user_scores</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="3-구조체-기본-사용법">3. 구조체 기본 사용법</h2>
+
+<h3 id="31-구조체-생성">3.1 구조체 생성</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 기본 구조체 생성</span>
+<span class="k">SELECT</span> 
+  <span class="n">STRUCT</span><span class="p">(</span>
+    <span class="s1">'John Doe'</span> <span class="k">as</span> <span class="n">full_name</span><span class="p">,</span>
+    <span class="mi">30</span> <span class="k">as</span> <span class="n">age</span><span class="p">,</span>
+    <span class="s1">'john@email.com'</span> <span class="k">as</span> <span class="n">email</span><span class="p">,</span>
+    <span class="p">[</span><span class="s1">'reading'</span><span class="p">,</span> <span class="s1">'swimming'</span><span class="p">]</span> <span class="k">as</span> <span class="n">hobbies</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">user_profile</span><span class="p">;</span>
+
+<span class="c1">-- 테이블에서 구조체 생성</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">STRUCT</span><span class="p">(</span>
+    <span class="n">first_name</span><span class="p">,</span>
+    <span class="n">last_name</span><span class="p">,</span>
+    <span class="n">email</span><span class="p">,</span>
+    <span class="n">phone</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">contact_info</span>
+<span class="k">FROM</span> <span class="n">customers</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="32-구조체-접근">3.2 구조체 접근</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 도트 표기법으로 접근</span>
+<span class="k">WITH</span> <span class="n">user_data</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> <span class="n">STRUCT</span><span class="p">(</span>
+    <span class="s1">'Alice'</span> <span class="k">as</span> <span class="n">name</span><span class="p">,</span>
+    <span class="mi">28</span> <span class="k">as</span> <span class="n">age</span><span class="p">,</span>
+    <span class="n">STRUCT</span><span class="p">(</span>
+      <span class="s1">'123 Main St'</span> <span class="k">as</span> <span class="n">street</span><span class="p">,</span>
+      <span class="s1">'New York'</span> <span class="k">as</span> <span class="n">city</span><span class="p">,</span>
+      <span class="s1">'NY'</span> <span class="k">as</span> <span class="k">state</span>
+    <span class="p">)</span> <span class="k">as</span> <span class="n">address</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">user_info</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">user_info</span><span class="p">.</span><span class="n">name</span><span class="p">,</span>                    <span class="c1">-- 'Alice'</span>
+  <span class="n">user_info</span><span class="p">.</span><span class="n">age</span><span class="p">,</span>                     <span class="c1">-- 28</span>
+  <span class="n">user_info</span><span class="p">.</span><span class="n">address</span><span class="p">.</span><span class="n">street</span><span class="p">,</span>          <span class="c1">-- '123 Main St'</span>
+  <span class="n">user_info</span><span class="p">.</span><span class="n">address</span><span class="p">.</span><span class="n">city</span>             <span class="c1">-- 'New York'</span>
+<span class="k">FROM</span> <span class="n">user_data</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="33-구조체-배열">3.3 구조체 배열</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 구조체의 배열</span>
+<span class="k">WITH</span> <span class="n">order_data</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="s1">'ORDER123'</span> <span class="k">as</span> <span class="n">order_id</span><span class="p">,</span>
+    <span class="p">[</span>
+      <span class="n">STRUCT</span><span class="p">(</span><span class="s1">'Product A'</span> <span class="k">as</span> <span class="n">name</span><span class="p">,</span> <span class="mi">2</span> <span class="k">as</span> <span class="n">quantity</span><span class="p">,</span> <span class="mi">29</span><span class="p">.</span><span class="mi">99</span> <span class="k">as</span> <span class="n">price</span><span class="p">),</span>
+      <span class="n">STRUCT</span><span class="p">(</span><span class="s1">'Product B'</span> <span class="k">as</span> <span class="n">name</span><span class="p">,</span> <span class="mi">1</span> <span class="k">as</span> <span class="n">quantity</span><span class="p">,</span> <span class="mi">49</span><span class="p">.</span><span class="mi">99</span> <span class="k">as</span> <span class="n">price</span><span class="p">),</span>
+      <span class="n">STRUCT</span><span class="p">(</span><span class="s1">'Product C'</span> <span class="k">as</span> <span class="n">name</span><span class="p">,</span> <span class="mi">3</span> <span class="k">as</span> <span class="n">quantity</span><span class="p">,</span> <span class="mi">19</span><span class="p">.</span><span class="mi">99</span> <span class="k">as</span> <span class="n">price</span><span class="p">)</span>
+    <span class="p">]</span> <span class="k">as</span> <span class="n">items</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">order_id</span><span class="p">,</span>
+  <span class="n">items</span><span class="p">,</span>
+  
+<span class="c1">-- 총 아이템 수</span>
+  <span class="n">ARRAY_LENGTH</span><span class="p">(</span><span class="n">items</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_items</span><span class="p">,</span>
+  
+<span class="c1">-- 총 주문 금액</span>
+  <span class="p">(</span><span class="k">SELECT</span> <span class="k">SUM</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">quantity</span> <span class="o">*</span> <span class="n">item</span><span class="p">.</span><span class="n">price</span><span class="p">)</span> 
+   <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">items</span><span class="p">)</span> <span class="k">as</span> <span class="n">item</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_amount</span>
+<span class="k">FROM</span> <span class="n">order_data</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="4-중첩-구조-처리">4. 중첩 구조 처리</h2>
+
+<h3 id="41-복잡한-중첩-구조">4.1 복잡한 중첩 구조</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 실제 e-commerce 데이터 예시</span>
+<span class="k">WITH</span> <span class="n">ecommerce_data</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="s1">'CUST001'</span> <span class="k">as</span> <span class="n">customer_id</span><span class="p">,</span>
+    <span class="n">STRUCT</span><span class="p">(</span>
+      <span class="s1">'John Smith'</span> <span class="k">as</span> <span class="n">name</span><span class="p">,</span>
+      <span class="s1">'john.smith@email.com'</span> <span class="k">as</span> <span class="n">email</span><span class="p">,</span>
+      <span class="n">STRUCT</span><span class="p">(</span>
+        <span class="s1">'123 Oak Street'</span> <span class="k">as</span> <span class="n">street</span><span class="p">,</span>
+        <span class="s1">'San Francisco'</span> <span class="k">as</span> <span class="n">city</span><span class="p">,</span>
+        <span class="s1">'CA'</span> <span class="k">as</span> <span class="k">state</span><span class="p">,</span>
+        <span class="s1">'94102'</span> <span class="k">as</span> <span class="n">zipcode</span>
+      <span class="p">)</span> <span class="k">as</span> <span class="n">shipping_address</span>
+    <span class="p">)</span> <span class="k">as</span> <span class="n">customer_info</span><span class="p">,</span>
+    <span class="p">[</span>
+      <span class="n">STRUCT</span><span class="p">(</span>
+        <span class="s1">'ORD001'</span> <span class="k">as</span> <span class="n">order_id</span><span class="p">,</span>
+        <span class="nb">DATE</span> <span class="s1">'2024-01-15'</span> <span class="k">as</span> <span class="n">order_date</span><span class="p">,</span>
+        <span class="p">[</span>
+          <span class="n">STRUCT</span><span class="p">(</span><span class="s1">'Laptop'</span> <span class="k">as</span> <span class="n">product</span><span class="p">,</span> <span class="mi">1</span> <span class="k">as</span> <span class="n">qty</span><span class="p">,</span> <span class="mi">999</span><span class="p">.</span><span class="mi">99</span> <span class="k">as</span> <span class="n">price</span><span class="p">),</span>
+          <span class="n">STRUCT</span><span class="p">(</span><span class="s1">'Mouse'</span> <span class="k">as</span> <span class="n">product</span><span class="p">,</span> <span class="mi">2</span> <span class="k">as</span> <span class="n">qty</span><span class="p">,</span> <span class="mi">25</span><span class="p">.</span><span class="mi">00</span> <span class="k">as</span> <span class="n">price</span><span class="p">)</span>
+        <span class="p">]</span> <span class="k">as</span> <span class="n">items</span><span class="p">,</span>
+        <span class="n">STRUCT</span><span class="p">(</span>
+          <span class="mi">49</span><span class="p">.</span><span class="mi">99</span> <span class="k">as</span> <span class="n">subtotal_discount</span><span class="p">,</span>
+          <span class="s1">'SAVE50'</span> <span class="k">as</span> <span class="n">coupon_code</span>
+        <span class="p">)</span> <span class="k">as</span> <span class="n">discount_info</span>
+      <span class="p">),</span>
+      <span class="n">STRUCT</span><span class="p">(</span>
+        <span class="s1">'ORD002'</span> <span class="k">as</span> <span class="n">order_id</span><span class="p">,</span>
+        <span class="nb">DATE</span> <span class="s1">'2024-02-01'</span> <span class="k">as</span> <span class="n">order_date</span><span class="p">,</span>
+        <span class="p">[</span>
+          <span class="n">STRUCT</span><span class="p">(</span><span class="s1">'Keyboard'</span> <span class="k">as</span> <span class="n">product</span><span class="p">,</span> <span class="mi">1</span> <span class="k">as</span> <span class="n">qty</span><span class="p">,</span> <span class="mi">150</span><span class="p">.</span><span class="mi">00</span> <span class="k">as</span> <span class="n">price</span><span class="p">)</span>
+        <span class="p">]</span> <span class="k">as</span> <span class="n">items</span><span class="p">,</span>
+        <span class="n">STRUCT</span><span class="p">(</span>
+          <span class="mi">0</span><span class="p">.</span><span class="mi">0</span> <span class="k">as</span> <span class="n">subtotal_discount</span><span class="p">,</span>
+          <span class="k">NULL</span> <span class="k">as</span> <span class="n">coupon_code</span>
+        <span class="p">)</span> <span class="k">as</span> <span class="n">discount_info</span>
+      <span class="p">)</span>
+    <span class="p">]</span> <span class="k">as</span> <span class="n">orders</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">ecommerce_data</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="42-중첩-데이터-쿼리">4.2 중첩 데이터 쿼리</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 위 데이터에서 정보 추출</span>
+<span class="k">WITH</span> <span class="n">ecommerce_data</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="c1">-- 위와 동일한 데이터</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">customer_info</span><span class="p">.</span><span class="n">name</span><span class="p">,</span>
+  <span class="n">customer_info</span><span class="p">.</span><span class="n">shipping_address</span><span class="p">.</span><span class="n">city</span><span class="p">,</span>
+  
+<span class="c1">-- 전체 주문 수</span>
+  <span class="n">ARRAY_LENGTH</span><span class="p">(</span><span class="n">orders</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_orders</span><span class="p">,</span>
+  
+<span class="c1">-- 총 구매 금액</span>
+  <span class="p">(</span><span class="k">SELECT</span> <span class="k">SUM</span><span class="p">(</span>
+    <span class="p">(</span><span class="k">SELECT</span> <span class="k">SUM</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">qty</span> <span class="o">*</span> <span class="n">item</span><span class="p">.</span><span class="n">price</span><span class="p">)</span> 
+     <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="k">order</span><span class="p">.</span><span class="n">items</span><span class="p">)</span> <span class="k">as</span> <span class="n">item</span><span class="p">)</span> <span class="o">-</span> <span class="k">order</span><span class="p">.</span><span class="n">discount_info</span><span class="p">.</span><span class="n">subtotal_discount</span>
+  <span class="p">)</span> <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">orders</span><span class="p">)</span> <span class="k">as</span> <span class="k">order</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_spent</span><span class="p">,</span>
+  
+<span class="c1">-- 구매한 모든 상품</span>
+  <span class="n">ARRAY</span><span class="p">(</span>
+    <span class="k">SELECT</span> <span class="k">DISTINCT</span> <span class="n">item</span><span class="p">.</span><span class="n">product</span> 
+    <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">orders</span><span class="p">)</span> <span class="k">as</span> <span class="k">order</span><span class="p">,</span>
+    <span class="k">UNNEST</span><span class="p">(</span><span class="k">order</span><span class="p">.</span><span class="n">items</span><span class="p">)</span> <span class="k">as</span> <span class="n">item</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">all_products</span><span class="p">,</span>
+  
+<span class="c1">-- 최근 주문일</span>
+  <span class="p">(</span><span class="k">SELECT</span> <span class="k">MAX</span><span class="p">(</span><span class="k">order</span><span class="p">.</span><span class="n">order_date</span><span class="p">)</span> 
+   <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">orders</span><span class="p">)</span> <span class="k">as</span> <span class="k">order</span><span class="p">)</span> <span class="k">as</span> <span class="n">last_order_date</span>
+   
+<span class="k">FROM</span> <span class="n">ecommerce_data</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="5-배열-함수">5. 배열 함수</h2>
+
+<h3 id="51-기본-배열-함수">5.1 기본 배열 함수</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 배열 생성 및 조작 함수들</span>
+<span class="k">WITH</span> <span class="n">sample_arrays</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span> <span class="k">as</span> <span class="n">numbers</span><span class="p">,</span>
+    <span class="p">[</span><span class="s1">'a'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">,</span> <span class="s1">'c'</span><span class="p">,</span> <span class="s1">'d'</span><span class="p">]</span> <span class="k">as</span> <span class="n">letters</span><span class="p">,</span>
+    <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span> <span class="k">as</span> <span class="k">values</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+<span class="c1">-- 길이</span>
+  <span class="n">ARRAY_LENGTH</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span> <span class="k">as</span> <span class="n">numbers_length</span><span class="p">,</span>
+  
+<span class="c1">-- 연결</span>
+  <span class="n">ARRAY_CONCAT</span><span class="p">(</span><span class="n">numbers</span><span class="p">,</span> <span class="k">values</span><span class="p">)</span> <span class="k">as</span> <span class="n">concatenated</span><span class="p">,</span>
+  
+<span class="c1">-- 요소 추가</span>
+  <span class="n">ARRAY_CONCAT</span><span class="p">(</span><span class="n">numbers</span><span class="p">,</span> <span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">])</span> <span class="k">as</span> <span class="n">extended</span><span class="p">,</span>
+  
+<span class="c1">-- 뒤집기</span>
+  <span class="n">ARRAY_REVERSE</span><span class="p">(</span><span class="n">letters</span><span class="p">)</span> <span class="k">as</span> <span class="n">reversed_letters</span><span class="p">,</span>
+  
+<span class="c1">-- 슬라이싱 (서브배열)</span>
+  <span class="n">numbers</span><span class="p">[</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">1</span><span class="p">):</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span> <span class="k">as</span> <span class="n">slice_1_to_3</span>
+  
+<span class="k">FROM</span> <span class="n">sample_arrays</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="52-배열-집계-함수">5.2 배열 집계 함수</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ARRAY_AGG 고급 사용법</span>
+<span class="k">SELECT</span> 
+  <span class="n">category</span><span class="p">,</span>
+  
+<span class="c1">-- 기본 집계</span>
+  <span class="n">ARRAY_AGG</span><span class="p">(</span><span class="n">product_name</span><span class="p">)</span> <span class="k">as</span> <span class="n">all_products</span><span class="p">,</span>
+  
+<span class="c1">-- 정렬된 집계</span>
+  <span class="n">ARRAY_AGG</span><span class="p">(</span><span class="n">product_name</span> <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">price</span> <span class="k">DESC</span><span class="p">)</span> <span class="k">as</span> <span class="n">products_by_price_desc</span><span class="p">,</span>
+  
+<span class="c1">-- 제한된 집계</span>
+  <span class="n">ARRAY_AGG</span><span class="p">(</span><span class="n">product_name</span> <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">sales_count</span> <span class="k">DESC</span> <span class="k">LIMIT</span> <span class="mi">3</span><span class="p">)</span> <span class="k">as</span> <span class="n">top_3_products</span><span class="p">,</span>
+  
+<span class="c1">-- 조건부 집계</span>
+  <span class="n">ARRAY_AGG</span><span class="p">(</span>
+    <span class="k">CASE</span> <span class="k">WHEN</span> <span class="n">price</span> <span class="o">&gt;</span> <span class="mi">100</span> <span class="k">THEN</span> <span class="n">product_name</span> <span class="k">ELSE</span> <span class="k">NULL</span> <span class="k">END</span> 
+    <span class="k">IGNORE</span> <span class="n">NULLS</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">expensive_products</span><span class="p">,</span>
+  
+<span class="c1">-- DISTINCT 집계</span>
+  <span class="n">ARRAY_AGG</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">brand</span><span class="p">)</span> <span class="k">as</span> <span class="n">brands</span>
+  
+<span class="k">FROM</span> <span class="n">products</span> 
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">category</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="53-배열-변환-함수">5.3 배열 변환 함수</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 배열 변환 및 필터링</span>
+<span class="k">WITH</span> <span class="k">data</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">]</span> <span class="k">as</span> <span class="n">numbers</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">numbers</span><span class="p">,</span>
+  
+<span class="c1">-- ARRAY_TRANSFORM 같은 기능 (서브쿼리 사용)</span>
+  <span class="n">ARRAY</span><span class="p">(</span>
+    <span class="k">SELECT</span> <span class="n">num</span> <span class="o">*</span> <span class="mi">2</span> 
+    <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span> <span class="k">as</span> <span class="n">num</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">doubled</span><span class="p">,</span>
+  
+<span class="c1">-- 조건부 필터링</span>
+  <span class="n">ARRAY</span><span class="p">(</span>
+    <span class="k">SELECT</span> <span class="n">num</span> 
+    <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span> <span class="k">as</span> <span class="n">num</span> 
+    <span class="k">WHERE</span> <span class="n">num</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">=</span> <span class="mi">0</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">even_numbers</span><span class="p">,</span>
+  
+<span class="c1">-- 문자열로 변환</span>
+  <span class="n">ARRAY</span><span class="p">(</span>
+    <span class="k">SELECT</span> <span class="k">CAST</span><span class="p">(</span><span class="n">num</span> <span class="k">AS</span> <span class="n">STRING</span><span class="p">)</span> 
+    <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span> <span class="k">as</span> <span class="n">num</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">number_strings</span><span class="p">,</span>
+  
+<span class="c1">-- 복잡한 변환</span>
+  <span class="n">ARRAY</span><span class="p">(</span>
+    <span class="k">SELECT</span> <span class="n">STRUCT</span><span class="p">(</span><span class="n">num</span> <span class="k">as</span> <span class="n">original</span><span class="p">,</span> <span class="n">num</span> <span class="o">*</span> <span class="n">num</span> <span class="k">as</span> <span class="n">squared</span><span class="p">)</span>
+    <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span> <span class="k">as</span> <span class="n">num</span> 
+    <span class="k">WHERE</span> <span class="n">num</span> <span class="o">&lt;=</span> <span class="mi">5</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">number_squares</span>
+  
+<span class="k">FROM</span> <span class="k">data</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="6-구조체-함수">6. 구조체 함수</h2>
+
+<h3 id="61-구조체-추출-함수">6.1 구조체 추출 함수</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 구조체에서 정보 추출</span>
+<span class="k">WITH</span> <span class="n">user_data</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> <span class="p">[</span>
+    <span class="n">STRUCT</span><span class="p">(</span><span class="s1">'John'</span> <span class="k">as</span> <span class="n">name</span><span class="p">,</span> <span class="mi">25</span> <span class="k">as</span> <span class="n">age</span><span class="p">,</span> <span class="s1">'Engineer'</span> <span class="k">as</span> <span class="n">job</span><span class="p">,</span> <span class="mi">75000</span> <span class="k">as</span> <span class="n">salary</span><span class="p">),</span>
+    <span class="n">STRUCT</span><span class="p">(</span><span class="s1">'Alice'</span> <span class="k">as</span> <span class="n">name</span><span class="p">,</span> <span class="mi">30</span> <span class="k">as</span> <span class="n">age</span><span class="p">,</span> <span class="s1">'Manager'</span> <span class="k">as</span> <span class="n">job</span><span class="p">,</span> <span class="mi">85000</span> <span class="k">as</span> <span class="n">salary</span><span class="p">),</span>
+    <span class="n">STRUCT</span><span class="p">(</span><span class="s1">'Bob'</span> <span class="k">as</span> <span class="n">name</span><span class="p">,</span> <span class="mi">28</span> <span class="k">as</span> <span class="n">age</span><span class="p">,</span> <span class="s1">'Developer'</span> <span class="k">as</span> <span class="n">job</span><span class="p">,</span> <span class="mi">70000</span> <span class="k">as</span> <span class="n">salary</span><span class="p">)</span>
+  <span class="p">]</span> <span class="k">as</span> <span class="n">employees</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+<span class="c1">-- 특정 필드만 추출</span>
+  <span class="n">ARRAY</span><span class="p">(</span>
+    <span class="k">SELECT</span> <span class="n">emp</span><span class="p">.</span><span class="n">name</span> 
+    <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">employees</span><span class="p">)</span> <span class="k">as</span> <span class="n">emp</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">employee_names</span><span class="p">,</span>
+  
+<span class="c1">-- 조건부 필터링</span>
+  <span class="n">ARRAY</span><span class="p">(</span>
+    <span class="k">SELECT</span> <span class="n">emp</span><span class="p">.</span><span class="n">name</span> 
+    <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">employees</span><span class="p">)</span> <span class="k">as</span> <span class="n">emp</span> 
+    <span class="k">WHERE</span> <span class="n">emp</span><span class="p">.</span><span class="n">salary</span> <span class="o">&gt;</span> <span class="mi">70000</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">high_earners</span><span class="p">,</span>
+  
+<span class="c1">-- 구조체 변환</span>
+  <span class="n">ARRAY</span><span class="p">(</span>
+    <span class="k">SELECT</span> <span class="n">STRUCT</span><span class="p">(</span>
+      <span class="n">emp</span><span class="p">.</span><span class="n">name</span><span class="p">,</span>
+      <span class="n">emp</span><span class="p">.</span><span class="n">job</span><span class="p">,</span>
+      <span class="k">CASE</span> 
+        <span class="k">WHEN</span> <span class="n">emp</span><span class="p">.</span><span class="n">salary</span> <span class="o">&gt;=</span> <span class="mi">80000</span> <span class="k">THEN</span> <span class="s1">'Senior'</span>
+        <span class="k">WHEN</span> <span class="n">emp</span><span class="p">.</span><span class="n">salary</span> <span class="o">&gt;=</span> <span class="mi">70000</span> <span class="k">THEN</span> <span class="s1">'Mid'</span>
+        <span class="k">ELSE</span> <span class="s1">'Junior'</span>
+      <span class="k">END</span> <span class="k">as</span> <span class="k">level</span>
+    <span class="p">)</span>
+    <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">employees</span><span class="p">)</span> <span class="k">as</span> <span class="n">emp</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">employee_levels</span>
+  
+<span class="k">FROM</span> <span class="n">user_data</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="62-구조체-업데이트">6.2 구조체 업데이트</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 구조체 필드 업데이트 (재생성)</span>
+<span class="k">WITH</span> <span class="n">original_data</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> <span class="n">STRUCT</span><span class="p">(</span>
+    <span class="s1">'John Doe'</span> <span class="k">as</span> <span class="n">name</span><span class="p">,</span>
+    <span class="s1">'john@email.com'</span> <span class="k">as</span> <span class="n">email</span><span class="p">,</span>
+    <span class="mi">25</span> <span class="k">as</span> <span class="n">age</span><span class="p">,</span>
+    <span class="s1">'Developer'</span> <span class="k">as</span> <span class="k">position</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">employee</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+<span class="c1">-- 나이 업데이트</span>
+  <span class="n">STRUCT</span><span class="p">(</span>
+    <span class="n">employee</span><span class="p">.</span><span class="n">name</span><span class="p">,</span>
+    <span class="n">employee</span><span class="p">.</span><span class="n">email</span><span class="p">,</span>
+    <span class="mi">26</span> <span class="k">as</span> <span class="n">age</span><span class="p">,</span>  <span class="c1">-- 업데이트된 값</span>
+    <span class="n">employee</span><span class="p">.</span><span class="k">position</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">updated_employee</span><span class="p">,</span>
+  
+<span class="c1">-- 새 필드 추가</span>
+  <span class="n">STRUCT</span><span class="p">(</span>
+    <span class="n">employee</span><span class="p">.</span><span class="n">name</span><span class="p">,</span>
+    <span class="n">employee</span><span class="p">.</span><span class="n">email</span><span class="p">,</span>
+    <span class="n">employee</span><span class="p">.</span><span class="n">age</span><span class="p">,</span>
+    <span class="n">employee</span><span class="p">.</span><span class="k">position</span><span class="p">,</span>
+    <span class="nb">DATE</span> <span class="s1">'2024-01-01'</span> <span class="k">as</span> <span class="n">hire_date</span>  <span class="c1">-- 새 필드</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">enhanced_employee</span>
+  
+<span class="k">FROM</span> <span class="n">original_data</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="7-unnest와-배열-평면화">7. UNNEST와 배열 평면화</h2>
+
+<h3 id="71-기본-unnest">7.1 기본 UNNEST</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 배열을 행으로 변환</span>
+<span class="k">WITH</span> <span class="n">sample_data</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="s1">'user1'</span> <span class="k">as</span> <span class="n">user_id</span><span class="p">,</span>
+    <span class="p">[</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'banana'</span><span class="p">,</span> <span class="s1">'cherry'</span><span class="p">]</span> <span class="k">as</span> <span class="n">fruits</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> 
+    <span class="s1">'user2'</span> <span class="k">as</span> <span class="n">user_id</span><span class="p">,</span>
+    <span class="p">[</span><span class="s1">'orange'</span><span class="p">,</span> <span class="s1">'grape'</span><span class="p">]</span> <span class="k">as</span> <span class="n">fruits</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">user_id</span><span class="p">,</span>
+  <span class="n">fruit</span>
+<span class="k">FROM</span> <span class="n">sample_data</span><span class="p">,</span>
+<span class="k">UNNEST</span><span class="p">(</span><span class="n">fruits</span><span class="p">)</span> <span class="k">as</span> <span class="n">fruit</span><span class="p">;</span>
+
+<span class="c1">-- 결과:</span>
+<span class="c1">-- user1 | apple</span>
+<span class="c1">-- user1 | banana  </span>
+<span class="c1">-- user1 | cherry</span>
+<span class="c1">-- user2 | orange</span>
+<span class="c1">-- user2 | grape</span>
+</code></pre></div></div>
+
+<h3 id="72-unnest-with-offset">7.2 UNNEST WITH OFFSET</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 배열 인덱스와 함께 사용</span>
+<span class="k">WITH</span> <span class="n">sample_data</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> <span class="p">[</span><span class="s1">'first'</span><span class="p">,</span> <span class="s1">'second'</span><span class="p">,</span> <span class="s1">'third'</span><span class="p">,</span> <span class="s1">'fourth'</span><span class="p">]</span> <span class="k">as</span> <span class="n">items</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">items</span><span class="p">,</span>
+  <span class="n">item_value</span><span class="p">,</span>
+  <span class="n">item_position</span><span class="p">,</span>
+  <span class="n">item_position</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">as</span> <span class="n">item_number</span>
+<span class="k">FROM</span> <span class="n">sample_data</span><span class="p">,</span>
+<span class="k">UNNEST</span><span class="p">(</span><span class="n">items</span><span class="p">)</span> <span class="k">as</span> <span class="n">item_value</span> <span class="k">WITH</span> <span class="k">OFFSET</span> <span class="k">as</span> <span class="n">item_position</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">item_position</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="73-복잡한-unnest-패턴">7.3 복잡한 UNNEST 패턴</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 구조체 배열의 UNNEST</span>
+<span class="k">WITH</span> <span class="n">order_data</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="s1">'ORDER123'</span> <span class="k">as</span> <span class="n">order_id</span><span class="p">,</span>
+    <span class="nb">DATE</span> <span class="s1">'2024-01-15'</span> <span class="k">as</span> <span class="n">order_date</span><span class="p">,</span>
+    <span class="p">[</span>
+      <span class="n">STRUCT</span><span class="p">(</span><span class="s1">'Product A'</span> <span class="k">as</span> <span class="n">name</span><span class="p">,</span> <span class="mi">2</span> <span class="k">as</span> <span class="n">quantity</span><span class="p">,</span> <span class="mi">29</span><span class="p">.</span><span class="mi">99</span> <span class="k">as</span> <span class="n">unit_price</span><span class="p">),</span>
+      <span class="n">STRUCT</span><span class="p">(</span><span class="s1">'Product B'</span> <span class="k">as</span> <span class="n">name</span><span class="p">,</span> <span class="mi">1</span> <span class="k">as</span> <span class="n">quantity</span><span class="p">,</span> <span class="mi">49</span><span class="p">.</span><span class="mi">99</span> <span class="k">as</span> <span class="n">unit_price</span><span class="p">),</span>
+      <span class="n">STRUCT</span><span class="p">(</span><span class="s1">'Product C'</span> <span class="k">as</span> <span class="n">name</span><span class="p">,</span> <span class="mi">3</span> <span class="k">as</span> <span class="n">quantity</span><span class="p">,</span> <span class="mi">19</span><span class="p">.</span><span class="mi">99</span> <span class="k">as</span> <span class="n">unit_price</span><span class="p">)</span>
+    <span class="p">]</span> <span class="k">as</span> <span class="n">items</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">order_id</span><span class="p">,</span>
+  <span class="n">order_date</span><span class="p">,</span>
+  <span class="n">item</span><span class="p">.</span><span class="n">name</span> <span class="k">as</span> <span class="n">product_name</span><span class="p">,</span>
+  <span class="n">item</span><span class="p">.</span><span class="n">quantity</span><span class="p">,</span>
+  <span class="n">item</span><span class="p">.</span><span class="n">unit_price</span><span class="p">,</span>
+  <span class="n">item</span><span class="p">.</span><span class="n">quantity</span> <span class="o">*</span> <span class="n">item</span><span class="p">.</span><span class="n">unit_price</span> <span class="k">as</span> <span class="n">line_total</span><span class="p">,</span>
+  
+<span class="c1">-- 윈도우 함수와 함께 사용</span>
+  <span class="n">ROW_NUMBER</span><span class="p">()</span> <span class="n">OVER</span> <span class="p">(</span><span class="k">ORDER</span> <span class="k">BY</span> <span class="n">item</span><span class="p">.</span><span class="n">unit_price</span> <span class="k">DESC</span><span class="p">)</span> <span class="k">as</span> <span class="n">price_rank</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">item</span><span class="p">.</span><span class="n">quantity</span> <span class="o">*</span> <span class="n">item</span><span class="p">.</span><span class="n">unit_price</span><span class="p">)</span> <span class="n">OVER</span> <span class="p">()</span> <span class="k">as</span> <span class="n">order_total</span>
+  
+<span class="k">FROM</span> <span class="n">order_data</span><span class="p">,</span>
+<span class="k">UNNEST</span><span class="p">(</span><span class="n">items</span><span class="p">)</span> <span class="k">as</span> <span class="n">item</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">item</span><span class="p">.</span><span class="n">unit_price</span> <span class="k">DESC</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="74-다중-배열-unnest">7.4 다중 배열 UNNEST</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 여러 배열을 동시에 UNNEST (길이가 같은 경우)</span>
+<span class="k">WITH</span> <span class="n">multi_array_data</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="s1">'student1'</span> <span class="k">as</span> <span class="n">student_id</span><span class="p">,</span>
+    <span class="p">[</span><span class="s1">'Math'</span><span class="p">,</span> <span class="s1">'Science'</span><span class="p">,</span> <span class="s1">'History'</span><span class="p">]</span> <span class="k">as</span> <span class="n">subjects</span><span class="p">,</span>
+    <span class="p">[</span><span class="mi">95</span><span class="p">,</span> <span class="mi">88</span><span class="p">,</span> <span class="mi">92</span><span class="p">]</span> <span class="k">as</span> <span class="n">scores</span><span class="p">,</span>
+    <span class="p">[</span><span class="s1">'A'</span><span class="p">,</span> <span class="s1">'B+'</span><span class="p">,</span> <span class="s1">'A-'</span><span class="p">]</span> <span class="k">as</span> <span class="n">grades</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">student_id</span><span class="p">,</span>
+  <span class="n">subject</span><span class="p">,</span>
+  <span class="n">score</span><span class="p">,</span>
+  <span class="n">grade</span>
+<span class="k">FROM</span> <span class="n">multi_array_data</span><span class="p">,</span>
+<span class="k">UNNEST</span><span class="p">(</span><span class="n">subjects</span><span class="p">)</span> <span class="k">as</span> <span class="n">subject</span> <span class="k">WITH</span> <span class="k">OFFSET</span> <span class="n">pos1</span><span class="p">,</span>
+<span class="k">UNNEST</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span> <span class="k">as</span> <span class="n">score</span> <span class="k">WITH</span> <span class="k">OFFSET</span> <span class="n">pos2</span><span class="p">,</span>
+<span class="k">UNNEST</span><span class="p">(</span><span class="n">grades</span><span class="p">)</span> <span class="k">as</span> <span class="n">grade</span> <span class="k">WITH</span> <span class="k">OFFSET</span> <span class="n">pos3</span>
+<span class="k">WHERE</span> <span class="n">pos1</span> <span class="o">=</span> <span class="n">pos2</span> <span class="k">AND</span> <span class="n">pos2</span> <span class="o">=</span> <span class="n">pos3</span><span class="p">;</span>  <span class="c1">-- 같은 위치끼리 매칭</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="8-실제-활용-사례">8. 실제 활용 사례</h2>
+
+<h3 id="81-웹-분석---사용자-이벤트-추적">8.1 웹 분석 - 사용자 이벤트 추적</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 사용자 세션 데이터 분석</span>
+<span class="k">WITH</span> <span class="n">user_sessions</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">session_id</span><span class="p">,</span>
+    <span class="n">user_id</span><span class="p">,</span>
+    <span class="n">session_start</span><span class="p">,</span>
+    <span class="p">[</span>
+      <span class="n">STRUCT</span><span class="p">(</span><span class="s1">'page_view'</span> <span class="k">as</span> <span class="n">event_type</span><span class="p">,</span> <span class="s1">'/home'</span> <span class="k">as</span> <span class="n">page</span><span class="p">,</span> <span class="nb">TIMESTAMP</span> <span class="s1">'2024-01-01 10:00:00'</span> <span class="k">as</span> <span class="nb">timestamp</span><span class="p">),</span>
+      <span class="n">STRUCT</span><span class="p">(</span><span class="s1">'page_view'</span> <span class="k">as</span> <span class="n">event_type</span><span class="p">,</span> <span class="s1">'/products'</span> <span class="k">as</span> <span class="n">page</span><span class="p">,</span> <span class="nb">TIMESTAMP</span> <span class="s1">'2024-01-01 10:02:00'</span> <span class="k">as</span> <span class="nb">timestamp</span><span class="p">),</span>
+      <span class="n">STRUCT</span><span class="p">(</span><span class="s1">'click'</span> <span class="k">as</span> <span class="n">event_type</span><span class="p">,</span> <span class="s1">'add_to_cart'</span> <span class="k">as</span> <span class="n">page</span><span class="p">,</span> <span class="nb">TIMESTAMP</span> <span class="s1">'2024-01-01 10:03:00'</span> <span class="k">as</span> <span class="nb">timestamp</span><span class="p">),</span>
+      <span class="n">STRUCT</span><span class="p">(</span><span class="s1">'page_view'</span> <span class="k">as</span> <span class="n">event_type</span><span class="p">,</span> <span class="s1">'/checkout'</span> <span class="k">as</span> <span class="n">page</span><span class="p">,</span> <span class="nb">TIMESTAMP</span> <span class="s1">'2024-01-01 10:05:00'</span> <span class="k">as</span> <span class="nb">timestamp</span><span class="p">),</span>
+      <span class="n">STRUCT</span><span class="p">(</span><span class="s1">'purchase'</span> <span class="k">as</span> <span class="n">event_type</span><span class="p">,</span> <span class="s1">'completed'</span> <span class="k">as</span> <span class="n">page</span><span class="p">,</span> <span class="nb">TIMESTAMP</span> <span class="s1">'2024-01-01 10:07:00'</span> <span class="k">as</span> <span class="nb">timestamp</span><span class="p">)</span>
+    <span class="p">]</span> <span class="k">as</span> <span class="n">events</span>
+  <span class="k">FROM</span> <span class="n">raw_sessions</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">session_id</span><span class="p">,</span>
+  <span class="n">user_id</span><span class="p">,</span>
+  
+<span class="c1">-- 세션 통계</span>
+  <span class="n">ARRAY_LENGTH</span><span class="p">(</span><span class="n">events</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_events</span><span class="p">,</span>
+  
+<span class="c1">-- 이벤트 타입별 개수</span>
+  <span class="p">(</span><span class="k">SELECT</span> <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">events</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span> <span class="k">WHERE</span> <span class="n">e</span><span class="p">.</span><span class="n">event_type</span> <span class="o">=</span> <span class="s1">'page_view'</span><span class="p">)</span> <span class="k">as</span> <span class="n">page_views</span><span class="p">,</span>
+  <span class="p">(</span><span class="k">SELECT</span> <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">events</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span> <span class="k">WHERE</span> <span class="n">e</span><span class="p">.</span><span class="n">event_type</span> <span class="o">=</span> <span class="s1">'click'</span><span class="p">)</span> <span class="k">as</span> <span class="n">clicks</span><span class="p">,</span>
+  <span class="p">(</span><span class="k">SELECT</span> <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">events</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span> <span class="k">WHERE</span> <span class="n">e</span><span class="p">.</span><span class="n">event_type</span> <span class="o">=</span> <span class="s1">'purchase'</span><span class="p">)</span> <span class="k">as</span> <span class="n">purchases</span><span class="p">,</span>
+  
+<span class="c1">-- 세션 지속 시간</span>
+  <span class="n">TIMESTAMP_DIFF</span><span class="p">(</span>
+    <span class="p">(</span><span class="k">SELECT</span> <span class="k">MAX</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="nb">timestamp</span><span class="p">)</span> <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">events</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span><span class="p">),</span>
+    <span class="n">session_start</span><span class="p">,</span>
+    <span class="k">SECOND</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">session_duration_seconds</span><span class="p">,</span>
+  
+<span class="c1">-- 방문한 페이지 목록 (중복 제거)</span>
+  <span class="n">ARRAY</span><span class="p">(</span>
+    <span class="k">SELECT</span> <span class="k">DISTINCT</span> <span class="n">e</span><span class="p">.</span><span class="n">page</span> 
+    <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">events</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span> 
+    <span class="k">WHERE</span> <span class="n">e</span><span class="p">.</span><span class="n">event_type</span> <span class="o">=</span> <span class="s1">'page_view'</span>
+    <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">e</span><span class="p">.</span><span class="n">page</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">visited_pages</span><span class="p">,</span>
+  
+<span class="c1">-- 구매 전환 여부</span>
+  <span class="k">EXISTS</span><span class="p">(</span><span class="k">SELECT</span> <span class="mi">1</span> <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">events</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span> <span class="k">WHERE</span> <span class="n">e</span><span class="p">.</span><span class="n">event_type</span> <span class="o">=</span> <span class="s1">'purchase'</span><span class="p">)</span> <span class="k">as</span> <span class="n">converted</span>
+  
+<span class="k">FROM</span> <span class="n">user_sessions</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="82-제품-추천-시스템">8.2 제품 추천 시스템</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 사용자별 제품 선호도 및 추천</span>
+<span class="k">WITH</span> <span class="n">user_preferences</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">user_id</span><span class="p">,</span>
+    <span class="n">ARRAY_AGG</span><span class="p">(</span>
+      <span class="n">STRUCT</span><span class="p">(</span>
+        <span class="n">product_id</span><span class="p">,</span>
+        <span class="n">product_name</span><span class="p">,</span>
+        <span class="n">category</span><span class="p">,</span>
+        <span class="n">rating</span><span class="p">,</span>
+        <span class="n">purchase_count</span><span class="p">,</span>
+        <span class="n">last_purchase_date</span>
+      <span class="p">)</span> <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">rating</span> <span class="k">DESC</span><span class="p">,</span> <span class="n">purchase_count</span> <span class="k">DESC</span>
+    <span class="p">)</span> <span class="k">as</span> <span class="n">rated_products</span>
+  <span class="k">FROM</span> <span class="n">user_product_ratings</span>
+  <span class="k">WHERE</span> <span class="n">rating</span> <span class="o">&gt;=</span> <span class="mi">4</span>  <span class="c1">-- 높은 평점만</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="n">user_id</span>
+<span class="p">),</span>
+<span class="n">category_preferences</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">user_id</span><span class="p">,</span>
+    <span class="n">rated_products</span><span class="p">,</span>
+    
+<span class="c1">-- 카테고리별 선호도 계산</span>
+    <span class="n">ARRAY</span><span class="p">(</span>
+      <span class="k">SELECT</span> <span class="n">STRUCT</span><span class="p">(</span>
+        <span class="n">category</span><span class="p">,</span>
+        <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">product_count</span><span class="p">,</span>
+        <span class="n">ROUND</span><span class="p">(</span><span class="k">AVG</span><span class="p">(</span><span class="n">product</span><span class="p">.</span><span class="n">rating</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_rating</span><span class="p">,</span>
+        <span class="k">SUM</span><span class="p">(</span><span class="n">product</span><span class="p">.</span><span class="n">purchase_count</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_purchases</span>
+      <span class="p">)</span>
+      <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">rated_products</span><span class="p">)</span> <span class="k">as</span> <span class="n">product</span>
+      <span class="k">GROUP</span> <span class="k">BY</span> <span class="n">category</span>
+      <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">avg_rating</span> <span class="k">DESC</span><span class="p">,</span> <span class="n">total_purchases</span> <span class="k">DESC</span>
+    <span class="p">)</span> <span class="k">as</span> <span class="n">category_preferences</span>
+    
+  <span class="k">FROM</span> <span class="n">user_preferences</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">user_id</span><span class="p">,</span>
+  
+<span class="c1">-- 상위 3개 선호 카테고리</span>
+  <span class="n">ARRAY</span><span class="p">(</span>
+    <span class="k">SELECT</span> <span class="n">cat</span><span class="p">.</span><span class="n">category</span> 
+    <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">category_preferences</span><span class="p">)</span> <span class="k">as</span> <span class="n">cat</span> 
+    <span class="k">LIMIT</span> <span class="mi">3</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">top_categories</span><span class="p">,</span>
+  
+<span class="c1">-- 최근 구매 제품들</span>
+  <span class="n">ARRAY</span><span class="p">(</span>
+    <span class="k">SELECT</span> <span class="n">product</span><span class="p">.</span><span class="n">product_name</span>
+    <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">rated_products</span><span class="p">)</span> <span class="k">as</span> <span class="n">product</span>
+    <span class="k">WHERE</span> <span class="n">product</span><span class="p">.</span><span class="n">last_purchase_date</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">30</span> <span class="k">DAY</span><span class="p">)</span>
+    <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">product</span><span class="p">.</span><span class="n">last_purchase_date</span> <span class="k">DESC</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">recent_purchases</span><span class="p">,</span>
+  
+<span class="c1">-- 추천 점수가 높은 상위 5개 제품</span>
+  <span class="n">ARRAY</span><span class="p">(</span>
+    <span class="k">SELECT</span> <span class="n">STRUCT</span><span class="p">(</span>
+      <span class="n">product</span><span class="p">.</span><span class="n">product_name</span><span class="p">,</span>
+      <span class="n">product</span><span class="p">.</span><span class="n">category</span><span class="p">,</span>
+      <span class="n">product</span><span class="p">.</span><span class="n">rating</span><span class="p">,</span>
+      <span class="c1">-- 추천 점수: 평점 * 구매 횟수 * 카테고리 가중치</span>
+      <span class="n">ROUND</span><span class="p">(</span><span class="n">product</span><span class="p">.</span><span class="n">rating</span> <span class="o">*</span> <span class="n">product</span><span class="p">.</span><span class="n">purchase_count</span> <span class="o">*</span> 
+        <span class="n">COALESCE</span><span class="p">((</span>
+          <span class="k">SELECT</span> <span class="n">cat</span><span class="p">.</span><span class="n">avg_rating</span> 
+          <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">category_preferences</span><span class="p">)</span> <span class="k">as</span> <span class="n">cat</span> 
+          <span class="k">WHERE</span> <span class="n">cat</span><span class="p">.</span><span class="n">category</span> <span class="o">=</span> <span class="n">product</span><span class="p">.</span><span class="n">category</span>
+        <span class="p">),</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span> <span class="k">as</span> <span class="n">recommendation_score</span>
+    <span class="p">)</span>
+    <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">rated_products</span><span class="p">)</span> <span class="k">as</span> <span class="n">product</span>
+    <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">recommendation_score</span> <span class="k">DESC</span>
+    <span class="k">LIMIT</span> <span class="mi">5</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">top_recommendations</span>
+  
+<span class="k">FROM</span> <span class="n">category_preferences</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="83-iot-센서-데이터-분석">8.3 IoT 센서 데이터 분석</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- IoT 디바이스 센서 데이터 분석</span>
+<span class="k">WITH</span> <span class="n">sensor_data</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">device_id</span><span class="p">,</span>
+    <span class="nb">DATE</span> <span class="s1">'2024-01-01'</span> <span class="k">as</span> <span class="n">measurement_date</span><span class="p">,</span>
+    <span class="p">[</span>
+      <span class="n">STRUCT</span><span class="p">(</span><span class="s1">'temperature'</span> <span class="k">as</span> <span class="n">sensor_type</span><span class="p">,</span> <span class="p">[</span><span class="mi">20</span><span class="p">.</span><span class="mi">5</span><span class="p">,</span> <span class="mi">21</span><span class="p">.</span><span class="mi">2</span><span class="p">,</span> <span class="mi">22</span><span class="p">.</span><span class="mi">1</span><span class="p">,</span> <span class="mi">21</span><span class="p">.</span><span class="mi">8</span><span class="p">,</span> <span class="mi">20</span><span class="p">.</span><span class="mi">9</span><span class="p">]</span> <span class="k">as</span> <span class="n">hourly_readings</span><span class="p">),</span>
+      <span class="n">STRUCT</span><span class="p">(</span><span class="s1">'humidity'</span> <span class="k">as</span> <span class="n">sensor_type</span><span class="p">,</span> <span class="p">[</span><span class="mi">45</span><span class="p">.</span><span class="mi">2</span><span class="p">,</span> <span class="mi">46</span><span class="p">.</span><span class="mi">8</span><span class="p">,</span> <span class="mi">48</span><span class="p">.</span><span class="mi">1</span><span class="p">,</span> <span class="mi">47</span><span class="p">.</span><span class="mi">3</span><span class="p">,</span> <span class="mi">46</span><span class="p">.</span><span class="mi">5</span><span class="p">]</span> <span class="k">as</span> <span class="n">hourly_readings</span><span class="p">),</span>
+      <span class="n">STRUCT</span><span class="p">(</span><span class="s1">'pressure'</span> <span class="k">as</span> <span class="n">sensor_type</span><span class="p">,</span> <span class="p">[</span><span class="mi">1013</span><span class="p">.</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1012</span><span class="p">.</span><span class="mi">8</span><span class="p">,</span> <span class="mi">1014</span><span class="p">.</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1013</span><span class="p">.</span><span class="mi">9</span><span class="p">,</span> <span class="mi">1013</span><span class="p">.</span><span class="mi">5</span><span class="p">]</span> <span class="k">as</span> <span class="n">hourly_readings</span><span class="p">)</span>
+    <span class="p">]</span> <span class="k">as</span> <span class="n">sensors</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">device_id</span><span class="p">,</span>
+  <span class="n">measurement_date</span><span class="p">,</span>
+  
+<span class="c1">-- 센서별 통계</span>
+  <span class="n">ARRAY</span><span class="p">(</span>
+    <span class="k">SELECT</span> <span class="n">STRUCT</span><span class="p">(</span>
+      <span class="n">sensor</span><span class="p">.</span><span class="n">sensor_type</span><span class="p">,</span>
+      <span class="n">ARRAY_LENGTH</span><span class="p">(</span><span class="n">sensor</span><span class="p">.</span><span class="n">hourly_readings</span><span class="p">)</span> <span class="k">as</span> <span class="n">reading_count</span><span class="p">,</span>
+      <span class="n">ROUND</span><span class="p">((</span><span class="k">SELECT</span> <span class="k">AVG</span><span class="p">(</span><span class="n">reading</span><span class="p">)</span> <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">sensor</span><span class="p">.</span><span class="n">hourly_readings</span><span class="p">)</span> <span class="k">as</span> <span class="n">reading</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_value</span><span class="p">,</span>
+      <span class="n">ROUND</span><span class="p">((</span><span class="k">SELECT</span> <span class="k">MIN</span><span class="p">(</span><span class="n">reading</span><span class="p">)</span> <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">sensor</span><span class="p">.</span><span class="n">hourly_readings</span><span class="p">)</span> <span class="k">as</span> <span class="n">reading</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span> <span class="k">as</span> <span class="n">min_value</span><span class="p">,</span>
+      <span class="n">ROUND</span><span class="p">((</span><span class="k">SELECT</span> <span class="k">MAX</span><span class="p">(</span><span class="n">reading</span><span class="p">)</span> <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">sensor</span><span class="p">.</span><span class="n">hourly_readings</span><span class="p">)</span> <span class="k">as</span> <span class="n">reading</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span> <span class="k">as</span> <span class="n">max_value</span><span class="p">,</span>
+      <span class="n">ROUND</span><span class="p">((</span><span class="k">SELECT</span> <span class="n">STDDEV</span><span class="p">(</span><span class="n">reading</span><span class="p">)</span> <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">sensor</span><span class="p">.</span><span class="n">hourly_readings</span><span class="p">)</span> <span class="k">as</span> <span class="n">reading</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span> <span class="k">as</span> <span class="n">stddev_value</span>
+    <span class="p">)</span>
+    <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">sensors</span><span class="p">)</span> <span class="k">as</span> <span class="n">sensor</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">sensor_stats</span><span class="p">,</span>
+  
+<span class="c1">-- 이상치 감지 (표준편차 2배 이상)</span>
+  <span class="n">ARRAY</span><span class="p">(</span>
+    <span class="k">SELECT</span> <span class="n">STRUCT</span><span class="p">(</span>
+      <span class="n">sensor</span><span class="p">.</span><span class="n">sensor_type</span><span class="p">,</span>
+      <span class="n">reading</span><span class="p">,</span>
+      <span class="n">reading_position</span><span class="p">,</span>
+      <span class="s1">'outlier'</span> <span class="k">as</span> <span class="n">flag</span>
+    <span class="p">)</span>
+    <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">sensors</span><span class="p">)</span> <span class="k">as</span> <span class="n">sensor</span><span class="p">,</span>
+    <span class="k">UNNEST</span><span class="p">(</span><span class="n">sensor</span><span class="p">.</span><span class="n">hourly_readings</span><span class="p">)</span> <span class="k">as</span> <span class="n">reading</span> <span class="k">WITH</span> <span class="k">OFFSET</span> <span class="n">reading_position</span>
+    <span class="k">WHERE</span> <span class="k">ABS</span><span class="p">(</span><span class="n">reading</span> <span class="o">-</span> <span class="p">(</span><span class="k">SELECT</span> <span class="k">AVG</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">sensor</span><span class="p">.</span><span class="n">hourly_readings</span><span class="p">)</span> <span class="k">as</span> <span class="n">r</span><span class="p">))</span> <span class="o">&gt;</span> 
+          <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="k">SELECT</span> <span class="n">STDDEV</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">sensor</span><span class="p">.</span><span class="n">hourly_readings</span><span class="p">)</span> <span class="k">as</span> <span class="n">r</span><span class="p">)</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">outliers</span>
+  
+<span class="k">FROM</span> <span class="n">sensor_data</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="9-성능-최적화">9. 성능 최적화</h2>
+
+<h3 id="91-배열-크기-제한">9.1 배열 크기 제한</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ❌ 비효율적: 무제한 배열 집계</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">ARRAY_AGG</span><span class="p">(</span><span class="n">order_id</span><span class="p">)</span> <span class="k">as</span> <span class="n">all_orders</span>  <span class="c1">-- 수천 개 주문이 있을 수 있음</span>
+<span class="k">FROM</span> <span class="n">orders</span> 
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">customer_id</span><span class="p">;</span>
+
+<span class="c1">-- ✅ 효율적: 크기 제한</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">ARRAY_AGG</span><span class="p">(</span><span class="n">order_id</span> <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">order_date</span> <span class="k">DESC</span> <span class="k">LIMIT</span> <span class="mi">10</span><span class="p">)</span> <span class="k">as</span> <span class="n">recent_orders</span>
+<span class="k">FROM</span> <span class="n">orders</span> 
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">customer_id</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="92-적절한-필터링">9.2 적절한 필터링</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ❌ 비효율적: 전체 배열 처리 후 필터링</span>
+<span class="k">WITH</span> <span class="n">all_data</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">user_id</span><span class="p">,</span>
+    <span class="n">ARRAY_AGG</span><span class="p">(</span>
+      <span class="n">STRUCT</span><span class="p">(</span><span class="n">event_type</span><span class="p">,</span> <span class="n">event_time</span><span class="p">,</span> <span class="n">event_data</span><span class="p">)</span>
+    <span class="p">)</span> <span class="k">as</span> <span class="n">all_events</span>
+  <span class="k">FROM</span> <span class="n">events</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="n">user_id</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">user_id</span><span class="p">,</span>
+  <span class="p">(</span><span class="k">SELECT</span> <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">FROM</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">all_events</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span> <span class="k">WHERE</span> <span class="n">e</span><span class="p">.</span><span class="n">event_type</span> <span class="o">=</span> <span class="s1">'purchase'</span><span class="p">)</span> <span class="k">as</span> <span class="n">purchases</span>
+<span class="k">FROM</span> <span class="n">all_data</span><span class="p">;</span>
+
+<span class="c1">-- ✅ 효율적: 미리 필터링</span>
+<span class="k">SELECT</span> 
+  <span class="n">user_id</span><span class="p">,</span>
+  <span class="n">ARRAY_AGG</span><span class="p">(</span>
+    <span class="n">STRUCT</span><span class="p">(</span><span class="n">event_type</span><span class="p">,</span> <span class="n">event_time</span><span class="p">,</span> <span class="n">event_data</span><span class="p">)</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">purchase_events</span>
+<span class="k">FROM</span> <span class="n">events</span>
+<span class="k">WHERE</span> <span class="n">event_type</span> <span class="o">=</span> <span class="s1">'purchase'</span>  <span class="c1">-- 미리 필터링</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">user_id</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="93-중첩-구조-최적화">9.3 중첩 구조 최적화</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 파티션된 테이블에서 배열 처리 최적화</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">order_date</span><span class="p">,</span>
+  <span class="n">ARRAY_AGG</span><span class="p">(</span>
+    <span class="n">STRUCT</span><span class="p">(</span><span class="n">product_id</span><span class="p">,</span> <span class="n">quantity</span><span class="p">,</span> <span class="n">price</span><span class="p">)</span>
+    <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">price</span> <span class="k">DESC</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">order_items</span>
+<span class="k">FROM</span> <span class="n">orders_partitioned</span>
+<span class="k">WHERE</span> <span class="n">order_date</span> <span class="o">=</span> <span class="k">CURRENT_DATE</span><span class="p">()</span>  <span class="c1">-- 파티션 프루닝</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">customer_id</span><span class="p">,</span> <span class="n">order_date</span>
+<span class="k">HAVING</span> <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">50</span><span class="p">;</span>  <span class="c1">-- 대용량 주문 제외</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="10-모범-사례와-주의점">10. 모범 사례와 주의점</h2>
+
+<h3 id="101-모범-사례">10.1 모범 사례</h3>
+
+<h4 id="1-적절한-배열-크기-유지">1. 적절한 배열 크기 유지</h4>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ✅ 좋은 예: 크기 제한과 정렬</span>
+<span class="k">SELECT</span> 
+  <span class="n">product_id</span><span class="p">,</span>
+  <span class="n">ARRAY_AGG</span><span class="p">(</span>
+    <span class="n">STRUCT</span><span class="p">(</span><span class="n">user_id</span><span class="p">,</span> <span class="n">rating</span><span class="p">,</span> <span class="n">review_text</span><span class="p">)</span>
+    <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">rating</span> <span class="k">DESC</span><span class="p">,</span> <span class="n">review_date</span> <span class="k">DESC</span>
+    <span class="k">LIMIT</span> <span class="mi">20</span>  <span class="c1">-- 최대 20개 리뷰만</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">top_reviews</span>
+<span class="k">FROM</span> <span class="n">product_reviews</span>
+<span class="k">WHERE</span> <span class="n">rating</span> <span class="o">&gt;=</span> <span class="mi">4</span>  <span class="c1">-- 고평점만</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">product_id</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h4 id="2-명확한-구조체-필드-이름">2. 명확한 구조체 필드 이름</h4>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ✅ 좋은 예: 명확한 필드명</span>
+<span class="k">SELECT</span> 
+  <span class="n">STRUCT</span><span class="p">(</span>
+    <span class="n">first_name</span> <span class="k">as</span> <span class="n">given_name</span><span class="p">,</span>
+    <span class="n">last_name</span> <span class="k">as</span> <span class="n">family_name</span><span class="p">,</span>
+    <span class="n">birth_date</span> <span class="k">as</span> <span class="n">date_of_birth</span><span class="p">,</span>
+    <span class="n">phone_number</span> <span class="k">as</span> <span class="n">primary_phone</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">contact_details</span>
+<span class="k">FROM</span> <span class="n">users</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h4 id="3-적절한-중첩-레벨">3. 적절한 중첩 레벨</h4>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ✅ 좋은 예: 2-3 레벨 중첩</span>
+<span class="k">SELECT</span> 
+  <span class="n">user_id</span><span class="p">,</span>
+  <span class="n">STRUCT</span><span class="p">(</span>
+    <span class="n">personal_info</span><span class="p">.</span><span class="n">name</span><span class="p">,</span>
+    <span class="n">personal_info</span><span class="p">.</span><span class="n">email</span><span class="p">,</span>
+    <span class="n">preferences</span><span class="p">.</span><span class="n">categories</span>  <span class="c1">-- 배열</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">user_summary</span>
+<span class="k">FROM</span> <span class="n">user_profiles</span><span class="p">;</span>
+
+<span class="c1">-- ❌ 피해야 할 예: 과도한 중첩</span>
+<span class="c1">-- STRUCT(STRUCT(STRUCT(...))) - 5+ 레벨</span>
+</code></pre></div></div>
+
+<h3 id="102-주의점">10.2 주의점</h3>
+
+<h4 id="1-null-처리">1. NULL 처리</h4>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- NULL 안전 배열 처리</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">ARRAY_AGG</span><span class="p">(</span>
+    <span class="k">CASE</span> 
+      <span class="k">WHEN</span> <span class="n">order_amount</span> <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="n">order_amount</span> 
+    <span class="k">END</span> 
+    <span class="k">IGNORE</span> <span class="n">NULLS</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">valid_order_amounts</span>
+<span class="k">FROM</span> <span class="n">orders</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">customer_id</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h4 id="2-배열-순서-보장">2. 배열 순서 보장</h4>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ❌ 잘못된 예: 순서 보장 없음</span>
+<span class="k">SELECT</span> 
+  <span class="n">ARRAY_AGG</span><span class="p">(</span><span class="n">product_name</span><span class="p">)</span> <span class="k">as</span> <span class="n">products</span>
+<span class="k">FROM</span> <span class="n">products</span><span class="p">;</span>
+
+<span class="c1">-- ✅ 올바른 예: 명시적 정렬</span>
+<span class="k">SELECT</span> 
+  <span class="n">ARRAY_AGG</span><span class="p">(</span><span class="n">product_name</span> <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">product_name</span><span class="p">)</span> <span class="k">as</span> <span class="n">products_alphabetical</span><span class="p">,</span>
+  <span class="n">ARRAY_AGG</span><span class="p">(</span><span class="n">product_name</span> <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">popularity</span> <span class="k">DESC</span><span class="p">)</span> <span class="k">as</span> <span class="n">products_by_popularity</span>
+<span class="k">FROM</span> <span class="n">products</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h4 id="3-타입-일관성">3. 타입 일관성</h4>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ❌ 잘못된 예: 타입 불일치</span>
+<span class="k">SELECT</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="s1">'2'</span><span class="p">,</span> <span class="mi">3</span><span class="p">.</span><span class="mi">0</span><span class="p">]</span> <span class="k">as</span> <span class="n">mixed_array</span><span class="p">;</span>  <span class="c1">-- 오류 발생</span>
+
+<span class="c1">-- ✅ 올바른 예: 일관된 타입</span>
+<span class="k">SELECT</span> <span class="p">[</span><span class="k">CAST</span><span class="p">(</span><span class="mi">1</span> <span class="k">AS</span> <span class="n">STRING</span><span class="p">),</span> <span class="s1">'2'</span><span class="p">,</span> <span class="k">CAST</span><span class="p">(</span><span class="mi">3</span><span class="p">.</span><span class="mi">0</span> <span class="k">AS</span> <span class="n">STRING</span><span class="p">)]</span> <span class="k">as</span> <span class="n">string_array</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h4 id="4-메모리-사용량-고려">4. 메모리 사용량 고려</h4>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 큰 배열 처리 시 주의</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="c1">-- 대용량 데이터의 경우 샘플링 고려</span>
+  <span class="n">ARRAY_AGG</span><span class="p">(</span>
+    <span class="n">order_details</span> <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">RAND</span><span class="p">()</span> <span class="k">LIMIT</span> <span class="mi">100</span>  <span class="c1">-- 랜덤 샘플링</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">sample_orders</span>
+<span class="k">FROM</span> <span class="n">large_orders_table</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">customer_id</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="103-디버깅-팁">10.3 디버깅 팁</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 배열/구조체 구조 확인</span>
+<span class="k">WITH</span> <span class="n">debug_data</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">customer_id</span><span class="p">,</span>
+    <span class="n">ARRAY_AGG</span><span class="p">(</span>
+      <span class="n">STRUCT</span><span class="p">(</span><span class="n">order_id</span><span class="p">,</span> <span class="n">order_date</span><span class="p">,</span> <span class="n">total_amount</span><span class="p">)</span>
+      <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">order_date</span> <span class="k">DESC</span>
+    <span class="p">)</span> <span class="k">as</span> <span class="n">orders</span>
+  <span class="k">FROM</span> <span class="n">orders</span> 
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="n">customer_id</span>
+  <span class="k">LIMIT</span> <span class="mi">1</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">ARRAY_LENGTH</span><span class="p">(</span><span class="n">orders</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_count</span><span class="p">,</span>
+  <span class="n">orders</span><span class="p">[</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span> <span class="k">as</span> <span class="n">first_order</span><span class="p">,</span>  <span class="c1">-- 첫 번째 주문 구조 확인</span>
+  <span class="n">TO_JSON_STRING</span><span class="p">(</span><span class="n">orders</span><span class="p">[</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">0</span><span class="p">)])</span> <span class="k">as</span> <span class="n">first_order_json</span>  <span class="c1">-- JSON으로 구조 확인</span>
+<span class="k">FROM</span> <span class="n">debug_data</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<p>BigQuery의 배열과 구조체는 복잡한 중첩 데이터를 효율적으로 처리할 수 있는 강력한 기능입니다. 적절한 구조 설계와 성능 최적화를 통해 관계형 데이터베이스로는 어려운 분석을 간단하게 수행할 수 있습니다.</p>
+
+
+  
+</section>
+
+
+  <div class="chapter-pager">
+
+    
+      
+      <a
+        href="/bigquery-workbook/chapters/040-sql/000-index.html"
+        class="chapter-next "
+        aria-label="Next page: Sql"
+        data-level="1.1"
+        data-path="/bigquery-workbook/chapters/040-sql/000-index.html">
+        <div class="pager-arrow">
+          <i class="fa fa-arrow-right"></i>
+        </div>
+        <div class="pager-labels">
+          <div class="part">
+            Next:
+            
+              Part 4.
+            
+          </div>
+          <div class="chapter-label">
+            Sql
+          </div>
+        </div>
+      </a>
+    
+
+    
+      
+      <a
+        href="/bigquery-workbook/chapters/030-data/030-json.html"
+        class="chapter-prev "
+        aria-label="Previous page: 빅쿼리 JSON 처리"
+        data-level="1.1"
+        data-path="/bigquery-workbook/chapters/030-data/030-json.html">
+        <div class="pager-arrow">
+          <i class="fa fa-arrow-left"></i>
+        </div>
+        <div class="pager-labels">
+          <div class="part">
+            Previous:
+            
+              
+                Data
+                &#8250;
+              
+              Chapter 13.
+            
+          </div>
+          <div class="chapter-label">
+            빅쿼리 JSON 처리
+          </div>
+        </div>
+      </a>
+    
+
+    <div style="clear: both;"></div>
+  </div>
+  <!-- .chapter-pager -->
+
+
+
+              
+
+            </div>
+            <!-- .page-inner -->
+          </div>
+          <!-- .page-wrapper -->
+        </div>
+        <!-- .body-inner -->
+        <div class="page-footer">
+          <div class="google-colors">
+  <span class="blue"></span>
+  <span class="red"></span>
+  <span class="yellow"></span>
+  <span class="green"></span>
+</div>
+
+
+          <div class="bottom-nav">
+            <a href="/bigquery-workbook/index.html" class="book-title">BigQuery Workbook</a>
+            <span class="copyright">&copy; 2026 Seonghak Hong</span>
+          </div>
+
+          
+            <div class="copyright">
+              
+              
+              
+              &copy;
+              
+                
+                -
+              2026
+              Seonghak Hong
+              
+            </div>
+          
+
+        </div>
+        <!-- .chapter-footer -->
+
+      </div>
+      <!-- .book-body -->
+    </div>
+    <!-- .book --><!--
+<script src="/bigquery-workbook/assets/chapterbook/require.js"></script>
+<script src="/bigquery-workbook/assets/chapterbook/jquery-3.6.0.min.js"></script>
+-->
+
+<script src="/bigquery-workbook/assets/gitbook/gitbook.js"></script>
+<script src="/bigquery-workbook/assets/gitbook/theme.js"></script>
+
+<script src="/bigquery-workbook/assets/chapterbook/chapterbook.js"></script>
+
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+
+<!--
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-sharing/buttons.js"></script>
+-->
+
+<!-- <script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+<script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search.js"></script> -->
+
+<!-- // JG
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/jquery.mark.min.js"></script>
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/search.js"></script>
+-->
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.js"></script>
+
+<!--
+<script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+-->
+
+
+<script>
+      // var gitbook = gitbook || [];
+      gitbook.push(function() {
+        gitbook.page.hasChanged({
+  "page": {
+    "title": "Introduction",
+    "level": "1.1",
+    "depth": 1,
+    "dir": "ltr"
+  },
+
+  "config": {
+   "plugins": ["fontsettings"],
+    "styles": {
+      "ebook": "styles/ebook.css",
+      "epub": "styles/epub.css",
+      "mobi": "styles/mobi.css",
+      "pdf": "styles/pdf.css",
+      "print": "styles/print.css",
+      "website": "styles/website.css"
+    },
+    "pluginsConfig": {
+      "fontsettings": {
+        "family": "sans",
+        "size": 0,
+        "theme": "white"
+      },
+      "theme-default": {
+        "showLevel": false,
+        "styles": {
+          "ebook": "styles/ebook.css",
+          "epub": "styles/epub.css",
+          "mobi": "styles/mobi.css",
+          "pdf": "styles/pdf.css",
+          "print": "styles/print.css",
+          "website": "styles/website.css"
+        }
+      }
+    },
+    "theme": "default",
+    "author": "",
+    "pdf": {
+      "pageNumbers": true,
+      "fontSize": 12,
+      "fontFamily": "Arial",
+      "paperSize": "a4",
+      "chapterMark": "pagebreak",
+      "pageBreaksBefore": "/",
+      "margin": {
+        "right": 62,
+        "left": 62,
+        "top": 56,
+        "bottom": 56
+      }
+    },
+    "structure": {
+      "langs": "LANGS.md",
+      "readme": "README.md",
+    },
+    "variables": {},
+    "title": "BigQuery Workbook",
+    "language": "en",
+    "gitbook": "*"
+  },
+  "file": {
+    "path": "_chapters/030-data/040-array-struct.md",
+    "mtime": "2026-01-21 20:14:15 +0900",
+    "type": "markdown"
+  },
+  "gitbook": {
+    "version": "",
+    "time": "2026-01-21 20:14:15 +0900"
+  },
+  "basePath": "/bigquery-workbook",
+  "book": {
+    "language": ""
+  }
+}
+);
+      });
+    </script>
+  </body>
+</html>

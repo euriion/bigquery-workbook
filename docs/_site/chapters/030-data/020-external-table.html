@@ -1,0 +1,4214 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    
+<!-- 웹폰트 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google Sans (영문용) + Noto Sans KR (한글용) + Noto Serif (Serif 영문용) - Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<!-- 리디바탕 (Serif용) - 눈누 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/RIDIBatang/RIDIBatang.css" type="text/css"/>
+<!-- Cascadia Code (코드용) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@4.2.1/index.css" type="text/css"/>
+
+
+<meta charset="UTF-8">
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"><title>빅쿼리 익스터널 테이블 · BigQuery Workbook</title><meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="description" content="BigQuery 기능에 대한 종합 문서 및 실습 예제">
+
+<meta name="generator" content="Jekyll (using jekyll-chapterbook theme)"><meta name="author" content="Seonghak Hong"><link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/style.css">
+<link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-fontsettings/website.css"><!--
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/search.css">
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.css">
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/rouge/colorful.css">
+  --><link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/custom.css">
+<link rel="stylesheet" href="/bigquery-workbook/assets/chapterbook/chapterbook.css">
+
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<!--
+<link
+  rel="apple-touch-icon-precomposed"
+  sizes="152x152"
+  href="/bigquery-workbook/assets/gitbook/images/apple-touch-icon-precomposed-152.png">
+-->
+
+
+
+
+
+
+<script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']]
+    },
+    svg: {
+      fontCache: 'global'
+    }
+  };
+</script>
+
+    
+      
+        <link rel="prev" href="/bigquery-workbook/chapters/030-data/010-streaming.html" />
+      
+
+      
+        <link rel="next" href="/bigquery-workbook/chapters/030-data/030-json.html" />
+      
+    
+
+  </head>
+  <body>
+    <div class="book">
+      
+  <div class="book-summary">
+    <nav role="navigation">
+      <div class="google-colors">
+        <span class="blue"></span>
+        <span class="red"></span>
+        <span class="yellow"></span>
+        <span class="green"></span>
+      </div>
+      <ul class="summary chapter-summary">
+
+        
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="/bigquery-workbook/index.html" class="">Home</a>
+            </li>
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="https://github.com/mz-seonghak/bigquery-workbook" class="">GitHub</a>
+            </li>
+          
+          <li class="divider"></li>
+        
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/contents.html">
+              
+              목차
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/010-core/000-index.html">
+              
+              Part 1: Core
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/010-slot.html">
+              
+                1.
+              
+              빅쿼리 슬롯
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/020-partition.html">
+              
+                2.
+              
+              빅쿼리 파티션
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/025-partition-timezone.html">
+              
+                3.
+              
+              빅쿼리 파티션 타임존
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/030-cluster.html">
+              
+                4.
+              
+              빅쿼리 클러스터
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/040-view.html">
+              
+                5.
+              
+              빅쿼리 뷰
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/050-materialized-view.html">
+              
+                6.
+              
+              빅쿼리 Materialized View
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/055-materialized-view-history.html">
+              
+                7.
+              
+              Materialized View 히스토리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/020-performance/000-index.html">
+              
+              Part 2: Performance
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/010-advanced-optimization.html">
+              
+                8.
+              
+              성능 최적화 고급
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/020-scan-cost-optimization.html">
+              
+                9.
+              
+              스캔 비용 최적화
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/030-scan-cost-caution.html">
+              
+                10.
+              
+              스캔 비용 주의사항
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/030-data/000-index.html">
+              
+              Part 3: Data
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/010-streaming.html">
+              
+                11.
+              
+              빅쿼리 스트리밍
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter active">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/020-external-table.html">
+              
+                12.
+              
+              빅쿼리 익스터널 테이블
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+              
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/030-json.html">
+              
+                13.
+              
+              빅쿼리 JSON 처리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/040-array-struct.html">
+              
+                14.
+              
+              빅쿼리 배열과 구조체
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/040-sql/000-index.html">
+              
+              Part 4: Sql
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/010-cte.html">
+              
+                15.
+              
+              빅쿼리 CTE
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/020-window-function.html">
+              
+                16.
+              
+              빅쿼리 윈도우 함수
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/030-geospatial.html">
+              
+                17.
+              
+              빅쿼리 지리공간 함수
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/040-ctas.html">
+              
+                18.
+              
+              빅쿼리 CTAS
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/050-ml/000-index.html">
+              
+              Part 5: Ml
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/050-ml/010-bigquery-ml.html">
+              
+                19.
+              
+              빅쿼리 ML
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/060-governance/000-index.html">
+              
+              Part 6: Governance
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/060-governance/010-data-governance.html">
+              
+                20.
+              
+              데이터 거버넌스
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/060-governance/020-security.html">
+              
+                21.
+              
+              보안 관리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/070-operations/000-index.html">
+              
+              Part 7: Operations
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/010-slot-pricing.html">
+              
+                22.
+              
+              슬롯 요금제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/020-slot-autoscaling.html">
+              
+                23.
+              
+              슬롯 자동 스케일링
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/030-monitoring.html">
+              
+                24.
+              
+              빅쿼리 모니터링
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/040-scheduled-query.html">
+              
+                25.
+              
+              스케줄된 쿼리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/080-workflow/000-index.html">
+              
+              Part 8: Workflow
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/010-dataform.html">
+              
+                26.
+              
+              빅쿼리 데이터폼
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/020-dataform-ui.html">
+              
+                27.
+              
+              데이터폼 UI
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/030-api.html">
+              
+                28.
+              
+              API 활용
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/090-migration/000-index.html">
+              
+              Part 9: Migration
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/010-oracle-procedure.html">
+              
+                29.
+              
+              Oracle 스토어드 프로시저 이관
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/020-oracle-function.html">
+              
+                30.
+              
+              Oracle Function 이관
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/030-duckdb.html">
+              
+                31.
+              
+              DuckDB 연동
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/100-examples/000-index.html">
+              
+              Part 10: Examples
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/100-examples/010-slot-examples.html">
+              
+                32.
+              
+              슬롯 관리 예제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/100-examples/020-partition-examples.html">
+              
+                33.
+              
+              파티션 활용 예제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+        
+          <li class="divider"></li>
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="https://cloud.google.com/bigquery/docs" class="">BigQuery 공식 문서</a>
+            </li>
+          
+        
+
+      </ul>
+    </nav>
+  </div>
+  
+
+      <div class="book-body">
+        <div class="book-header" role="navigation">
+          
+            <a
+              href="https://github.com/mz-seonghak/bigquery-workbook/edit/main/docs/_chapters/030-data/020-external-table.md"
+              target="_blank"
+              title="Edit on GitHub"
+              class="github-edit-link">
+              <i class="fa fa-github"></i>
+            </a>
+          
+          <h1>
+            <a href="/bigquery-workbook/index.html">BigQuery Workbook</a>
+          </h1>
+        </div>
+        <!-- .book-header -->
+
+        <div class="body-inner">
+          <div
+            class="page-wrapper"
+            tabindex="-1"
+            role="main">
+            <div class="page-inner ">
+
+              
+
+              
+
+
+
+
+  <nav aria-label="Breadcrumb" class="breadcrumb markdown-section">
+    <ul>
+      
+        
+          <li>
+              
+              <a href="/bigquery-workbook/contents.html">
+            
+              
+              Book
+            
+              </a>
+            
+          </li>
+      
+
+      
+        
+        <li >
+          
+            <a href="/bigquery-workbook/contents.html">
+          
+            Contents
+          
+            </a>
+          
+        </li>
+      
+
+      
+
+      
+        
+
+          
+            
+              <li class="breadcrumb-part">
+                
+                  <a href="/bigquery-workbook/chapters/030-data/000-index.html">
+                
+                Part 3: Data
+                
+                  </a>
+                
+              </li>
+            
+          
+
+          
+            <li class="no-arrow">
+              Chapter 12.
+            </li>
+          
+
+        
+      
+    </ul>
+  </nav>
+
+  
+    <h1
+      id="external-table"
+      data-level="1.1"
+      class="heading-chapter-title no_toc">빅쿼리 익스터널 테이블</h1>
+  
+
+
+<section class="normal markdown-section">
+
+  
+    <div class="chapter-abstract color-callout-dark">
+      외부 데이터 소스 연결
+    </div>
+  
+
+  
+
+  <h2 id="목차">목차</h2>
+
+<ol>
+  <li><a href="#개요">개요</a></li>
+  <li><a href="#지원되는-외부-데이터-소스">지원되는 외부 데이터 소스</a>
+    <ul>
+      <li><a href="#1-google-cloud-storage-gcs">1. Google Cloud Storage (GCS)</a></li>
+      <li><a href="#2-google-drive">2. Google Drive</a></li>
+      <li><a href="#3-google-cloud-bigtable">3. Google Cloud Bigtable</a></li>
+      <li><a href="#4-google-cloud-sql">4. Google Cloud SQL</a></li>
+      <li><a href="#5-google-cloud-spanner">5. Google Cloud Spanner</a></li>
+    </ul>
+  </li>
+  <li><a href="#장점">장점</a>
+    <ul>
+      <li><a href="#1-비용-효율성">1. 비용 효율성</a></li>
+      <li><a href="#2-실시간-데이터-접근">2. 실시간 데이터 접근</a></li>
+      <li><a href="#3-유연성">3. 유연성</a></li>
+      <li><a href="#4-간편한-설정">4. 간편한 설정</a></li>
+    </ul>
+  </li>
+  <li><a href="#단점">단점</a>
+    <ul>
+      <li><a href="#1-성능-제한">1. 성능 제한</a></li>
+      <li><a href="#2-기능-제약">2. 기능 제약</a></li>
+      <li><a href="#3-쿼리-비용">3. 쿼리 비용</a></li>
+    </ul>
+  </li>
+  <li><a href="#생성-방법">생성 방법</a>
+    <ul>
+      <li><a href="#1-콘솔에서-생성">1. 콘솔에서 생성</a></li>
+      <li><a href="#2-parquet-파일-기반">2. Parquet 파일 기반</a></li>
+      <li><a href="#3-복합-소스-테이블">3. 복합 소스 테이블</a></li>
+    </ul>
+  </li>
+  <li><a href="#스키마-정의">스키마 정의</a>
+    <ul>
+      <li><a href="#1-자동-스키마-감지">1. 자동 스키마 감지</a></li>
+      <li><a href="#2-명시적-스키마-정의">2. 명시적 스키마 정의</a></li>
+    </ul>
+  </li>
+  <li><a href="#실제-사용-예제">실제 사용 예제</a>
+    <ul>
+      <li><a href="#1-cloud-storage-csv-데이터-분석">1. Cloud Storage CSV 데이터 분석</a></li>
+      <li><a href="#2-json-로그-데이터-분석">2. JSON 로그 데이터 분석</a></li>
+      <li><a href="#3-페더레이션-쿼리---cloud-sql-연동">3. 페더레이션 쿼리 - Cloud SQL 연동</a></li>
+    </ul>
+  </li>
+  <li><a href="#성능-최적화">성능 최적화</a>
+    <ul>
+      <li><a href="#1-파일-형식-최적화">1. 파일 형식 최적화</a></li>
+      <li><a href="#2-파일-크기-최적화">2. 파일 크기 최적화</a></li>
+      <li><a href="#3-와일드카드-패턴-활용">3. 와일드카드 패턴 활용</a></li>
+    </ul>
+  </li>
+  <li><a href="#비용-최적화-방법">비용 최적화 방법</a>
+    <ul>
+      <li><a href="#1-프로젝션-최적화">1. 프로젝션 최적화</a></li>
+      <li><a href="#2-필터-조건-최적화">2. 필터 조건 최적화</a></li>
+      <li><a href="#3-결과-캐싱-활용">3. 결과 캐싱 활용</a></li>
+    </ul>
+  </li>
+  <li><a href="#모니터링-및-관리">모니터링 및 관리</a>
+    <ul>
+      <li><a href="#1-테이블-메타데이터-확인">1. 테이블 메타데이터 확인</a></li>
+      <li><a href="#2-쿼리-성능-모니터링">2. 쿼리 성능 모니터링</a></li>
+    </ul>
+  </li>
+  <li><a href="#제한사항-및-주의사항">제한사항 및 주의사항</a>
+    <ul>
+      <li><a href="#1-기능-제한사항">1. 기능 제한사항</a></li>
+      <li><a href="#2-데이터-일관성">2. 데이터 일관성</a></li>
+      <li><a href="#3-보안-고려사항">3. 보안 고려사항</a></li>
+    </ul>
+  </li>
+  <li><a href="#베스트-프랙티스">베스트 프랙티스</a>
+    <ul>
+      <li><a href="#1-데이터-구조화">1. 데이터 구조화</a></li>
+      <li><a href="#2-스키마-진화-관리">2. 스키마 진화 관리</a></li>
+      <li><a href="#3-하이브리드-접근법">3. 하이브리드 접근법</a></li>
+    </ul>
+  </li>
+  <li><a href="#결론">결론</a></li>
+</ol>
+
+<h2 id="개요">개요</h2>
+
+<p>빅쿼리의 익스터널 테이블은 빅쿼리 스토리지에 저장되지 않고 외부 데이터 소스에서 직접 쿼리할 수 있는 테이블입니다. 데이터를 빅쿼리로 로드하지 않고도 SQL을 사용해 외부 데이터를 분석할 수 있습니다.</p>
+
+<h2 id="지원되는-외부-데이터-소스">지원되는 외부 데이터 소스</h2>
+
+<h3 id="1-google-cloud-storage-gcs">1. Google Cloud Storage (GCS)</h3>
+
+<ul>
+  <li>CSV, JSON, Avro, Parquet, ORC 파일 지원</li>
+  <li>가장 일반적으로 사용되는 소스</li>
+</ul>
+
+<h3 id="2-google-drive">2. Google Drive</h3>
+
+<ul>
+  <li>CSV, JSON, Avro, Parquet, ORC, Google Sheets</li>
+  <li>소규모 데이터셋에 적합</li>
+</ul>
+
+<h3 id="3-google-cloud-bigtable">3. Google Cloud Bigtable</h3>
+
+<ul>
+  <li>NoSQL 데이터베이스</li>
+  <li>실시간 분석에 적합</li>
+</ul>
+
+<h3 id="4-google-cloud-sql">4. Google Cloud SQL</h3>
+
+<ul>
+  <li>MySQL, PostgreSQL 인스턴스</li>
+  <li>페더레이션 쿼리로 접근</li>
+</ul>
+
+<h3 id="5-google-cloud-spanner">5. Google Cloud Spanner</h3>
+
+<ul>
+  <li>글로벌 분산 관계형 데이터베이스</li>
+</ul>
+
+<h2 id="장점">장점</h2>
+
+<h3 id="1-비용-효율성">1. 비용 효율성</h3>
+
+<ul>
+  <li>데이터 저장 비용 절약</li>
+  <li>스토리지 요금 부담 없음</li>
+</ul>
+
+<h3 id="2-실시간-데이터-접근">2. 실시간 데이터 접근</h3>
+
+<ul>
+  <li>데이터 로드 과정 불필요</li>
+  <li>최신 데이터에 즉시 접근</li>
+</ul>
+
+<h3 id="3-유연성">3. 유연성</h3>
+
+<ul>
+  <li>기존 데이터 파이프라인 유지</li>
+  <li>여러 소스 데이터 통합 쿼리</li>
+</ul>
+
+<h3 id="4-간편한-설정">4. 간편한 설정</h3>
+
+<ul>
+  <li>테이블 정의만으로 쉽게 생성</li>
+  <li>스키마 자동 감지 지원</li>
+</ul>
+
+<h2 id="단점">단점</h2>
+
+<h3 id="1-성능-제한">1. 성능 제한</h3>
+
+<ul>
+  <li>네트워크 레이턴시</li>
+  <li>외부 소스의 처리 속도에 의존</li>
+</ul>
+
+<h3 id="2-기능-제약">2. 기능 제약</h3>
+
+<ul>
+  <li>클러스터링, 파티셔닝 미지원</li>
+  <li>DML 작업 제한적</li>
+</ul>
+
+<h3 id="3-쿼리-비용">3. 쿼리 비용</h3>
+
+<ul>
+  <li>스캔하는 데이터양에 따른 과금</li>
+  <li>압축 효과 제한적</li>
+</ul>
+
+<h2 id="생성-방법">생성 방법</h2>
+
+<h3 id="1-콘솔에서-생성">1. 콘솔에서 생성</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- CSV 파일 기반 익스터널 테이블</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">EXTERNAL</span> <span class="k">TABLE</span> <span class="nv">`project.dataset.external_table`</span>
+<span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="n">format</span> <span class="o">=</span> <span class="s1">'CSV'</span><span class="p">,</span>
+  <span class="n">uris</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'gs://bucket-name/file.csv'</span><span class="p">],</span>
+  <span class="n">skip_leading_rows</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="2-parquet-파일-기반">2. Parquet 파일 기반</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">EXTERNAL</span> <span class="k">TABLE</span> <span class="nv">`project.dataset.sales_external`</span>
+<span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="n">format</span> <span class="o">=</span> <span class="s1">'PARQUET'</span><span class="p">,</span>
+  <span class="n">uris</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'gs://my-bucket/sales/*.parquet'</span><span class="p">]</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="3-복합-소스-테이블">3. 복합 소스 테이블</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">EXTERNAL</span> <span class="k">TABLE</span> <span class="nv">`project.dataset.multi_source_table`</span>
+<span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="n">format</span> <span class="o">=</span> <span class="s1">'CSV'</span><span class="p">,</span>
+  <span class="n">uris</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">'gs://bucket1/data/*.csv'</span><span class="p">,</span>
+    <span class="s1">'gs://bucket2/archive/*.csv'</span>
+  <span class="p">],</span>
+  <span class="n">skip_leading_rows</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+  <span class="n">allow_jagged_rows</span> <span class="o">=</span> <span class="k">false</span><span class="p">,</span>
+  <span class="n">allow_quoted_newlines</span> <span class="o">=</span> <span class="k">true</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<h2 id="스키마-정의">스키마 정의</h2>
+
+<h3 id="1-자동-스키마-감지">1. 자동 스키마 감지</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">EXTERNAL</span> <span class="k">TABLE</span> <span class="nv">`project.dataset.auto_schema_table`</span>
+<span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="n">format</span> <span class="o">=</span> <span class="s1">'PARQUET'</span><span class="p">,</span>
+  <span class="n">uris</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'gs://bucket/data.parquet'</span><span class="p">]</span>
+  <span class="c1">-- 스키마 자동 감지됨</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="2-명시적-스키마-정의">2. 명시적 스키마 정의</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">EXTERNAL</span> <span class="k">TABLE</span> <span class="nv">`project.dataset.explicit_schema_table`</span>
+<span class="p">(</span>
+  <span class="n">id</span> <span class="n">INT64</span><span class="p">,</span>
+  <span class="n">name</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">created_date</span> <span class="nb">DATE</span><span class="p">,</span>
+  <span class="n">amount</span> <span class="nb">NUMERIC</span>
+<span class="p">)</span>
+<span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="n">format</span> <span class="o">=</span> <span class="s1">'CSV'</span><span class="p">,</span>
+  <span class="n">uris</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'gs://bucket/data.csv'</span><span class="p">],</span>
+  <span class="n">skip_leading_rows</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<h2 id="실제-사용-예제">실제 사용 예제</h2>
+
+<h3 id="1-cloud-storage-csv-데이터-분석">1. Cloud Storage CSV 데이터 분석</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 익스터널 테이블 생성</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">EXTERNAL</span> <span class="k">TABLE</span> <span class="nv">`my-project.analytics.sales_external`</span>
+<span class="p">(</span>
+  <span class="n">order_id</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">customer_id</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">product_name</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">quantity</span> <span class="n">INT64</span><span class="p">,</span>
+  <span class="n">price</span> <span class="nb">NUMERIC</span><span class="p">,</span>
+  <span class="n">order_date</span> <span class="nb">DATE</span>
+<span class="p">)</span>
+<span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="n">format</span> <span class="o">=</span> <span class="s1">'CSV'</span><span class="p">,</span>
+  <span class="n">uris</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'gs://sales-data-bucket/orders/*.csv'</span><span class="p">],</span>
+  <span class="n">skip_leading_rows</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="p">);</span>
+
+<span class="c1">-- 데이터 분석 쿼리</span>
+<span class="k">SELECT</span> 
+  <span class="n">product_name</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_count</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">quantity</span> <span class="o">*</span> <span class="n">price</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_revenue</span>
+<span class="k">FROM</span> <span class="nv">`my-project.analytics.sales_external`</span>
+<span class="k">WHERE</span> <span class="n">order_date</span> <span class="o">&gt;=</span> <span class="s1">'2024-01-01'</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">product_name</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">total_revenue</span> <span class="k">DESC</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="2-json-로그-데이터-분석">2. JSON 로그 데이터 분석</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- JSON 익스터널 테이블</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">EXTERNAL</span> <span class="k">TABLE</span> <span class="nv">`project.logs.app_logs_external`</span>
+<span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="n">format</span> <span class="o">=</span> <span class="s1">'NEWLINE_DELIMITED_JSON'</span><span class="p">,</span>
+  <span class="n">uris</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'gs://log-bucket/app-logs/*.json'</span><span class="p">]</span>
+<span class="p">);</span>
+
+<span class="c1">-- 로그 분석</span>
+<span class="k">SELECT</span> 
+  <span class="n">JSON_EXTRACT_SCALAR</span><span class="p">(</span><span class="k">data</span><span class="p">,</span> <span class="s1">'$.level'</span><span class="p">)</span> <span class="k">as</span> <span class="n">log_level</span><span class="p">,</span>
+  <span class="n">JSON_EXTRACT_SCALAR</span><span class="p">(</span><span class="k">data</span><span class="p">,</span> <span class="s1">'$.timestamp'</span><span class="p">)</span> <span class="k">as</span> <span class="nb">timestamp</span><span class="p">,</span>
+  <span class="n">JSON_EXTRACT_SCALAR</span><span class="p">(</span><span class="k">data</span><span class="p">,</span> <span class="s1">'$.message'</span><span class="p">)</span> <span class="k">as</span> <span class="n">message</span>
+<span class="k">FROM</span> <span class="nv">`project.logs.app_logs_external`</span>
+<span class="k">WHERE</span> <span class="n">JSON_EXTRACT_SCALAR</span><span class="p">(</span><span class="k">data</span><span class="p">,</span> <span class="s1">'$.level'</span><span class="p">)</span> <span class="o">=</span> <span class="s1">'ERROR'</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="nb">timestamp</span> <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="mi">100</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="3-페더레이션-쿼리---cloud-sql-연동">3. 페더레이션 쿼리 - Cloud SQL 연동</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- Cloud SQL 외부 데이터 소스 생성 (CLI)</span>
+<span class="n">bq</span> <span class="n">mk</span> <span class="c1">--connection --display_name="MySQL Connection" \</span>
+    <span class="c1">--connection_type=CLOUD_SQL \</span>
+    <span class="c1">--properties='{"instanceId":"project:region:instance","database":"mydb","type":"MYSQL"}' \</span>
+    <span class="c1">--connection_credential='{"username":"user","password":"pass"}' \</span>
+    <span class="n">project</span><span class="p">.</span><span class="n">region</span><span class="p">.</span><span class="n">my_mysql_connection</span>
+
+<span class="c1">-- 익스터널 테이블 생성</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">EXTERNAL</span> <span class="k">TABLE</span> <span class="nv">`project.dataset.mysql_users`</span>
+<span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="n">format</span> <span class="o">=</span> <span class="s1">'CLOUD_SQL'</span><span class="p">,</span>
+  <span class="n">uris</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'projects/project/locations/region/connections/my_mysql_connection/tables/users'</span><span class="p">]</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<h2 id="성능-최적화">성능 최적화</h2>
+
+<h3 id="1-파일-형식-최적화">1. 파일 형식 최적화</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- Parquet 형식 사용 (권장)</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">EXTERNAL</span> <span class="k">TABLE</span> <span class="nv">`project.dataset.optimized_table`</span>
+<span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="n">format</span> <span class="o">=</span> <span class="s1">'PARQUET'</span><span class="p">,</span>
+  <span class="n">uris</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'gs://bucket/optimized/*.parquet'</span><span class="p">]</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="2-파일-크기-최적화">2. 파일 크기 최적화</h3>
+
+<ul>
+  <li>개별 파일 크기: 100MB - 10GB</li>
+  <li>너무 작은 파일은 성능 저하</li>
+  <li>압축 파일 사용 권장</li>
+</ul>
+
+<h3 id="3-와일드카드-패턴-활용">3. 와일드카드 패턴 활용</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 날짜별 파티셔닝된 파일 구조</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">EXTERNAL</span> <span class="k">TABLE</span> <span class="nv">`project.dataset.daily_data`</span>
+<span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="n">format</span> <span class="o">=</span> <span class="s1">'PARQUET'</span><span class="p">,</span>
+  <span class="n">uris</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'gs://bucket/year=*/month=*/day=*/*.parquet'</span><span class="p">]</span>
+<span class="p">);</span>
+
+<span class="c1">-- 특정 기간 데이터만 쿼리</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.daily_data`</span>
+<span class="k">WHERE</span> <span class="n">_FILE_NAME</span> <span class="k">LIKE</span> <span class="s1">'%year=2024/month=01%'</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h2 id="비용-최적화-방법">비용 최적화 방법</h2>
+
+<h3 id="1-프로젝션-최적화">1. 프로젝션 최적화</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 필요한 컬럼만 선택</span>
+<span class="k">SELECT</span> <span class="n">product_id</span><span class="p">,</span> <span class="n">sales_amount</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.sales_external`</span>
+<span class="c1">-- SELECT * 지양</span>
+</code></pre></div></div>
+
+<h3 id="2-필터-조건-최적화">2. 필터 조건 최적화</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 조기 필터링으로 스캔량 감소</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.logs_external`</span>
+<span class="k">WHERE</span> <span class="n">_FILE_NAME</span> <span class="k">LIKE</span> <span class="s1">'%2024-01%'</span>  <span class="c1">-- 파일 레벨 필터</span>
+  <span class="k">AND</span> <span class="n">log_level</span> <span class="o">=</span> <span class="s1">'ERROR'</span>          <span class="c1">-- 데이터 레벨 필터</span>
+</code></pre></div></div>
+
+<h3 id="3-결과-캐싱-활용">3. 결과 캐싱 활용</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 결과를 영구 테이블로 저장</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> <span class="nv">`project.dataset.processed_data`</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">product_category</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">sales_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_sales</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.sales_external`</span>
+<span class="k">WHERE</span> <span class="n">sales_date</span> <span class="o">&gt;=</span> <span class="s1">'2024-01-01'</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">product_category</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h2 id="모니터링-및-관리">모니터링 및 관리</h2>
+
+<h3 id="1-테이블-메타데이터-확인">1. 테이블 메타데이터 확인</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 익스터널 테이블 정보 조회</span>
+<span class="k">SELECT</span> 
+  <span class="k">table_name</span><span class="p">,</span>
+  <span class="n">table_type</span><span class="p">,</span>
+  <span class="n">creation_time</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.INFORMATION_SCHEMA.TABLES`</span>
+<span class="k">WHERE</span> <span class="n">table_type</span> <span class="o">=</span> <span class="s1">'EXTERNAL'</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="2-쿼리-성능-모니터링">2. 쿼리 성능 모니터링</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 쿼리 히스토리에서 익스터널 테이블 쿼리 분석</span>
+<span class="k">SELECT</span> 
+  <span class="n">job_id</span><span class="p">,</span>
+  <span class="n">query</span><span class="p">,</span>
+  <span class="n">total_bytes_processed</span><span class="p">,</span>
+  <span class="n">total_slot_ms</span><span class="p">,</span>
+  <span class="n">creation_time</span>
+<span class="k">FROM</span> <span class="nv">`region-us`</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">JOBS_BY_PROJECT</span>
+<span class="k">WHERE</span> <span class="n">query</span> <span class="k">LIKE</span> <span class="s1">'%external_table%'</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">creation_time</span> <span class="k">DESC</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h2 id="제한사항-및-주의사항">제한사항 및 주의사항</h2>
+
+<h3 id="1-기능-제한사항">1. 기능 제한사항</h3>
+
+<ul>
+  <li>DML 작업 (INSERT, UPDATE, DELETE) 제한</li>
+  <li>클러스터링, 파티셔닝 미지원</li>
+  <li>복잡한 조인 연산 성능 저하</li>
+</ul>
+
+<h3 id="2-데이터-일관성">2. 데이터 일관성</h3>
+
+<ul>
+  <li>외부 소스의 데이터 변경사항 즉시 반영</li>
+  <li>트랜잭션 일관성 보장 어려움</li>
+  <li>동시성 제어 제한적</li>
+</ul>
+
+<h3 id="3-보안-고려사항">3. 보안 고려사항</h3>
+
+<ul>
+  <li>IAM 권한 관리 중요</li>
+  <li>외부 소스 접근 권한 설정</li>
+  <li>데이터 암호화 정책 준수</li>
+</ul>
+
+<h2 id="베스트-프랙티스">베스트 프랙티스</h2>
+
+<h3 id="1-데이터-구조화">1. 데이터 구조화</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 권장 디렉토리 구조</span>
+gs://bucket/
+  ├── <span class="nv">year</span><span class="o">=</span>2024/
+  │   ├── <span class="nv">month</span><span class="o">=</span>01/
+  │   │   ├── <span class="nv">day</span><span class="o">=</span>01/
+  │   │   │   └── data.parquet
+  │   │   └── <span class="nv">day</span><span class="o">=</span>02/
+  │   └── <span class="nv">month</span><span class="o">=</span>02/
+</code></pre></div></div>
+
+<h3 id="2-스키마-진화-관리">2. 스키마 진화 관리</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 스키마 변경에 대비한 설계</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">EXTERNAL</span> <span class="k">TABLE</span> <span class="nv">`project.dataset.flexible_table`</span>
+<span class="p">(</span>
+  <span class="n">id</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="k">data</span> <span class="n">JSON</span><span class="p">,</span>  <span class="c1">-- 유연한 JSON 형식 사용</span>
+  <span class="n">created_at</span> <span class="nb">TIMESTAMP</span>
+<span class="p">)</span>
+<span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="n">format</span> <span class="o">=</span> <span class="s1">'NEWLINE_DELIMITED_JSON'</span><span class="p">,</span>
+  <span class="n">uris</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'gs://bucket/data/*.json'</span><span class="p">]</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="3-하이브리드-접근법">3. 하이브리드 접근법</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 자주 사용되는 데이터는 내부 테이블로 복사</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> <span class="nv">`project.dataset.frequent_data`</span> <span class="k">AS</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.external_table`</span>
+<span class="k">WHERE</span> <span class="n">usage_frequency</span> <span class="o">=</span> <span class="s1">'HIGH'</span><span class="p">;</span>
+
+<span class="c1">-- 히스토리 데이터는 익스터널 테이블로 유지</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.external_historical_data`</span>
+<span class="k">WHERE</span> <span class="n">date_partition</span> <span class="o">&gt;=</span> <span class="s1">'2023-01-01'</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h2 id="결론">결론</h2>
+
+<p>빅쿼리 익스터널 테이블은 외부 데이터 소스를 직접 쿼리할 수 있는 강력한 기능입니다. 적절한 파일 형식 선택, 최적화된 쿼리 작성, 그리고 비용 효율적인 운영을 통해 데이터 분석의 유연성과 효율성을 크게 향상시킬 수 있습니다.</p>
+
+
+  
+</section>
+
+
+  <div class="chapter-pager">
+
+    
+      
+      <a
+        href="/bigquery-workbook/chapters/030-data/030-json.html"
+        class="chapter-next "
+        aria-label="Next page: 빅쿼리 JSON 처리"
+        data-level="1.1"
+        data-path="/bigquery-workbook/chapters/030-data/030-json.html">
+        <div class="pager-arrow">
+          <i class="fa fa-arrow-right"></i>
+        </div>
+        <div class="pager-labels">
+          <div class="part">
+            Next:
+            
+              
+                Data
+                 &#8250;
+              
+              Chapter 13.
+            
+          </div>
+          <div class="chapter-label">
+            빅쿼리 JSON 처리
+          </div>
+        </div>
+      </a>
+    
+
+    
+      
+      <a
+        href="/bigquery-workbook/chapters/030-data/010-streaming.html"
+        class="chapter-prev "
+        aria-label="Previous page: 빅쿼리 스트리밍"
+        data-level="1.1"
+        data-path="/bigquery-workbook/chapters/030-data/010-streaming.html">
+        <div class="pager-arrow">
+          <i class="fa fa-arrow-left"></i>
+        </div>
+        <div class="pager-labels">
+          <div class="part">
+            Previous:
+            
+              
+                Data
+                &#8250;
+              
+              Chapter 11.
+            
+          </div>
+          <div class="chapter-label">
+            빅쿼리 스트리밍
+          </div>
+        </div>
+      </a>
+    
+
+    <div style="clear: both;"></div>
+  </div>
+  <!-- .chapter-pager -->
+
+
+
+              
+
+            </div>
+            <!-- .page-inner -->
+          </div>
+          <!-- .page-wrapper -->
+        </div>
+        <!-- .body-inner -->
+        <div class="page-footer">
+          <div class="google-colors">
+  <span class="blue"></span>
+  <span class="red"></span>
+  <span class="yellow"></span>
+  <span class="green"></span>
+</div>
+
+
+          <div class="bottom-nav">
+            <a href="/bigquery-workbook/index.html" class="book-title">BigQuery Workbook</a>
+            <span class="copyright">&copy; 2026 Seonghak Hong</span>
+          </div>
+
+          
+            <div class="copyright">
+              
+              
+              
+              &copy;
+              
+                
+                -
+              2026
+              Seonghak Hong
+              
+            </div>
+          
+
+        </div>
+        <!-- .chapter-footer -->
+
+      </div>
+      <!-- .book-body -->
+    </div>
+    <!-- .book --><!--
+<script src="/bigquery-workbook/assets/chapterbook/require.js"></script>
+<script src="/bigquery-workbook/assets/chapterbook/jquery-3.6.0.min.js"></script>
+-->
+
+<script src="/bigquery-workbook/assets/gitbook/gitbook.js"></script>
+<script src="/bigquery-workbook/assets/gitbook/theme.js"></script>
+
+<script src="/bigquery-workbook/assets/chapterbook/chapterbook.js"></script>
+
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+
+<!--
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-sharing/buttons.js"></script>
+-->
+
+<!-- <script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+<script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search.js"></script> -->
+
+<!-- // JG
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/jquery.mark.min.js"></script>
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/search.js"></script>
+-->
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.js"></script>
+
+<!--
+<script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+-->
+
+
+<script>
+      // var gitbook = gitbook || [];
+      gitbook.push(function() {
+        gitbook.page.hasChanged({
+  "page": {
+    "title": "Introduction",
+    "level": "1.1",
+    "depth": 1,
+    "dir": "ltr"
+  },
+
+  "config": {
+   "plugins": ["fontsettings"],
+    "styles": {
+      "ebook": "styles/ebook.css",
+      "epub": "styles/epub.css",
+      "mobi": "styles/mobi.css",
+      "pdf": "styles/pdf.css",
+      "print": "styles/print.css",
+      "website": "styles/website.css"
+    },
+    "pluginsConfig": {
+      "fontsettings": {
+        "family": "sans",
+        "size": 0,
+        "theme": "white"
+      },
+      "theme-default": {
+        "showLevel": false,
+        "styles": {
+          "ebook": "styles/ebook.css",
+          "epub": "styles/epub.css",
+          "mobi": "styles/mobi.css",
+          "pdf": "styles/pdf.css",
+          "print": "styles/print.css",
+          "website": "styles/website.css"
+        }
+      }
+    },
+    "theme": "default",
+    "author": "",
+    "pdf": {
+      "pageNumbers": true,
+      "fontSize": 12,
+      "fontFamily": "Arial",
+      "paperSize": "a4",
+      "chapterMark": "pagebreak",
+      "pageBreaksBefore": "/",
+      "margin": {
+        "right": 62,
+        "left": 62,
+        "top": 56,
+        "bottom": 56
+      }
+    },
+    "structure": {
+      "langs": "LANGS.md",
+      "readme": "README.md",
+    },
+    "variables": {},
+    "title": "BigQuery Workbook",
+    "language": "en",
+    "gitbook": "*"
+  },
+  "file": {
+    "path": "_chapters/030-data/020-external-table.md",
+    "mtime": "2026-01-21 20:14:15 +0900",
+    "type": "markdown"
+  },
+  "gitbook": {
+    "version": "",
+    "time": "2026-01-21 20:14:15 +0900"
+  },
+  "basePath": "/bigquery-workbook",
+  "book": {
+    "language": ""
+  }
+}
+);
+      });
+    </script>
+  </body>
+</html>

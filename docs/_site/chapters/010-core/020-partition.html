@@ -1,0 +1,3986 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    
+<!-- 웹폰트 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google Sans (영문용) + Noto Sans KR (한글용) + Noto Serif (Serif 영문용) - Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<!-- 리디바탕 (Serif용) - 눈누 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/RIDIBatang/RIDIBatang.css" type="text/css"/>
+<!-- Cascadia Code (코드용) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@4.2.1/index.css" type="text/css"/>
+
+
+<meta charset="UTF-8">
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"><title>빅쿼리 파티션 · BigQuery Workbook</title><meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="description" content="BigQuery 기능에 대한 종합 문서 및 실습 예제">
+
+<meta name="generator" content="Jekyll (using jekyll-chapterbook theme)"><meta name="author" content="Seonghak Hong"><link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/style.css">
+<link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-fontsettings/website.css"><!--
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/search.css">
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.css">
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/rouge/colorful.css">
+  --><link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/custom.css">
+<link rel="stylesheet" href="/bigquery-workbook/assets/chapterbook/chapterbook.css">
+
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<!--
+<link
+  rel="apple-touch-icon-precomposed"
+  sizes="152x152"
+  href="/bigquery-workbook/assets/gitbook/images/apple-touch-icon-precomposed-152.png">
+-->
+
+
+
+
+
+
+<script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']]
+    },
+    svg: {
+      fontCache: 'global'
+    }
+  };
+</script>
+
+    
+      
+        <link rel="prev" href="/bigquery-workbook/chapters/010-core/010-slot.html" />
+      
+
+      
+        <link rel="next" href="/bigquery-workbook/chapters/010-core/025-partition-timezone.html" />
+      
+    
+
+  </head>
+  <body>
+    <div class="book">
+      
+  <div class="book-summary">
+    <nav role="navigation">
+      <div class="google-colors">
+        <span class="blue"></span>
+        <span class="red"></span>
+        <span class="yellow"></span>
+        <span class="green"></span>
+      </div>
+      <ul class="summary chapter-summary">
+
+        
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="/bigquery-workbook/index.html" class="">Home</a>
+            </li>
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="https://github.com/mz-seonghak/bigquery-workbook" class="">GitHub</a>
+            </li>
+          
+          <li class="divider"></li>
+        
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/contents.html">
+              
+              목차
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/010-core/000-index.html">
+              
+              Part 1: Core
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/010-slot.html">
+              
+                1.
+              
+              빅쿼리 슬롯
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter active">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/020-partition.html">
+              
+                2.
+              
+              빅쿼리 파티션
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+              
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/025-partition-timezone.html">
+              
+                3.
+              
+              빅쿼리 파티션 타임존
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/030-cluster.html">
+              
+                4.
+              
+              빅쿼리 클러스터
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/040-view.html">
+              
+                5.
+              
+              빅쿼리 뷰
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/050-materialized-view.html">
+              
+                6.
+              
+              빅쿼리 Materialized View
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/055-materialized-view-history.html">
+              
+                7.
+              
+              Materialized View 히스토리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/020-performance/000-index.html">
+              
+              Part 2: Performance
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/010-advanced-optimization.html">
+              
+                8.
+              
+              성능 최적화 고급
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/020-scan-cost-optimization.html">
+              
+                9.
+              
+              스캔 비용 최적화
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/030-scan-cost-caution.html">
+              
+                10.
+              
+              스캔 비용 주의사항
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/030-data/000-index.html">
+              
+              Part 3: Data
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/010-streaming.html">
+              
+                11.
+              
+              빅쿼리 스트리밍
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/020-external-table.html">
+              
+                12.
+              
+              빅쿼리 익스터널 테이블
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/030-json.html">
+              
+                13.
+              
+              빅쿼리 JSON 처리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/040-array-struct.html">
+              
+                14.
+              
+              빅쿼리 배열과 구조체
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/040-sql/000-index.html">
+              
+              Part 4: Sql
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/010-cte.html">
+              
+                15.
+              
+              빅쿼리 CTE
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/020-window-function.html">
+              
+                16.
+              
+              빅쿼리 윈도우 함수
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/030-geospatial.html">
+              
+                17.
+              
+              빅쿼리 지리공간 함수
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/040-ctas.html">
+              
+                18.
+              
+              빅쿼리 CTAS
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/050-ml/000-index.html">
+              
+              Part 5: Ml
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/050-ml/010-bigquery-ml.html">
+              
+                19.
+              
+              빅쿼리 ML
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/060-governance/000-index.html">
+              
+              Part 6: Governance
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/060-governance/010-data-governance.html">
+              
+                20.
+              
+              데이터 거버넌스
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/060-governance/020-security.html">
+              
+                21.
+              
+              보안 관리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/070-operations/000-index.html">
+              
+              Part 7: Operations
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/010-slot-pricing.html">
+              
+                22.
+              
+              슬롯 요금제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/020-slot-autoscaling.html">
+              
+                23.
+              
+              슬롯 자동 스케일링
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/030-monitoring.html">
+              
+                24.
+              
+              빅쿼리 모니터링
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/040-scheduled-query.html">
+              
+                25.
+              
+              스케줄된 쿼리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/080-workflow/000-index.html">
+              
+              Part 8: Workflow
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/010-dataform.html">
+              
+                26.
+              
+              빅쿼리 데이터폼
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/020-dataform-ui.html">
+              
+                27.
+              
+              데이터폼 UI
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/030-api.html">
+              
+                28.
+              
+              API 활용
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/090-migration/000-index.html">
+              
+              Part 9: Migration
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/010-oracle-procedure.html">
+              
+                29.
+              
+              Oracle 스토어드 프로시저 이관
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/020-oracle-function.html">
+              
+                30.
+              
+              Oracle Function 이관
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/030-duckdb.html">
+              
+                31.
+              
+              DuckDB 연동
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/100-examples/000-index.html">
+              
+              Part 10: Examples
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/100-examples/010-slot-examples.html">
+              
+                32.
+              
+              슬롯 관리 예제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/100-examples/020-partition-examples.html">
+              
+                33.
+              
+              파티션 활용 예제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+        
+          <li class="divider"></li>
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="https://cloud.google.com/bigquery/docs" class="">BigQuery 공식 문서</a>
+            </li>
+          
+        
+
+      </ul>
+    </nav>
+  </div>
+  
+
+      <div class="book-body">
+        <div class="book-header" role="navigation">
+          
+            <a
+              href="https://github.com/mz-seonghak/bigquery-workbook/edit/main/docs/_chapters/010-core/020-partition.md"
+              target="_blank"
+              title="Edit on GitHub"
+              class="github-edit-link">
+              <i class="fa fa-github"></i>
+            </a>
+          
+          <h1>
+            <a href="/bigquery-workbook/index.html">BigQuery Workbook</a>
+          </h1>
+        </div>
+        <!-- .book-header -->
+
+        <div class="body-inner">
+          <div
+            class="page-wrapper"
+            tabindex="-1"
+            role="main">
+            <div class="page-inner ">
+
+              
+
+              
+
+
+
+
+  <nav aria-label="Breadcrumb" class="breadcrumb markdown-section">
+    <ul>
+      
+        
+          <li>
+              
+              <a href="/bigquery-workbook/contents.html">
+            
+              
+              Book
+            
+              </a>
+            
+          </li>
+      
+
+      
+        
+        <li >
+          
+            <a href="/bigquery-workbook/contents.html">
+          
+            Contents
+          
+            </a>
+          
+        </li>
+      
+
+      
+
+      
+        
+
+          
+            
+              <li class="breadcrumb-part">
+                
+                  <a href="/bigquery-workbook/chapters/010-core/000-index.html">
+                
+                Part 1: Core
+                
+                  </a>
+                
+              </li>
+            
+          
+
+          
+            <li class="no-arrow">
+              Chapter 2.
+            </li>
+          
+
+        
+      
+    </ul>
+  </nav>
+
+  
+    <h1
+      id="partition"
+      data-level="1.1"
+      class="heading-chapter-title no_toc">빅쿼리 파티션</h1>
+  
+
+
+<section class="normal markdown-section">
+
+  
+    <div class="chapter-abstract color-callout-dark">
+      파티션 설계와 활용
+    </div>
+  
+
+  
+
+  <h2 id="개요">개요</h2>
+
+<p>BigQuery 파티션은 테이블을 논리적으로 분할하여 쿼리 성능을 향상시키고 비용을 절약하는 핵심 기능입니다. 파티션을 통해 스캔해야 하는 데이터 양을 줄여 더 빠르고 저렴한 쿼리를 실행할 수 있습니다.</p>
+
+<h2 id="파티션의-장점">파티션의 장점</h2>
+
+<ul>
+  <li><strong>성능 향상</strong>: 필요한 파티션만 스캔하여 쿼리 속도 개선</li>
+  <li><strong>비용 절약</strong>: 스캔하는 데이터 양 감소로 비용 절약</li>
+  <li><strong>관리 효율성</strong>: 파티션 단위로 데이터 관리 및 삭제 가능</li>
+  <li><strong>동시성 개선</strong>: 서로 다른 파티션에 대한 동시 작업 가능</li>
+</ul>
+
+<h2 id="파티션-유형">파티션 유형</h2>
+
+<h3 id="1-date-컬럼-파티션">1. DATE 컬럼 파티션</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- DATE 컬럼 기반 일별 파티셔닝 (기본)</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">sales_table</span> <span class="p">(</span>
+    <span class="n">transaction_id</span> <span class="n">INT64</span><span class="p">,</span>
+    <span class="n">transaction_date</span> <span class="nb">DATE</span><span class="p">,</span>
+    <span class="n">amount</span> <span class="n">FLOAT64</span>
+<span class="p">)</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">transaction_date</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="2-timestamp-컬럼-파티션">2. TIMESTAMP 컬럼 파티션</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- TIMESTAMP 컬럼 기반 일별 파티셔닝</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">events_table</span> <span class="p">(</span>
+    <span class="n">event_id</span> <span class="n">INT64</span><span class="p">,</span>
+    <span class="n">event_timestamp</span> <span class="nb">TIMESTAMP</span><span class="p">,</span>
+    <span class="n">user_id</span> <span class="n">STRING</span>
+<span class="p">)</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">event_timestamp</span><span class="p">);</span>
+
+<span class="c1">-- TIMESTAMP 컬럼 기반 시간별 파티셔닝</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">hourly_events</span> <span class="p">(</span>
+    <span class="n">event_id</span> <span class="n">INT64</span><span class="p">,</span>
+    <span class="n">event_timestamp</span> <span class="nb">TIMESTAMP</span><span class="p">,</span>
+    <span class="k">data</span> <span class="n">STRING</span>
+<span class="p">)</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">TIMESTAMP_TRUNC</span><span class="p">(</span><span class="n">event_timestamp</span><span class="p">,</span> <span class="n">HOUR</span><span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="3-타임존-기반-파티션">3. 타임존 기반 파티션</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- KST 기준으로 파티셔닝</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">korea_sales</span> <span class="p">(</span>
+    <span class="n">transaction_id</span> <span class="n">INT64</span><span class="p">,</span>
+    <span class="n">transaction_timestamp</span> <span class="nb">TIMESTAMP</span><span class="p">,</span>
+    <span class="n">amount</span> <span class="n">FLOAT64</span>
+<span class="p">)</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="nb">DATE</span><span class="p">(</span><span class="nb">DATETIME</span><span class="p">(</span><span class="nb">TIMESTAMP</span><span class="p">(</span><span class="n">transaction_timestamp</span><span class="p">),</span> <span class="nv">"Asia/Seoul"</span><span class="p">));</span>
+
+<span class="c1">-- 미국 동부 시간대(EST) 기준 파티셔닝</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">us_east_sales</span> <span class="p">(</span>
+    <span class="n">transaction_id</span> <span class="n">INT64</span><span class="p">,</span>
+    <span class="n">transaction_timestamp</span> <span class="nb">TIMESTAMP</span><span class="p">,</span>
+    <span class="n">amount</span> <span class="n">FLOAT64</span>
+<span class="p">)</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="nb">DATE</span><span class="p">(</span><span class="nb">DATETIME</span><span class="p">(</span><span class="nb">TIMESTAMP</span><span class="p">(</span><span class="n">transaction_timestamp</span><span class="p">),</span> <span class="nv">"America/New_York"</span><span class="p">));</span>
+</code></pre></div></div>
+
+<h3 id="4-수집-시간-파티션">4. 수집 시간 파티션</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- UTC 기준 일별 수집 시간 파티셔닝</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">ingestion_table</span> <span class="p">(</span>
+    <span class="n">id</span> <span class="n">INT64</span><span class="p">,</span>
+    <span class="k">data</span> <span class="n">STRING</span>
+<span class="p">)</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">_PARTITIONDATE</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h2 id="타임존-처리">타임존 처리</h2>
+
+<h3 id="한국-시간대-기준-데이터-조회">한국 시간대 기준 데이터 조회</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 한국 시간 기준으로 수집 시간 필터링</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">ingestion_table</span>
+<span class="k">WHERE</span> <span class="n">_PARTITIONTIME</span> <span class="o">&gt;=</span> <span class="nb">TIMESTAMP</span><span class="p">(</span><span class="nv">"2024-01-01"</span><span class="p">,</span> <span class="nv">"Asia/Seoul"</span><span class="p">)</span>
+  <span class="k">AND</span> <span class="n">_PARTITIONTIME</span> <span class="o">&lt;</span> <span class="nb">TIMESTAMP</span><span class="p">(</span><span class="nv">"2024-01-02"</span><span class="p">,</span> <span class="nv">"Asia/Seoul"</span><span class="p">);</span>
+
+<span class="c1">-- 한국 시간 기준으로 2024년 1월 1일 데이터 조회</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">events_table</span>
+<span class="k">WHERE</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">event_timestamp</span><span class="p">,</span> <span class="nv">"Asia/Seoul"</span><span class="p">)</span> <span class="o">=</span> <span class="nv">"2024-01-01"</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="특정-파티션에-데이터-삽입">특정 파티션에 데이터 삽입</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 특정 날짜 파티션에 직접 데이터 삽입 (한국 시간 기준)</span>
+<span class="k">INSERT</span> <span class="k">INTO</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">sales_table</span><span class="err">$</span><span class="mi">20240101</span>
+<span class="k">SELECT</span> 
+    <span class="n">transaction_id</span><span class="p">,</span>
+    <span class="nb">DATE</span><span class="p">(</span><span class="nv">"2024-01-01"</span><span class="p">)</span> <span class="k">as</span> <span class="n">transaction_date</span><span class="p">,</span>
+    <span class="n">amount</span>
+<span class="k">FROM</span> <span class="n">source_table</span>
+<span class="k">WHERE</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">transaction_timestamp</span><span class="p">,</span> <span class="nv">"Asia/Seoul"</span><span class="p">)</span> <span class="o">=</span> <span class="nv">"2024-01-01"</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="dstdaylight-saving-time-고려">DST(Daylight Saving Time) 고려</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- DST 변경 시점을 고려한 쿼리 작성</span>
+<span class="k">SELECT</span> 
+    <span class="n">event_timestamp</span><span class="p">,</span>
+    <span class="nb">DATETIME</span><span class="p">(</span><span class="n">event_timestamp</span><span class="p">,</span> <span class="nv">"America/New_York"</span><span class="p">)</span> <span class="k">as</span> <span class="n">local_time</span><span class="p">,</span>
+    <span class="c1">-- DST 정보 확인</span>
+    <span class="k">EXTRACT</span><span class="p">(</span><span class="n">DAYOFYEAR</span> <span class="k">FROM</span> <span class="nb">DATETIME</span><span class="p">(</span><span class="n">event_timestamp</span><span class="p">,</span> <span class="nv">"America/New_York"</span><span class="p">))</span> <span class="k">as</span> <span class="n">day_of_year</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">events_table</span>
+<span class="k">WHERE</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">event_timestamp</span><span class="p">,</span> <span class="nv">"America/New_York"</span><span class="p">)</span> <span class="o">=</span> <span class="nv">"2024-03-10"</span><span class="p">;</span> <span class="c1">-- DST 시작일</span>
+</code></pre></div></div>
+
+<h2 id="성능-최적화">성능 최적화</h2>
+
+<h3 id="파티션-프루닝-활용">파티션 프루닝 활용</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ✅ 좋은 예: 파티션 컬럼을 직접 필터링</span>
+<span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">sales_table</span>
+<span class="k">WHERE</span> <span class="n">transaction_date</span> <span class="o">&gt;=</span> <span class="nv">"2024-01-01"</span> 
+  <span class="k">AND</span> <span class="n">transaction_date</span> <span class="o">&lt;=</span> <span class="nv">"2024-01-31"</span><span class="p">;</span>
+
+<span class="c1">-- ❌ 피해야 할 예: 함수 적용으로 파티션 프루닝 방해</span>
+<span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">sales_table</span>
+<span class="k">WHERE</span> <span class="n">DATE_ADD</span><span class="p">(</span><span class="n">transaction_date</span><span class="p">,</span> <span class="n">INTERVAL</span> <span class="mi">1</span> <span class="k">DAY</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="nv">"2024-01-02"</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="효율적인-데이터-로드">효율적인 데이터 로드</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 배치 데이터 로드 시 정확한 파티션 지정</span>
+<span class="k">LOAD</span> <span class="k">DATA</span> <span class="k">INTO</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">sales_table</span>
+<span class="k">PARTITION</span> <span class="p">(</span><span class="n">transaction_date</span> <span class="o">=</span> <span class="nv">"2024-01-01"</span><span class="p">)</span>
+<span class="k">FROM</span> <span class="s1">'gs://bucket/sales-20240101.csv'</span>
+<span class="k">WITH</span> <span class="n">PARTITION_COLUMNS</span> <span class="p">(</span><span class="n">transaction_date</span><span class="p">);</span>
+</code></pre></div></div>
+
+<h2 id="파티션-메타데이터-조회">파티션 메타데이터 조회</h2>
+
+<h3 id="파티션-정보-확인">파티션 정보 확인</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 모든 파티션 목록과 크기 정보 조회</span>
+<span class="k">SELECT</span> 
+    <span class="n">partition_id</span><span class="p">,</span>
+    <span class="n">total_rows</span><span class="p">,</span>
+    <span class="n">total_logical_bytes</span><span class="p">,</span>
+    <span class="n">last_modified_time</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">PARTITIONS</span>
+<span class="k">WHERE</span> <span class="k">table_name</span> <span class="o">=</span> <span class="s1">'sales_table'</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">partition_id</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="파티션-분포-분석">파티션 분포 분석</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 파티션별 데이터 분포 확인</span>
+<span class="k">SELECT</span> 
+    <span class="n">_PARTITIONTIME</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">record_count</span><span class="p">,</span>
+    <span class="k">MIN</span><span class="p">(</span><span class="n">event_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">min_timestamp</span><span class="p">,</span>
+    <span class="k">MAX</span><span class="p">(</span><span class="n">event_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">max_timestamp</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">ingestion_table</span>
+<span class="k">WHERE</span> <span class="n">_PARTITIONDATE</span> <span class="k">BETWEEN</span> <span class="nv">"2024-01-01"</span> <span class="k">AND</span> <span class="nv">"2024-01-07"</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">_PARTITIONTIME</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">_PARTITIONTIME</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h2 id="파티션-관리">파티션 관리</h2>
+
+<h3 id="파티션-만료-설정">파티션 만료 설정</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 파티션 만료 기간 설정 (90일)</span>
+<span class="k">ALTER</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">sales_table</span>
+<span class="k">SET</span> <span class="k">OPTIONS</span> <span class="p">(</span>
+    <span class="n">partition_expiration_days</span> <span class="o">=</span> <span class="mi">90</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="파티션-삭제">파티션 삭제</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 특정 파티션 삭제</span>
+<span class="k">DELETE</span> <span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">sales_table</span>
+<span class="k">WHERE</span> <span class="n">transaction_date</span> <span class="o">=</span> <span class="nv">"2024-01-01"</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h2 id="cli를-통한-파티션-관리">CLI를 통한 파티션 관리</h2>
+
+<h3 id="테이블-생성">테이블 생성</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 파티션 테이블 생성</span>
+bq mk <span class="se">\</span>
+    <span class="nt">--table</span> <span class="se">\</span>
+    <span class="nt">--time_partitioning_field</span><span class="o">=</span>transaction_date <span class="se">\</span>
+    <span class="nt">--time_partitioning_type</span><span class="o">=</span>DAY <span class="se">\</span>
+    mydataset.sales_table <span class="se">\</span>
+    schema.json
+</code></pre></div></div>
+
+<h3 id="데이터-로드">데이터 로드</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 특정 파티션에 데이터 로드</span>
+bq load <span class="se">\</span>
+    <span class="nt">--source_format</span><span class="o">=</span>CSV <span class="se">\</span>
+    <span class="nt">--time_partitioning_field</span><span class="o">=</span>transaction_date <span class="se">\</span>
+    mydataset.sales_table<span class="nv">$20240101</span> <span class="se">\</span>
+    gs://bucket/data.csv <span class="se">\</span>
+    schema.json
+</code></pre></div></div>
+
+<h3 id="메타데이터-조회">메타데이터 조회</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 테이블 정보 조회</span>
+bq show <span class="nt">--format</span><span class="o">=</span>prettyjson mydataset.sales_table
+
+<span class="c"># 파티션 목록 조회</span>
+bq <span class="nb">ls</span> <span class="nt">--format</span><span class="o">=</span>prettyjson mydataset.sales_table
+</code></pre></div></div>
+
+<h2 id="주요-제한사항">주요 제한사항</h2>
+
+<ul>
+  <li>테이블당 최대 4,000개 파티션</li>
+  <li>파티션 컬럼은 테이블 생성 후 변경 불가</li>
+  <li>중첩된 파티션 컬럼 지원 안함</li>
+  <li>파티션 컬럼에 NULL 값이 있으면 <code class="language-plaintext highlighter-rouge">__NULL__</code> 파티션에 저장</li>
+</ul>
+
+<h2 id="모범-사례">모범 사례</h2>
+
+<ol>
+  <li><strong>적절한 파티션 크기</strong>: 파티션당 1GB 이상 권장</li>
+  <li><strong>파티션 필터 사용</strong>: 쿼리 시 항상 파티션 필터 사용</li>
+  <li><strong>타임존 일관성</strong>: 데이터 수집과 조회 시 동일한 타임존 사용</li>
+  <li><strong>메타데이터 모니터링</strong>: 정기적으로 파티션 크기와 분포 확인</li>
+  <li><strong>만료 정책 설정</strong>: 불필요한 오래된 파티션 자동 삭제</li>
+</ol>
+
+<h2 id="비용-절약-팁">비용 절약 팁</h2>
+
+<ul>
+  <li>파티션 프루닝을 통해 스캔 데이터 양 최소화</li>
+  <li>적절한 파티션 만료 정책으로 스토리지 비용 절약</li>
+  <li>쿼리 실행 전 예상 스캔 량 확인</li>
+  <li>파티션별 압축률 최적화</li>
+</ul>
+
+<h2 id="결론">결론</h2>
+
+<p>BigQuery 파티션은 대용량 데이터 처리에서 필수적인 기능입니다. 적절한 파티션 전략을 통해 쿼리 성능을 크게 향상시키고 비용을 절약할 수 있습니다. 특히 시계열 데이터나 로그 데이터 처리 시 파티션을 활용하면 큰 효과를 볼 수 있습니다.</p>
+
+
+  
+</section>
+
+
+  <div class="chapter-pager">
+
+    
+      
+      <a
+        href="/bigquery-workbook/chapters/010-core/025-partition-timezone.html"
+        class="chapter-next "
+        aria-label="Next page: 빅쿼리 파티션 타임존"
+        data-level="1.1"
+        data-path="/bigquery-workbook/chapters/010-core/025-partition-timezone.html">
+        <div class="pager-arrow">
+          <i class="fa fa-arrow-right"></i>
+        </div>
+        <div class="pager-labels">
+          <div class="part">
+            Next:
+            
+              
+                Core
+                 &#8250;
+              
+              Chapter 3.
+            
+          </div>
+          <div class="chapter-label">
+            빅쿼리 파티션 타임존
+          </div>
+        </div>
+      </a>
+    
+
+    
+      
+      <a
+        href="/bigquery-workbook/chapters/010-core/010-slot.html"
+        class="chapter-prev "
+        aria-label="Previous page: 빅쿼리 슬롯"
+        data-level="1.1"
+        data-path="/bigquery-workbook/chapters/010-core/010-slot.html">
+        <div class="pager-arrow">
+          <i class="fa fa-arrow-left"></i>
+        </div>
+        <div class="pager-labels">
+          <div class="part">
+            Previous:
+            
+              
+                Core
+                &#8250;
+              
+              Chapter 1.
+            
+          </div>
+          <div class="chapter-label">
+            빅쿼리 슬롯
+          </div>
+        </div>
+      </a>
+    
+
+    <div style="clear: both;"></div>
+  </div>
+  <!-- .chapter-pager -->
+
+
+
+              
+
+            </div>
+            <!-- .page-inner -->
+          </div>
+          <!-- .page-wrapper -->
+        </div>
+        <!-- .body-inner -->
+        <div class="page-footer">
+          <div class="google-colors">
+  <span class="blue"></span>
+  <span class="red"></span>
+  <span class="yellow"></span>
+  <span class="green"></span>
+</div>
+
+
+          <div class="bottom-nav">
+            <a href="/bigquery-workbook/index.html" class="book-title">BigQuery Workbook</a>
+            <span class="copyright">&copy; 2026 Seonghak Hong</span>
+          </div>
+
+          
+            <div class="copyright">
+              
+              
+              
+              &copy;
+              
+                
+                -
+              2026
+              Seonghak Hong
+              
+            </div>
+          
+
+        </div>
+        <!-- .chapter-footer -->
+
+      </div>
+      <!-- .book-body -->
+    </div>
+    <!-- .book --><!--
+<script src="/bigquery-workbook/assets/chapterbook/require.js"></script>
+<script src="/bigquery-workbook/assets/chapterbook/jquery-3.6.0.min.js"></script>
+-->
+
+<script src="/bigquery-workbook/assets/gitbook/gitbook.js"></script>
+<script src="/bigquery-workbook/assets/gitbook/theme.js"></script>
+
+<script src="/bigquery-workbook/assets/chapterbook/chapterbook.js"></script>
+
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+
+<!--
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-sharing/buttons.js"></script>
+-->
+
+<!-- <script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+<script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search.js"></script> -->
+
+<!-- // JG
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/jquery.mark.min.js"></script>
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/search.js"></script>
+-->
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.js"></script>
+
+<!--
+<script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+-->
+
+
+<script>
+      // var gitbook = gitbook || [];
+      gitbook.push(function() {
+        gitbook.page.hasChanged({
+  "page": {
+    "title": "Introduction",
+    "level": "1.1",
+    "depth": 1,
+    "dir": "ltr"
+  },
+
+  "config": {
+   "plugins": ["fontsettings"],
+    "styles": {
+      "ebook": "styles/ebook.css",
+      "epub": "styles/epub.css",
+      "mobi": "styles/mobi.css",
+      "pdf": "styles/pdf.css",
+      "print": "styles/print.css",
+      "website": "styles/website.css"
+    },
+    "pluginsConfig": {
+      "fontsettings": {
+        "family": "sans",
+        "size": 0,
+        "theme": "white"
+      },
+      "theme-default": {
+        "showLevel": false,
+        "styles": {
+          "ebook": "styles/ebook.css",
+          "epub": "styles/epub.css",
+          "mobi": "styles/mobi.css",
+          "pdf": "styles/pdf.css",
+          "print": "styles/print.css",
+          "website": "styles/website.css"
+        }
+      }
+    },
+    "theme": "default",
+    "author": "",
+    "pdf": {
+      "pageNumbers": true,
+      "fontSize": 12,
+      "fontFamily": "Arial",
+      "paperSize": "a4",
+      "chapterMark": "pagebreak",
+      "pageBreaksBefore": "/",
+      "margin": {
+        "right": 62,
+        "left": 62,
+        "top": 56,
+        "bottom": 56
+      }
+    },
+    "structure": {
+      "langs": "LANGS.md",
+      "readme": "README.md",
+    },
+    "variables": {},
+    "title": "BigQuery Workbook",
+    "language": "en",
+    "gitbook": "*"
+  },
+  "file": {
+    "path": "_chapters/010-core/020-partition.md",
+    "mtime": "2026-01-21 20:14:15 +0900",
+    "type": "markdown"
+  },
+  "gitbook": {
+    "version": "",
+    "time": "2026-01-21 20:14:15 +0900"
+  },
+  "basePath": "/bigquery-workbook",
+  "book": {
+    "language": ""
+  }
+}
+);
+      });
+    </script>
+  </body>
+</html>
