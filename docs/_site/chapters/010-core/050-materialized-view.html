@@ -1,0 +1,4805 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    
+<!-- 웹폰트 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google Sans (영문용) + Noto Sans KR (한글용) + Noto Serif (Serif 영문용) - Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<!-- 리디바탕 (Serif용) - 눈누 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/RIDIBatang/RIDIBatang.css" type="text/css"/>
+<!-- Cascadia Code (코드용) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@4.2.1/index.css" type="text/css"/>
+
+
+<meta charset="UTF-8">
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"><title>빅쿼리 Materialized View · BigQuery Workbook</title><meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="description" content="BigQuery 기능에 대한 종합 문서 및 실습 예제">
+
+<meta name="generator" content="Jekyll (using jekyll-chapterbook theme)"><meta name="author" content="Seonghak Hong"><link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/style.css">
+<link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-fontsettings/website.css"><!--
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/search.css">
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.css">
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/rouge/colorful.css">
+  --><link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/custom.css">
+<link rel="stylesheet" href="/bigquery-workbook/assets/chapterbook/chapterbook.css">
+
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<!--
+<link
+  rel="apple-touch-icon-precomposed"
+  sizes="152x152"
+  href="/bigquery-workbook/assets/gitbook/images/apple-touch-icon-precomposed-152.png">
+-->
+
+
+
+
+
+
+<script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']]
+    },
+    svg: {
+      fontCache: 'global'
+    }
+  };
+</script>
+
+    
+      
+        <link rel="prev" href="/bigquery-workbook/chapters/010-core/040-view.html" />
+      
+
+      
+        <link rel="next" href="/bigquery-workbook/chapters/010-core/055-materialized-view-history.html" />
+      
+    
+
+  </head>
+  <body>
+    <div class="book">
+      
+  <div class="book-summary">
+    <nav role="navigation">
+      <div class="google-colors">
+        <span class="blue"></span>
+        <span class="red"></span>
+        <span class="yellow"></span>
+        <span class="green"></span>
+      </div>
+      <ul class="summary chapter-summary">
+
+        
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="/bigquery-workbook/index.html" class="">Home</a>
+            </li>
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="https://github.com/mz-seonghak/bigquery-workbook" class="">GitHub</a>
+            </li>
+          
+          <li class="divider"></li>
+        
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/contents.html">
+              
+              목차
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/010-core/000-index.html">
+              
+              Part 1: Core
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/010-slot.html">
+              
+                1.
+              
+              빅쿼리 슬롯
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/020-partition.html">
+              
+                2.
+              
+              빅쿼리 파티션
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/025-partition-timezone.html">
+              
+                3.
+              
+              빅쿼리 파티션 타임존
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/030-cluster.html">
+              
+                4.
+              
+              빅쿼리 클러스터
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/040-view.html">
+              
+                5.
+              
+              빅쿼리 뷰
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter active">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/050-materialized-view.html">
+              
+                6.
+              
+              빅쿼리 Materialized View
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+              
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/055-materialized-view-history.html">
+              
+                7.
+              
+              Materialized View 히스토리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/020-performance/000-index.html">
+              
+              Part 2: Performance
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/010-advanced-optimization.html">
+              
+                8.
+              
+              성능 최적화 고급
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/020-scan-cost-optimization.html">
+              
+                9.
+              
+              스캔 비용 최적화
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/030-scan-cost-caution.html">
+              
+                10.
+              
+              스캔 비용 주의사항
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/030-data/000-index.html">
+              
+              Part 3: Data
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/010-streaming.html">
+              
+                11.
+              
+              빅쿼리 스트리밍
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/020-external-table.html">
+              
+                12.
+              
+              빅쿼리 익스터널 테이블
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/030-json.html">
+              
+                13.
+              
+              빅쿼리 JSON 처리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/040-array-struct.html">
+              
+                14.
+              
+              빅쿼리 배열과 구조체
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/040-sql/000-index.html">
+              
+              Part 4: Sql
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/010-cte.html">
+              
+                15.
+              
+              빅쿼리 CTE
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/020-window-function.html">
+              
+                16.
+              
+              빅쿼리 윈도우 함수
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/030-geospatial.html">
+              
+                17.
+              
+              빅쿼리 지리공간 함수
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/040-ctas.html">
+              
+                18.
+              
+              빅쿼리 CTAS
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/050-ml/000-index.html">
+              
+              Part 5: Ml
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/050-ml/010-bigquery-ml.html">
+              
+                19.
+              
+              빅쿼리 ML
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/060-governance/000-index.html">
+              
+              Part 6: Governance
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/060-governance/010-data-governance.html">
+              
+                20.
+              
+              데이터 거버넌스
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/060-governance/020-security.html">
+              
+                21.
+              
+              보안 관리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/070-operations/000-index.html">
+              
+              Part 7: Operations
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/010-slot-pricing.html">
+              
+                22.
+              
+              슬롯 요금제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/020-slot-autoscaling.html">
+              
+                23.
+              
+              슬롯 자동 스케일링
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/030-monitoring.html">
+              
+                24.
+              
+              빅쿼리 모니터링
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/040-scheduled-query.html">
+              
+                25.
+              
+              스케줄된 쿼리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/080-workflow/000-index.html">
+              
+              Part 8: Workflow
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/010-dataform.html">
+              
+                26.
+              
+              빅쿼리 데이터폼
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/020-dataform-ui.html">
+              
+                27.
+              
+              데이터폼 UI
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/030-api.html">
+              
+                28.
+              
+              API 활용
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/090-migration/000-index.html">
+              
+              Part 9: Migration
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/010-oracle-procedure.html">
+              
+                29.
+              
+              Oracle 스토어드 프로시저 이관
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/020-oracle-function.html">
+              
+                30.
+              
+              Oracle Function 이관
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/030-duckdb.html">
+              
+                31.
+              
+              DuckDB 연동
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/100-examples/000-index.html">
+              
+              Part 10: Examples
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/100-examples/010-slot-examples.html">
+              
+                32.
+              
+              슬롯 관리 예제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/100-examples/020-partition-examples.html">
+              
+                33.
+              
+              파티션 활용 예제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+        
+          <li class="divider"></li>
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="https://cloud.google.com/bigquery/docs" class="">BigQuery 공식 문서</a>
+            </li>
+          
+        
+
+      </ul>
+    </nav>
+  </div>
+  
+
+      <div class="book-body">
+        <div class="book-header" role="navigation">
+          
+            <a
+              href="https://github.com/mz-seonghak/bigquery-workbook/edit/main/docs/_chapters/010-core/050-materialized-view.md"
+              target="_blank"
+              title="Edit on GitHub"
+              class="github-edit-link">
+              <i class="fa fa-github"></i>
+            </a>
+          
+          <h1>
+            <a href="/bigquery-workbook/index.html">BigQuery Workbook</a>
+          </h1>
+        </div>
+        <!-- .book-header -->
+
+        <div class="body-inner">
+          <div
+            class="page-wrapper"
+            tabindex="-1"
+            role="main">
+            <div class="page-inner ">
+
+              
+
+              
+
+
+
+
+  <nav aria-label="Breadcrumb" class="breadcrumb markdown-section">
+    <ul>
+      
+        
+          <li>
+              
+              <a href="/bigquery-workbook/contents.html">
+            
+              
+              Book
+            
+              </a>
+            
+          </li>
+      
+
+      
+        
+        <li >
+          
+            <a href="/bigquery-workbook/contents.html">
+          
+            Contents
+          
+            </a>
+          
+        </li>
+      
+
+      
+
+      
+        
+
+          
+            
+              <li class="breadcrumb-part">
+                
+                  <a href="/bigquery-workbook/chapters/010-core/000-index.html">
+                
+                Part 1: Core
+                
+                  </a>
+                
+              </li>
+            
+          
+
+          
+            <li class="no-arrow">
+              Chapter 6.
+            </li>
+          
+
+        
+      
+    </ul>
+  </nav>
+
+  
+    <h1
+      id="materialized-view"
+      data-level="1.1"
+      class="heading-chapter-title no_toc">빅쿼리 Materialized View</h1>
+  
+
+
+<section class="normal markdown-section">
+
+  
+    <div class="chapter-abstract color-callout-dark">
+      구체화된 뷰 활용
+    </div>
+  
+
+  
+
+  <p>BigQuery에서 머터리얼라이즈드 뷰(Materialized View)를 활용한 성능 최적화와 효율적인 데이터 처리 방법을 다루는 종합 가이드입니다.</p>
+
+<hr />
+
+<h2 id="목차">목차</h2>
+
+<ol>
+  <li><a href="#1-머터리얼라이즈드-뷰-개념과-정의">머터리얼라이즈드 뷰 개념과 정의</a></li>
+  <li><a href="#2-일반-뷰와의-차이점">일반 뷰와의 차이점</a></li>
+  <li><a href="#3-머터리얼라이즈드-뷰-생성과-관리">머터리얼라이즈드 뷰 생성과 관리</a></li>
+  <li><a href="#4-새로고침-메커니즘">새로고침 메커니즘</a></li>
+  <li><a href="#5-성능-최적화-전략">성능 최적화 전략</a></li>
+  <li><a href="#6-비용-고려사항">비용 고려사항</a></li>
+  <li><a href="#7-제약사항과-한계">제약사항과 한계</a></li>
+  <li><a href="#8-실제-사용-사례">실제 사용 사례</a></li>
+  <li><a href="#9-모범-사례와-주의점">모범 사례와 주의점</a></li>
+</ol>
+
+<hr />
+
+<h2 id="1-머터리얼라이즈드-뷰-개념과-정의">1. 머터리얼라이즈드 뷰 개념과 정의</h2>
+
+<h3 id="11-머터리얼라이즈드-뷰란">1.1 머터리얼라이즈드 뷰란?</h3>
+
+<p><strong>머터리얼라이즈드 뷰(Materialized View)</strong>는 쿼리 결과를 <strong>물리적으로 저장</strong>하는 뷰입니다.</p>
+
+<ul>
+  <li><strong>기본 개념</strong>: 쿼리 결과를 미리 계산하여 저장하는 가상 테이블</li>
+  <li><strong>자동 새로고침</strong>: 기본 테이블 변경 사항을 자동으로 반영</li>
+  <li><strong>성능 향상</strong>: 복잡한 집계 쿼리의 실행 시간 대폭 단축</li>
+</ul>
+
+<h3 id="12-머터리얼라이즈드-뷰의-장점">1.2 머터리얼라이즈드 뷰의 장점</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 복잡한 집계 쿼리 (매번 실행 시 시간 소요)</span>
+<span class="k">SELECT</span> 
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">order_date</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_day</span><span class="p">,</span>
+  <span class="n">customer_region</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_count</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">total_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_sales</span><span class="p">,</span>
+  <span class="k">AVG</span><span class="p">(</span><span class="n">total_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_order_value</span>
+<span class="k">FROM</span> <span class="n">orders</span> <span class="n">o</span>
+<span class="k">JOIN</span> <span class="n">customers</span> <span class="k">c</span> <span class="k">ON</span> <span class="n">o</span><span class="p">.</span><span class="n">customer_id</span> <span class="o">=</span> <span class="k">c</span><span class="p">.</span><span class="n">customer_id</span>
+<span class="k">WHERE</span> <span class="n">order_date</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">365</span> <span class="k">DAY</span><span class="p">)</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">;</span>
+
+<span class="c1">-- 머터리얼라이즈드 뷰 (결과가 미리 저장되어 빠른 조회)</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">sales_summary</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">order_date</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_day</span><span class="p">,</span>
+  <span class="n">customer_region</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_count</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">total_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_sales</span><span class="p">,</span>
+  <span class="k">AVG</span><span class="p">(</span><span class="n">total_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_order_value</span>
+<span class="k">FROM</span> <span class="n">orders</span> <span class="n">o</span>
+<span class="k">JOIN</span> <span class="n">customers</span> <span class="k">c</span> <span class="k">ON</span> <span class="n">o</span><span class="p">.</span><span class="n">customer_id</span> <span class="o">=</span> <span class="k">c</span><span class="p">.</span><span class="n">customer_id</span>
+<span class="k">WHERE</span> <span class="n">order_date</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">365</span> <span class="k">DAY</span><span class="p">)</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="13-주요-특징">1.3 주요 특징</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>특징</th>
+      <th>설명</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>물리적 저장</strong></td>
+      <td>쿼리 결과를 실제 저장소에 보관</td>
+    </tr>
+    <tr>
+      <td><strong>자동 새로고침</strong></td>
+      <td>기본 테이블 변경 시 자동으로 업데이트</td>
+    </tr>
+    <tr>
+      <td><strong>스마트 튜닝</strong></td>
+      <td>BigQuery가 자동으로 최적화 수행</td>
+    </tr>
+    <tr>
+      <td><strong>클러스터링 지원</strong></td>
+      <td>성능 향상을 위한 클러스터링 적용 가능</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="2-일반-뷰와의-차이점">2. 일반 뷰와의 차이점</h2>
+
+<h3 id="21-핵심-차이점-비교">2.1 핵심 차이점 비교</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>구분</th>
+      <th>일반 뷰 (View)</th>
+      <th>머터리얼라이즈드 뷰 (Materialized View)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>저장 방식</strong></td>
+      <td>쿼리만 저장</td>
+      <td>쿼리 결과 저장</td>
+    </tr>
+    <tr>
+      <td><strong>실행 시점</strong></td>
+      <td>조회할 때마다 실행</td>
+      <td>미리 계산된 결과 조회</td>
+    </tr>
+    <tr>
+      <td><strong>성능</strong></td>
+      <td>매번 기본 테이블 스캔</td>
+      <td>저장된 결과 직접 조회</td>
+    </tr>
+    <tr>
+      <td><strong>저장 공간</strong></td>
+      <td>사용 안 함</td>
+      <td>추가 저장 공간 필요</td>
+    </tr>
+    <tr>
+      <td><strong>데이터 일관성</strong></td>
+      <td>항상 최신</td>
+      <td>새로고침 주기에 따라 지연</td>
+    </tr>
+    <tr>
+      <td><strong>비용</strong></td>
+      <td>쿼리 실행 비용만</td>
+      <td>저장 비용 + 새로고침 비용</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="22-성능-비교-상세-분석">2.2 성능 비교 상세 분석</h3>
+
+<h4 id="221-실행-속도-비교">2.2.1 실행 속도 비교</h4>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 일반 뷰: 매번 기본 테이블을 스캔하여 집계 수행</span>
+<span class="k">CREATE</span> <span class="k">VIEW</span> <span class="n">sales_analysis_view</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_date</span><span class="p">,</span>
+  <span class="n">product_category</span><span class="p">,</span>
+  <span class="n">customer_segment</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_count</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_sales</span><span class="p">,</span>
+  <span class="k">AVG</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_order_value</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">customer_id</span><span class="p">)</span> <span class="k">as</span> <span class="n">unique_customers</span>
+<span class="k">FROM</span> <span class="n">orders</span> <span class="n">o</span>
+<span class="k">JOIN</span> <span class="n">customers</span> <span class="k">c</span> <span class="k">ON</span> <span class="n">o</span><span class="p">.</span><span class="n">customer_id</span> <span class="o">=</span> <span class="k">c</span><span class="p">.</span><span class="n">customer_id</span>
+<span class="k">JOIN</span> <span class="n">products</span> <span class="n">p</span> <span class="k">ON</span> <span class="n">o</span><span class="p">.</span><span class="n">product_id</span> <span class="o">=</span> <span class="n">p</span><span class="p">.</span><span class="n">product_id</span>
+<span class="k">WHERE</span> <span class="n">order_timestamp</span> <span class="o">&gt;=</span> <span class="n">TIMESTAMP_SUB</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">365</span> <span class="k">DAY</span><span class="p">)</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">;</span>
+
+<span class="c1">-- 동일한 로직의 머터리얼라이즈드 뷰: 미리 계산된 결과 반환</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">sales_analysis_mv</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">order_date</span>
+<span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">product_category</span><span class="p">,</span> <span class="n">customer_segment</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_date</span><span class="p">,</span>
+  <span class="n">product_category</span><span class="p">,</span>
+  <span class="n">customer_segment</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_count</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_sales</span><span class="p">,</span>
+  <span class="k">AVG</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_order_value</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">customer_id</span><span class="p">)</span> <span class="k">as</span> <span class="n">unique_customers</span>
+<span class="k">FROM</span> <span class="n">orders</span> <span class="n">o</span>
+<span class="k">JOIN</span> <span class="n">customers</span> <span class="k">c</span> <span class="k">ON</span> <span class="n">o</span><span class="p">.</span><span class="n">customer_id</span> <span class="o">=</span> <span class="k">c</span><span class="p">.</span><span class="n">customer_id</span>
+<span class="k">JOIN</span> <span class="n">products</span> <span class="n">p</span> <span class="k">ON</span> <span class="n">o</span><span class="p">.</span><span class="n">product_id</span> <span class="o">=</span> <span class="n">p</span><span class="p">.</span><span class="n">product_id</span>
+<span class="k">WHERE</span> <span class="n">order_timestamp</span> <span class="o">&gt;=</span> <span class="n">TIMESTAMP_SUB</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">365</span> <span class="k">DAY</span><span class="p">)</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">;</span>
+
+<span class="c1">-- 성능 비교 테스트</span>
+<span class="c1">-- 일반 뷰 조회 (약 10-30초 소요)</span>
+<span class="k">SELECT</span> <span class="n">product_category</span><span class="p">,</span> <span class="k">SUM</span><span class="p">(</span><span class="n">total_sales</span><span class="p">)</span> <span class="k">as</span> <span class="n">category_sales</span>
+<span class="k">FROM</span> <span class="n">sales_analysis_view</span>
+<span class="k">WHERE</span> <span class="n">order_date</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">30</span> <span class="k">DAY</span><span class="p">)</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">;</span>
+
+<span class="c1">-- 머터리얼라이즈드 뷰 조회 (약 1-3초 소요)</span>
+<span class="k">SELECT</span> <span class="n">product_category</span><span class="p">,</span> <span class="k">SUM</span><span class="p">(</span><span class="n">total_sales</span><span class="p">)</span> <span class="k">as</span> <span class="n">category_sales</span>
+<span class="k">FROM</span> <span class="n">sales_analysis_mv</span>
+<span class="k">WHERE</span> <span class="n">order_date</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">30</span> <span class="k">DAY</span><span class="p">)</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h4 id="222-리소스-사용량-비교">2.2.2 리소스 사용량 비교</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>메트릭</th>
+      <th>일반 뷰</th>
+      <th>머터리얼라이즈드 뷰</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>쿼리 실행 시간</strong></td>
+      <td>매번 10-30초</td>
+      <td>1-3초</td>
+    </tr>
+    <tr>
+      <td><strong>스캔 데이터량</strong></td>
+      <td>전체 기본 테이블</td>
+      <td>집계된 결과만</td>
+    </tr>
+    <tr>
+      <td><strong>슬롯 사용량</strong></td>
+      <td>높음 (매번 처리)</td>
+      <td>낮음 (결과 조회만)</td>
+    </tr>
+    <tr>
+      <td><strong>메모리 사용량</strong></td>
+      <td>높음</td>
+      <td>낮음</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="23-데이터-일관성과-실시간성">2.3 데이터 일관성과 실시간성</h3>
+
+<h4 id="231-데이터-신선도-비교">2.3.1 데이터 신선도 비교</h4>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 일반 뷰: 항상 최신 데이터 반영</span>
+<span class="k">CREATE</span> <span class="k">VIEW</span> <span class="n">real_time_inventory</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">product_id</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">quantity_in_stock</span><span class="p">)</span> <span class="k">as</span> <span class="n">current_stock</span><span class="p">,</span>
+  <span class="k">MIN</span><span class="p">(</span><span class="n">last_updated</span><span class="p">)</span> <span class="k">as</span> <span class="n">oldest_update</span><span class="p">,</span>
+  <span class="k">MAX</span><span class="p">(</span><span class="n">last_updated</span><span class="p">)</span> <span class="k">as</span> <span class="n">latest_update</span>
+<span class="k">FROM</span> <span class="n">inventory_locations</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">;</span>
+
+<span class="c1">-- 머터리얼라이즈드 뷰: 새로고침 주기에 따른 지연</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">inventory_summary</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">product_id</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">quantity_in_stock</span><span class="p">)</span> <span class="k">as</span> <span class="n">current_stock</span><span class="p">,</span>
+  <span class="k">MIN</span><span class="p">(</span><span class="n">last_updated</span><span class="p">)</span> <span class="k">as</span> <span class="n">oldest_update</span><span class="p">,</span>
+  <span class="k">MAX</span><span class="p">(</span><span class="n">last_updated</span><span class="p">)</span> <span class="k">as</span> <span class="n">latest_update</span>
+<span class="k">FROM</span> <span class="n">inventory_locations</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">;</span>
+
+<span class="c1">-- 데이터 신선도 확인</span>
+<span class="k">SELECT</span> 
+  <span class="s1">'View'</span> <span class="k">as</span> <span class="k">type</span><span class="p">,</span>
+  <span class="k">MAX</span><span class="p">(</span><span class="n">latest_update</span><span class="p">)</span> <span class="k">as</span> <span class="n">most_recent_data</span>
+<span class="k">FROM</span> <span class="n">real_time_inventory</span>
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> 
+  <span class="s1">'Materialized View'</span> <span class="k">as</span> <span class="k">type</span><span class="p">,</span>
+  <span class="k">MAX</span><span class="p">(</span><span class="n">latest_update</span><span class="p">)</span> <span class="k">as</span> <span class="n">most_recent_data</span>
+<span class="k">FROM</span> <span class="n">inventory_summary</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h4 id="232-새로고침-지연-모니터링">2.3.2 새로고침 지연 모니터링</h4>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 머터리얼라이즈드 뷰 새로고침 상태 확인</span>
+<span class="k">SELECT</span> 
+  <span class="n">materialized_view_name</span><span class="p">,</span>
+  <span class="n">last_refresh_time</span><span class="p">,</span>
+  <span class="n">refresh_watermark</span><span class="p">,</span>
+  <span class="n">TIMESTAMP_DIFF</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">last_refresh_time</span><span class="p">,</span> <span class="k">MINUTE</span><span class="p">)</span> <span class="k">as</span> <span class="n">minutes_behind</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.INFORMATION_SCHEMA.MATERIALIZED_VIEWS`</span>
+<span class="k">WHERE</span> <span class="n">materialized_view_name</span> <span class="o">=</span> <span class="s1">'inventory_summary'</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="24-사용-시나리오별-선택-가이드">2.4 사용 시나리오별 선택 가이드</h3>
+
+<h4 id="241-일반-뷰를-선택해야-하는-경우">2.4.1 일반 뷰를 선택해야 하는 경우</h4>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ✅ 일반 뷰 적합: 실시간 데이터 필요</span>
+<span class="k">CREATE</span> <span class="k">VIEW</span> <span class="n">live_order_status</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">order_id</span><span class="p">,</span>
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">order_status</span><span class="p">,</span>
+  <span class="n">last_updated</span><span class="p">,</span>
+  <span class="n">TIMESTAMP_DIFF</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">last_updated</span><span class="p">,</span> <span class="k">MINUTE</span><span class="p">)</span> <span class="k">as</span> <span class="n">minutes_since_update</span>
+<span class="k">FROM</span> <span class="n">orders</span>
+<span class="k">WHERE</span> <span class="n">order_status</span> <span class="k">IN</span> <span class="p">(</span><span class="s1">'PROCESSING'</span><span class="p">,</span> <span class="s1">'SHIPPING'</span><span class="p">);</span>
+
+<span class="c1">-- ✅ 일반 뷰 적합: 단순 필터링/변환</span>
+<span class="k">CREATE</span> <span class="k">VIEW</span> <span class="n">active_customers</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">customer_name</span><span class="p">,</span>
+  <span class="n">email</span><span class="p">,</span>
+  <span class="n">phone</span><span class="p">,</span>
+  <span class="k">CASE</span> 
+    <span class="k">WHEN</span> <span class="n">last_order_date</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">30</span> <span class="k">DAY</span><span class="p">)</span> <span class="k">THEN</span> <span class="s1">'Active'</span>
+    <span class="k">WHEN</span> <span class="n">last_order_date</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">90</span> <span class="k">DAY</span><span class="p">)</span> <span class="k">THEN</span> <span class="s1">'Dormant'</span>
+    <span class="k">ELSE</span> <span class="s1">'Inactive'</span>
+  <span class="k">END</span> <span class="k">as</span> <span class="n">customer_status</span>
+<span class="k">FROM</span> <span class="n">customers</span>
+<span class="k">WHERE</span> <span class="n">is_deleted</span> <span class="o">=</span> <span class="k">FALSE</span><span class="p">;</span>
+
+<span class="c1">-- ✅ 일반 뷰 적합: 자주 변경되는 로직</span>
+<span class="k">CREATE</span> <span class="k">VIEW</span> <span class="n">dynamic_pricing</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">product_id</span><span class="p">,</span>
+  <span class="n">base_price</span><span class="p">,</span>
+  <span class="k">CASE</span> 
+    <span class="k">WHEN</span> <span class="k">EXTRACT</span><span class="p">(</span><span class="n">HOUR</span> <span class="k">FROM</span> <span class="k">CURRENT_TIMESTAMP</span><span class="p">())</span> <span class="k">BETWEEN</span> <span class="mi">9</span> <span class="k">AND</span> <span class="mi">17</span> <span class="k">THEN</span> <span class="n">base_price</span> <span class="o">*</span> <span class="mi">1</span><span class="p">.</span><span class="mi">1</span>
+    <span class="k">WHEN</span> <span class="k">EXTRACT</span><span class="p">(</span><span class="n">DAYOFWEEK</span> <span class="k">FROM</span> <span class="k">CURRENT_DATE</span><span class="p">())</span> <span class="k">IN</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span> <span class="k">THEN</span> <span class="n">base_price</span> <span class="o">*</span> <span class="mi">0</span><span class="p">.</span><span class="mi">9</span>
+    <span class="k">ELSE</span> <span class="n">base_price</span>
+  <span class="k">END</span> <span class="k">as</span> <span class="n">current_price</span>
+<span class="k">FROM</span> <span class="n">products</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h4 id="242-머터리얼라이즈드-뷰를-선택해야-하는-경우">2.4.2 머터리얼라이즈드 뷰를 선택해야 하는 경우</h4>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ✅ 머터리얼라이즈드 뷰 적합: 복잡한 집계 분석</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">customer_lifetime_value</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">first_order_date</span><span class="p">)</span>
+<span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">customer_segment</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">customer_segment</span><span class="p">,</span>
+  <span class="nb">DATE</span><span class="p">(</span><span class="k">MIN</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">))</span> <span class="k">as</span> <span class="n">first_order_date</span><span class="p">,</span>
+  <span class="nb">DATE</span><span class="p">(</span><span class="k">MAX</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">))</span> <span class="k">as</span> <span class="n">last_order_date</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_orders</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">lifetime_value</span><span class="p">,</span>
+  <span class="k">AVG</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_order_value</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">))</span> <span class="k">as</span> <span class="n">active_days</span><span class="p">,</span>
+  <span class="n">TIMESTAMP_DIFF</span><span class="p">(</span><span class="k">MAX</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">),</span> <span class="k">MIN</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">),</span> <span class="k">DAY</span><span class="p">)</span> <span class="k">as</span> <span class="n">customer_lifespan_days</span>
+<span class="k">FROM</span> <span class="n">orders</span> <span class="n">o</span>
+<span class="k">JOIN</span> <span class="n">customers</span> <span class="k">c</span> <span class="k">ON</span> <span class="n">o</span><span class="p">.</span><span class="n">customer_id</span> <span class="o">=</span> <span class="k">c</span><span class="p">.</span><span class="n">customer_id</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">;</span>
+
+<span class="c1">-- ✅ 머터리얼라이즈드 뷰 적합: 대시보드용 KPI</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">daily_business_kpis</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">metric_date</span>
+<span class="k">AS</span>
+<span class="k">WITH</span> <span class="n">daily_metrics</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="nb">DATE</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">metric_date</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_orders</span><span class="p">,</span>
+    <span class="k">SUM</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_revenue</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">customer_id</span><span class="p">)</span> <span class="k">as</span> <span class="n">unique_customers</span><span class="p">,</span>
+    <span class="k">AVG</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_order_value</span>
+  <span class="k">FROM</span> <span class="n">orders</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">metric_date</span><span class="p">,</span>
+  <span class="n">total_orders</span><span class="p">,</span>
+  <span class="n">total_revenue</span><span class="p">,</span>
+  <span class="n">unique_customers</span><span class="p">,</span>
+  <span class="n">avg_order_value</span><span class="p">,</span>
+  <span class="c1">-- 이동평균 계산 (7일)</span>
+  <span class="k">AVG</span><span class="p">(</span><span class="n">total_revenue</span><span class="p">)</span> <span class="n">OVER</span> <span class="p">(</span>
+    <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">metric_date</span> 
+    <span class="k">ROWS</span> <span class="k">BETWEEN</span> <span class="mi">6</span> <span class="k">PRECEDING</span> <span class="k">AND</span> <span class="k">CURRENT</span> <span class="k">ROW</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">revenue_7day_avg</span><span class="p">,</span>
+  <span class="c1">-- 성장률 계산</span>
+  <span class="n">SAFE_DIVIDE</span><span class="p">(</span>
+    <span class="n">total_revenue</span> <span class="o">-</span> <span class="n">LAG</span><span class="p">(</span><span class="n">total_revenue</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span> <span class="n">OVER</span> <span class="p">(</span><span class="k">ORDER</span> <span class="k">BY</span> <span class="n">metric_date</span><span class="p">),</span>
+    <span class="n">LAG</span><span class="p">(</span><span class="n">total_revenue</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span> <span class="n">OVER</span> <span class="p">(</span><span class="k">ORDER</span> <span class="k">BY</span> <span class="n">metric_date</span><span class="p">)</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">revenue_growth_7day</span>
+<span class="k">FROM</span> <span class="n">daily_metrics</span><span class="p">;</span>
+
+<span class="c1">-- ✅ 머터리얼라이즈드 뷰 적합: 머신러닝 피처</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">ml_customer_features</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">feature_date</span><span class="p">)</span>
+<span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">customer_segment</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="k">CURRENT_DATE</span><span class="p">()</span> <span class="k">as</span> <span class="n">feature_date</span><span class="p">,</span>
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">customer_segment</span><span class="p">,</span>
+  <span class="c1">-- 거래 패턴 피처</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">orders_last_90d</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">spend_last_90d</span><span class="p">,</span>
+  <span class="k">AVG</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_order_value_90d</span><span class="p">,</span>
+  <span class="n">STDDEV</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_value_stddev</span><span class="p">,</span>
+  <span class="c1">-- 시간 패턴 피처</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="k">EXTRACT</span><span class="p">(</span><span class="n">DAYOFWEEK</span> <span class="k">FROM</span> <span class="n">order_timestamp</span><span class="p">))</span> <span class="k">as</span> <span class="n">active_days_of_week</span><span class="p">,</span>
+  <span class="k">AVG</span><span class="p">(</span><span class="k">EXTRACT</span><span class="p">(</span><span class="n">HOUR</span> <span class="k">FROM</span> <span class="n">order_timestamp</span><span class="p">))</span> <span class="k">as</span> <span class="n">avg_order_hour</span><span class="p">,</span>
+  <span class="c1">-- 카테고리 다양성 피처</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">product_category</span><span class="p">)</span> <span class="k">as</span> <span class="n">category_diversity</span><span class="p">,</span>
+  <span class="k">MAX</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">max_single_order</span><span class="p">,</span>
+  <span class="c1">-- 최근성 피처</span>
+  <span class="n">DATE_DIFF</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="k">MAX</span><span class="p">(</span><span class="nb">DATE</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">)),</span> <span class="k">DAY</span><span class="p">)</span> <span class="k">as</span> <span class="n">days_since_last_order</span>
+<span class="k">FROM</span> <span class="n">orders</span> <span class="n">o</span>
+<span class="k">JOIN</span> <span class="n">products</span> <span class="n">p</span> <span class="k">ON</span> <span class="n">o</span><span class="p">.</span><span class="n">product_id</span> <span class="o">=</span> <span class="n">p</span><span class="p">.</span><span class="n">product_id</span>
+<span class="k">JOIN</span> <span class="n">customers</span> <span class="k">c</span> <span class="k">ON</span> <span class="n">o</span><span class="p">.</span><span class="n">customer_id</span> <span class="o">=</span> <span class="k">c</span><span class="p">.</span><span class="n">customer_id</span>
+<span class="k">WHERE</span> <span class="n">order_timestamp</span> <span class="o">&gt;=</span> <span class="n">TIMESTAMP_SUB</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">90</span> <span class="k">DAY</span><span class="p">)</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="25-비용-효율성-분석">2.5 비용 효율성 분석</h3>
+
+<h4 id="251-비용-구조-비교">2.5.1 비용 구조 비교</h4>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 일반 뷰의 비용 분석</span>
+<span class="k">WITH</span> <span class="n">view_costs</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="s1">'Regular View'</span> <span class="k">as</span> <span class="n">view_type</span><span class="p">,</span>
+    <span class="c1">-- 매번 조회 시 전체 테이블 스캔 비용</span>
+    <span class="n">total_bytes_processed</span> <span class="o">/</span> <span class="n">POW</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span> <span class="o">*</span> <span class="mi">5</span><span class="p">.</span><span class="mi">0</span> <span class="k">as</span> <span class="n">query_cost_usd</span><span class="p">,</span>
+    <span class="mi">0</span> <span class="k">as</span> <span class="n">storage_cost_usd</span><span class="p">,</span>
+    <span class="n">query_cost_usd</span> <span class="k">as</span> <span class="n">total_cost_per_query</span>
+  <span class="k">FROM</span> <span class="nv">`region-us`</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">JOBS_BY_PROJECT</span>
+  <span class="k">WHERE</span> <span class="n">query</span> <span class="k">LIKE</span> <span class="s1">'%sales_analysis_view%'</span>
+    <span class="k">AND</span> <span class="n">creation_time</span> <span class="o">&gt;=</span> <span class="n">TIMESTAMP_SUB</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">1</span> <span class="k">DAY</span><span class="p">)</span>
+<span class="p">),</span>
+<span class="n">mv_costs</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="s1">'Materialized View'</span> <span class="k">as</span> <span class="n">view_type</span><span class="p">,</span>
+    <span class="c1">-- 조회 시 집계된 결과만 스캔</span>
+    <span class="n">total_bytes_processed</span> <span class="o">/</span> <span class="n">POW</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span> <span class="o">*</span> <span class="mi">5</span><span class="p">.</span><span class="mi">0</span> <span class="k">as</span> <span class="n">query_cost_usd</span><span class="p">,</span>
+    <span class="c1">-- 저장 비용 (월 기준)</span>
+    <span class="n">size_bytes</span> <span class="o">/</span> <span class="n">POW</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span> <span class="o">*</span> <span class="mi">0</span><span class="p">.</span><span class="mi">02</span> <span class="o">/</span> <span class="mi">30</span> <span class="k">as</span> <span class="n">daily_storage_cost_usd</span><span class="p">,</span>
+    <span class="n">query_cost_usd</span> <span class="o">+</span> <span class="n">daily_storage_cost_usd</span> <span class="k">as</span> <span class="n">total_cost_per_query</span>
+  <span class="k">FROM</span> <span class="nv">`region-us`</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">JOBS_BY_PROJECT</span> <span class="n">j</span>
+  <span class="k">JOIN</span> <span class="nv">`project.dataset.INFORMATION_SCHEMA.TABLES`</span> <span class="n">t</span> 
+    <span class="k">ON</span> <span class="n">t</span><span class="p">.</span><span class="k">table_name</span> <span class="o">=</span> <span class="s1">'sales_analysis_mv'</span>
+  <span class="k">WHERE</span> <span class="n">query</span> <span class="k">LIKE</span> <span class="s1">'%sales_analysis_mv%'</span>
+    <span class="k">AND</span> <span class="n">creation_time</span> <span class="o">&gt;=</span> <span class="n">TIMESTAMP_SUB</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">1</span> <span class="k">DAY</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">view_costs</span>
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">mv_costs</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h4 id="252-roi-분석">2.5.2 ROI 분석</h4>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 머터리얼라이즈드 뷰 ROI 계산</span>
+<span class="k">WITH</span> <span class="n">usage_stats</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">materialized_view_name</span><span class="p">,</span>
+    <span class="c1">-- 일일 쿼리 실행 횟수 (추정)</span>
+    <span class="mi">50</span> <span class="k">as</span> <span class="n">daily_queries</span><span class="p">,</span>
+    <span class="c1">-- 일반 뷰 대비 시간 절약 (초)</span>
+    <span class="mi">25</span> <span class="k">as</span> <span class="n">time_saved_per_query_seconds</span><span class="p">,</span>
+    <span class="c1">-- 개발자 시간당 비용 (USD)</span>
+    <span class="mi">100</span> <span class="k">as</span> <span class="n">developer_hourly_cost_usd</span>
+  <span class="k">FROM</span> <span class="nv">`project.dataset.INFORMATION_SCHEMA.MATERIALIZED_VIEWS`</span>
+  <span class="k">WHERE</span> <span class="n">materialized_view_name</span> <span class="o">=</span> <span class="s1">'sales_analysis_mv'</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">materialized_view_name</span><span class="p">,</span>
+  <span class="n">daily_queries</span><span class="p">,</span>
+  <span class="n">time_saved_per_query_seconds</span><span class="p">,</span>
+  <span class="c1">-- 일일 시간 절약 효과</span>
+  <span class="n">daily_queries</span> <span class="o">*</span> <span class="n">time_saved_per_query_seconds</span> <span class="o">/</span> <span class="mi">3600</span> <span class="k">as</span> <span class="n">daily_hours_saved</span><span class="p">,</span>
+  <span class="c1">-- 일일 비용 절약 효과</span>
+  <span class="p">(</span><span class="n">daily_queries</span> <span class="o">*</span> <span class="n">time_saved_per_query_seconds</span> <span class="o">/</span> <span class="mi">3600</span><span class="p">)</span> <span class="o">*</span> <span class="n">developer_hourly_cost_usd</span> <span class="k">as</span> <span class="n">daily_cost_savings_usd</span><span class="p">,</span>
+  <span class="c1">-- 월간 비용 절약 효과</span>
+  <span class="p">(</span><span class="n">daily_queries</span> <span class="o">*</span> <span class="n">time_saved_per_query_seconds</span> <span class="o">/</span> <span class="mi">3600</span><span class="p">)</span> <span class="o">*</span> <span class="n">developer_hourly_cost_usd</span> <span class="o">*</span> <span class="mi">30</span> <span class="k">as</span> <span class="n">monthly_savings_usd</span>
+<span class="k">FROM</span> <span class="n">usage_stats</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="3-머터리얼라이즈드-뷰-생성과-관리">3. 머터리얼라이즈드 뷰 생성과 관리</h2>
+
+<h3 id="31-기본-생성-문법">3.1 기본 생성 문법</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="p">[</span><span class="n">IF</span> <span class="k">NOT</span> <span class="k">EXISTS</span><span class="p">]</span> <span class="n">dataset_name</span><span class="p">.</span><span class="n">view_name</span>
+<span class="p">[</span><span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">partition_expression</span><span class="p">]</span>
+<span class="p">[</span><span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">clustering_column_list</span><span class="p">]</span>
+<span class="p">[</span><span class="k">OPTIONS</span><span class="p">(</span><span class="n">materialized_view_option_list</span><span class="p">)]</span>
+<span class="k">AS</span> <span class="n">query_statement</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="32-실제-생성-예제">3.2 실제 생성 예제</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 기본 머터리얼라이즈드 뷰 생성</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">ecommerce</span><span class="p">.</span><span class="n">daily_sales</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_date</span><span class="p">,</span>
+  <span class="n">product_category</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_count</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_sales</span><span class="p">,</span>
+  <span class="k">AVG</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_order_value</span>
+<span class="k">FROM</span> <span class="n">ecommerce</span><span class="p">.</span><span class="n">orders</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">;</span>
+
+<span class="c1">-- 파티션과 클러스터링이 적용된 머터리얼라이즈드 뷰</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">ecommerce</span><span class="p">.</span><span class="n">customer_analytics</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">first_order_date</span><span class="p">)</span>
+<span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">customer_segment</span><span class="p">,</span> <span class="n">region</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">customer_segment</span><span class="p">,</span>
+  <span class="n">region</span><span class="p">,</span>
+  <span class="k">MIN</span><span class="p">(</span><span class="nb">DATE</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">))</span> <span class="k">as</span> <span class="n">first_order_date</span><span class="p">,</span>
+  <span class="k">MAX</span><span class="p">(</span><span class="nb">DATE</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">))</span> <span class="k">as</span> <span class="n">last_order_date</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_orders</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">lifetime_value</span><span class="p">,</span>
+  <span class="k">AVG</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_order_value</span>
+<span class="k">FROM</span> <span class="n">ecommerce</span><span class="p">.</span><span class="n">orders</span> <span class="n">o</span>
+<span class="k">JOIN</span> <span class="n">ecommerce</span><span class="p">.</span><span class="n">customers</span> <span class="k">c</span> <span class="k">ON</span> <span class="n">o</span><span class="p">.</span><span class="n">customer_id</span> <span class="o">=</span> <span class="k">c</span><span class="p">.</span><span class="n">customer_id</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="33-머터리얼라이즈드-뷰-관리">3.3 머터리얼라이즈드 뷰 관리</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 머터리얼라이즈드 뷰 정보 확인</span>
+<span class="k">SELECT</span> 
+  <span class="k">table_name</span><span class="p">,</span>
+  <span class="n">table_type</span><span class="p">,</span>
+  <span class="n">creation_time</span><span class="p">,</span>
+  <span class="n">last_modified_time</span>
+<span class="k">FROM</span> <span class="n">ecommerce</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">TABLES</span>
+<span class="k">WHERE</span> <span class="n">table_type</span> <span class="o">=</span> <span class="s1">'MATERIALIZED VIEW'</span><span class="p">;</span>
+
+<span class="c1">-- 머터리얼라이즈드 뷰 새로고침 상태 확인</span>
+<span class="k">SELECT</span> 
+  <span class="n">materialized_view_name</span><span class="p">,</span>
+  <span class="n">last_refresh_time</span><span class="p">,</span>
+  <span class="n">refresh_watermark</span>
+<span class="k">FROM</span> <span class="n">ecommerce</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">MATERIALIZED_VIEWS</span><span class="p">;</span>
+
+<span class="c1">-- 머터리얼라이즈드 뷰 수동 새로고침</span>
+<span class="k">CALL</span> <span class="n">BQ</span><span class="p">.</span><span class="n">REFRESH_MATERIALIZED_VIEW</span><span class="p">(</span><span class="s1">'ecommerce.daily_sales'</span><span class="p">);</span>
+
+<span class="c1">-- 머터리얼라이즈드 뷰 삭제</span>
+<span class="k">DROP</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">ecommerce</span><span class="p">.</span><span class="n">daily_sales</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="4-새로고침-메커니즘">4. 새로고침 메커니즘</h2>
+
+<h3 id="41-자동-새로고침-원리">4.1 자동 새로고침 원리</h3>
+
+<p>BigQuery는 <strong>스마트 새로고침</strong> 메커니즘을 사용합니다:</p>
+
+<ul>
+  <li><strong>변경 감지</strong>: 기본 테이블의 변경 사항 자동 감지</li>
+  <li><strong>증분 업데이트</strong>: 변경된 부분만 선택적으로 업데이트</li>
+  <li><strong>최적화된 스케줄링</strong>: 시스템 부하를 고려한 새로고침 시점 결정</li>
+</ul>
+
+<h3 id="42-새로고침-주기와-지연">4.2 새로고침 주기와 지연</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 새로고침 상태 모니터링</span>
+<span class="k">SELECT</span> 
+  <span class="n">materialized_view_name</span><span class="p">,</span>
+  <span class="n">last_refresh_time</span><span class="p">,</span>
+  <span class="n">refresh_watermark</span><span class="p">,</span>
+  <span class="n">TIMESTAMP_DIFF</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">last_refresh_time</span><span class="p">,</span> <span class="k">MINUTE</span><span class="p">)</span> <span class="k">as</span> <span class="n">minutes_since_refresh</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.INFORMATION_SCHEMA.MATERIALIZED_VIEWS`</span>
+<span class="k">WHERE</span> <span class="n">materialized_view_name</span> <span class="o">=</span> <span class="s1">'daily_sales'</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="43-새로고침-최적화">4.3 새로고침 최적화</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 파티션 기반 증분 새로고침 최적화</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">analytics</span><span class="p">.</span><span class="n">incremental_sales</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">order_date</span><span class="p">)</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_date</span><span class="p">,</span>
+  <span class="n">product_id</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">quantity</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_quantity</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_sales</span>
+<span class="k">FROM</span> <span class="n">raw_data</span><span class="p">.</span><span class="n">orders</span>
+<span class="k">WHERE</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="nb">DATE</span><span class="p">(</span><span class="s1">'2024-01-01'</span><span class="p">)</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="5-성능-최적화-전략">5. 성능 최적화 전략</h2>
+
+<h3 id="51-쿼리-최적화">5.1 쿼리 최적화</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 최적화 전: 비효율적인 머터리얼라이즈드 뷰</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">slow_view</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="o">*</span><span class="p">,</span>  <span class="c1">-- 모든 컬럼 선택 (비추천)</span>
+  <span class="k">CURRENT_TIMESTAMP</span><span class="p">()</span> <span class="k">as</span> <span class="n">created_at</span>  <span class="c1">-- 비결정적 함수 (오류 발생)</span>
+<span class="k">FROM</span> <span class="n">large_table</span>
+<span class="k">WHERE</span> <span class="n">complex_calculation</span><span class="p">(</span><span class="n">column1</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">;</span>  <span class="c1">-- 복잡한 UDF 사용</span>
+
+<span class="c1">-- 최적화 후: 효율적인 머터리얼라이즈드 뷰</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">optimized_view</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">order_date</span><span class="p">)</span>
+<span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">customer_segment</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">order_id</span><span class="p">,</span>
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">customer_segment</span><span class="p">,</span>
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">order_date</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_date</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_amount</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_count</span>
+<span class="k">FROM</span> <span class="n">orders</span>
+<span class="k">WHERE</span> <span class="n">order_date</span> <span class="o">&gt;=</span> <span class="s1">'2024-01-01'</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="52-파티션과-클러스터링-활용">5.2 파티션과 클러스터링 활용</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 시계열 데이터 최적화</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">time_series_analytics</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">event_date</span><span class="p">)</span>
+<span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">user_segment</span><span class="p">,</span> <span class="n">event_type</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">event_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">event_date</span><span class="p">,</span>
+  <span class="n">user_segment</span><span class="p">,</span>
+  <span class="n">event_type</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">event_count</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">user_id</span><span class="p">)</span> <span class="k">as</span> <span class="n">unique_users</span>
+<span class="k">FROM</span> <span class="n">events</span>
+<span class="k">WHERE</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">event_timestamp</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">30</span> <span class="k">DAY</span><span class="p">)</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="53-성능-모니터링">5.3 성능 모니터링</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 머터리얼라이즈드 뷰 성능 분석</span>
+<span class="k">SELECT</span> 
+  <span class="n">job_id</span><span class="p">,</span>
+  <span class="n">query</span><span class="p">,</span>
+  <span class="n">total_slot_ms</span><span class="p">,</span>
+  <span class="n">total_bytes_processed</span><span class="p">,</span>
+  <span class="n">creation_time</span>
+<span class="k">FROM</span> <span class="nv">`region-us`</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">JOBS_BY_PROJECT</span>
+<span class="k">WHERE</span> <span class="n">query</span> <span class="k">LIKE</span> <span class="s1">'%materialized_view_name%'</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">creation_time</span> <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="mi">10</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="6-비용-고려사항">6. 비용 고려사항</h2>
+
+<h3 id="61-비용-구성-요소">6.1 비용 구성 요소</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>비용 항목</th>
+      <th>설명</th>
+      <th>최적화 방법</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>저장 비용</strong></td>
+      <td>머터리얼라이즈드 뷰 데이터 저장</td>
+      <td>필요한 컬럼만 선택, 파티션 프루닝</td>
+    </tr>
+    <tr>
+      <td><strong>새로고침 비용</strong></td>
+      <td>자동 새로고침 쿼리 실행</td>
+      <td>증분 업데이트, 효율적인 쿼리 작성</td>
+    </tr>
+    <tr>
+      <td><strong>쿼리 비용</strong></td>
+      <td>머터리얼라이즈드 뷰 조회</td>
+      <td>클러스터링, 적절한 필터링</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="62-비용-최적화-전략">6.2 비용 최적화 전략</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 비용 효율적인 머터리얼라이즈드 뷰 설계</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">cost_optimized_summary</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">transaction_date</span><span class="p">)</span>  <span class="c1">-- 파티션 프루닝으로 스캔 데이터 감소</span>
+<span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">customer_segment</span>        <span class="c1">-- 클러스터링으로 쿼리 성능 향상</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">transaction_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">transaction_date</span><span class="p">,</span>
+  <span class="n">customer_segment</span><span class="p">,</span>
+  <span class="c1">-- 필요한 컬럼만 선택 (저장 비용 절약)</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">transaction_count</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_amount</span><span class="p">,</span>
+  <span class="k">AVG</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_amount</span>
+<span class="k">FROM</span> <span class="n">transactions</span>
+<span class="k">WHERE</span> 
+  <span class="c1">-- 최근 데이터만 포함 (저장 비용 절약)</span>
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">transaction_timestamp</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">90</span> <span class="k">DAY</span><span class="p">)</span>
+  <span class="c1">-- 유효한 데이터만 포함 (처리 비용 절약)</span>
+  <span class="k">AND</span> <span class="n">amount</span> <span class="o">&gt;</span> <span class="mi">0</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="63-비용-모니터링">6.3 비용 모니터링</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 머터리얼라이즈드 뷰 비용 분석</span>
+<span class="k">WITH</span> <span class="n">mv_costs</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="k">table_name</span><span class="p">,</span>
+    <span class="c1">-- 저장 비용 (GB 기준)</span>
+    <span class="n">ROUND</span><span class="p">(</span><span class="n">size_bytes</span> <span class="o">/</span> <span class="n">POW</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">9</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span> <span class="k">as</span> <span class="n">storage_gb</span><span class="p">,</span>
+    <span class="n">ROUND</span><span class="p">(</span><span class="n">size_bytes</span> <span class="o">/</span> <span class="n">POW</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span> <span class="o">*</span> <span class="mi">0</span><span class="p">.</span><span class="mi">02</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">as</span> <span class="n">monthly_storage_cost_usd</span><span class="p">,</span>
+    <span class="n">last_modified_time</span>
+  <span class="k">FROM</span> <span class="nv">`project.dataset.INFORMATION_SCHEMA.TABLES`</span>
+  <span class="k">WHERE</span> <span class="n">table_type</span> <span class="o">=</span> <span class="s1">'MATERIALIZED VIEW'</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="n">mv_costs</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">storage_gb</span> <span class="k">DESC</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="7-제약사항과-한계">7. 제약사항과 한계</h2>
+
+<h3 id="71-주요-제약사항">7.1 주요 제약사항</h3>
+
+<h4 id="711-지원되지-않는-기능">7.1.1 지원되지 않는 기능</h4>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ❌ 지원되지 않는 기능들</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">invalid_mv</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="o">*</span><span class="p">,</span>
+  <span class="k">CURRENT_TIMESTAMP</span><span class="p">()</span> <span class="k">as</span> <span class="n">created_at</span><span class="p">,</span>    <span class="c1">-- 비결정적 함수</span>
+  <span class="n">RAND</span><span class="p">()</span> <span class="k">as</span> <span class="n">random_value</span><span class="p">,</span>              <span class="c1">-- 비결정적 함수</span>
+  <span class="n">user_defined_function</span><span class="p">(</span><span class="n">column1</span><span class="p">)</span>       <span class="c1">-- 대부분의 UDF</span>
+<span class="k">FROM</span> <span class="n">source_table</span>
+<span class="k">WINDOW</span> <span class="n">w</span> <span class="k">AS</span> <span class="p">(</span><span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">column1</span><span class="p">)</span>     <span class="c1">-- 윈도우 함수 일부 제한</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">column2</span><span class="p">;</span>                      <span class="c1">-- ORDER BY 절</span>
+
+<span class="c1">-- ✅ 지원되는 올바른 형태</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">valid_mv</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">order_id</span><span class="p">,</span>
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_date</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_amount</span>
+<span class="k">FROM</span> <span class="n">orders</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h4 id="712-데이터-타입-제한">7.1.2 데이터 타입 제한</h4>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ❌ 지원되지 않는 데이터 타입</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">unsupported_types</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">json_column</span><span class="p">,</span>     <span class="c1">-- JSON 타입 제한적 지원</span>
+  <span class="n">array_column</span><span class="p">,</span>    <span class="c1">-- ARRAY 타입 제한적 지원</span>
+  <span class="n">struct_column</span>    <span class="c1">-- STRUCT 타입 제한적 지원</span>
+<span class="k">FROM</span> <span class="n">source_table</span><span class="p">;</span>
+
+<span class="c1">-- ✅ 안정적으로 지원되는 데이터 타입</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">supported_types</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">id</span><span class="p">,</span>              <span class="c1">-- INT64</span>
+  <span class="n">name</span><span class="p">,</span>            <span class="c1">-- STRING</span>
+  <span class="n">amount</span><span class="p">,</span>          <span class="c1">-- FLOAT64</span>
+  <span class="n">order_date</span><span class="p">,</span>      <span class="c1">-- DATE</span>
+  <span class="n">created_at</span>       <span class="c1">-- TIMESTAMP</span>
+<span class="k">FROM</span> <span class="n">source_table</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="72-성능-제한사항">7.2 성능 제한사항</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 복잡한 조인의 성능 한계</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">complex_joins</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">o</span><span class="p">.</span><span class="n">order_id</span><span class="p">,</span>
+  <span class="k">c</span><span class="p">.</span><span class="n">customer_name</span><span class="p">,</span>
+  <span class="n">p</span><span class="p">.</span><span class="n">product_name</span><span class="p">,</span>
+  <span class="n">s</span><span class="p">.</span><span class="n">store_name</span>
+<span class="k">FROM</span> <span class="n">orders</span> <span class="n">o</span>
+<span class="k">JOIN</span> <span class="n">customers</span> <span class="k">c</span> <span class="k">ON</span> <span class="n">o</span><span class="p">.</span><span class="n">customer_id</span> <span class="o">=</span> <span class="k">c</span><span class="p">.</span><span class="n">customer_id</span>
+<span class="k">JOIN</span> <span class="n">products</span> <span class="n">p</span> <span class="k">ON</span> <span class="n">o</span><span class="p">.</span><span class="n">product_id</span> <span class="o">=</span> <span class="n">p</span><span class="p">.</span><span class="n">product_id</span>
+<span class="k">JOIN</span> <span class="n">stores</span> <span class="n">s</span> <span class="k">ON</span> <span class="n">o</span><span class="p">.</span><span class="n">store_id</span> <span class="o">=</span> <span class="n">s</span><span class="p">.</span><span class="n">store_id</span>  <span class="c1">-- 다중 조인 시 성능 저하 가능</span>
+<span class="k">WHERE</span> <span class="n">o</span><span class="p">.</span><span class="n">order_date</span> <span class="o">&gt;=</span> <span class="s1">'2024-01-01'</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="8-실제-사용-사례">8. 실제 사용 사례</h2>
+
+<h3 id="81-전자상거래-대시보드">8.1 전자상거래 대시보드</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 실시간 대시보드용 머터리얼라이즈드 뷰</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">ecommerce</span><span class="p">.</span><span class="n">dashboard_metrics</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="nb">DATE</span><span class="p">(</span><span class="nb">date</span><span class="p">)</span>
+<span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">product_category</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="nb">date</span><span class="p">,</span>
+  <span class="n">product_category</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">orders</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">revenue</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">customer_id</span><span class="p">)</span> <span class="k">as</span> <span class="n">unique_customers</span><span class="p">,</span>
+  <span class="k">AVG</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_order_value</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">quantity</span><span class="p">)</span> <span class="k">as</span> <span class="n">items_sold</span>
+<span class="k">FROM</span> <span class="n">orders</span> <span class="n">o</span>
+<span class="k">JOIN</span> <span class="n">products</span> <span class="n">p</span> <span class="k">ON</span> <span class="n">o</span><span class="p">.</span><span class="n">product_id</span> <span class="o">=</span> <span class="n">p</span><span class="p">.</span><span class="n">product_id</span>
+<span class="k">WHERE</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">365</span> <span class="k">DAY</span><span class="p">)</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">;</span>
+
+<span class="c1">-- 대시보드 쿼리 (빠른 응답)</span>
+<span class="k">SELECT</span> 
+  <span class="n">product_category</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">revenue</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_revenue</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">orders</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_orders</span><span class="p">,</span>
+  <span class="k">AVG</span><span class="p">(</span><span class="n">avg_order_value</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_order_value</span>
+<span class="k">FROM</span> <span class="n">ecommerce</span><span class="p">.</span><span class="n">dashboard_metrics</span>
+<span class="k">WHERE</span> <span class="nb">date</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">30</span> <span class="k">DAY</span><span class="p">)</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">total_revenue</span> <span class="k">DESC</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="82-사용자-분석">8.2 사용자 분석</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 사용자 세그멘테이션 및 분석</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">analytics</span><span class="p">.</span><span class="n">user_segments</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">analysis_date</span><span class="p">)</span>
+<span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">user_segment</span>
+<span class="k">AS</span>
+<span class="k">WITH</span> <span class="n">user_behavior</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">user_id</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">session_count</span><span class="p">,</span>
+    <span class="k">SUM</span><span class="p">(</span><span class="n">session_duration</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_duration</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">session_start</span><span class="p">))</span> <span class="k">as</span> <span class="n">active_days</span><span class="p">,</span>
+    <span class="k">AVG</span><span class="p">(</span><span class="n">page_views</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_page_views</span>
+  <span class="k">FROM</span> <span class="n">sessions</span>
+  <span class="k">WHERE</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">session_start</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">90</span> <span class="k">DAY</span><span class="p">)</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span>
+<span class="p">),</span>
+<span class="n">user_segments</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">user_id</span><span class="p">,</span>
+    <span class="k">CASE</span> 
+      <span class="k">WHEN</span> <span class="n">session_count</span> <span class="o">&gt;=</span> <span class="mi">20</span> <span class="k">AND</span> <span class="n">total_duration</span> <span class="o">&gt;=</span> <span class="mi">3600</span> <span class="k">THEN</span> <span class="s1">'High Value'</span>
+      <span class="k">WHEN</span> <span class="n">session_count</span> <span class="o">&gt;=</span> <span class="mi">10</span> <span class="k">AND</span> <span class="n">total_duration</span> <span class="o">&gt;=</span> <span class="mi">1800</span> <span class="k">THEN</span> <span class="s1">'Medium Value'</span>
+      <span class="k">WHEN</span> <span class="n">session_count</span> <span class="o">&gt;=</span> <span class="mi">5</span> <span class="k">THEN</span> <span class="s1">'Low Value'</span>
+      <span class="k">ELSE</span> <span class="s1">'New User'</span>
+    <span class="k">END</span> <span class="k">as</span> <span class="n">user_segment</span><span class="p">,</span>
+    <span class="n">session_count</span><span class="p">,</span>
+    <span class="n">total_duration</span><span class="p">,</span>
+    <span class="n">active_days</span><span class="p">,</span>
+    <span class="n">avg_page_views</span>
+  <span class="k">FROM</span> <span class="n">user_behavior</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="k">CURRENT_DATE</span><span class="p">()</span> <span class="k">as</span> <span class="n">analysis_date</span><span class="p">,</span>
+  <span class="n">user_segment</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">user_count</span><span class="p">,</span>
+  <span class="k">AVG</span><span class="p">(</span><span class="n">session_count</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_sessions</span><span class="p">,</span>
+  <span class="k">AVG</span><span class="p">(</span><span class="n">total_duration</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_duration</span><span class="p">,</span>
+  <span class="k">AVG</span><span class="p">(</span><span class="n">active_days</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_active_days</span>
+<span class="k">FROM</span> <span class="n">user_segments</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="83-iot-센서-데이터-집계">8.3 IoT 센서 데이터 집계</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- IoT 센서 데이터 실시간 모니터링</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">iot</span><span class="p">.</span><span class="n">sensor_hourly_summary</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">hour</span><span class="p">)</span>
+<span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">sensor_type</span><span class="p">,</span> <span class="k">location</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">DATETIME_TRUNC</span><span class="p">(</span><span class="n">reading_timestamp</span><span class="p">,</span> <span class="n">HOUR</span><span class="p">)</span> <span class="k">as</span> <span class="n">hour</span><span class="p">,</span>
+  <span class="n">sensor_id</span><span class="p">,</span>
+  <span class="n">sensor_type</span><span class="p">,</span>
+  <span class="k">location</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">reading_count</span><span class="p">,</span>
+  <span class="k">AVG</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_value</span><span class="p">,</span>
+  <span class="k">MIN</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">as</span> <span class="n">min_value</span><span class="p">,</span>
+  <span class="k">MAX</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">as</span> <span class="n">max_value</span><span class="p">,</span>
+  <span class="n">STDDEV</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">as</span> <span class="n">stddev_value</span>
+<span class="k">FROM</span> <span class="n">iot</span><span class="p">.</span><span class="n">sensor_readings</span>
+<span class="k">WHERE</span> <span class="n">reading_timestamp</span> <span class="o">&gt;=</span> <span class="n">DATETIME_SUB</span><span class="p">(</span><span class="n">CURRENT_DATETIME</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">30</span> <span class="k">DAY</span><span class="p">)</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">;</span>
+
+<span class="c1">-- 이상 감지 쿼리</span>
+<span class="k">SELECT</span> 
+  <span class="n">sensor_id</span><span class="p">,</span>
+  <span class="k">location</span><span class="p">,</span>
+  <span class="n">hour</span><span class="p">,</span>
+  <span class="n">avg_value</span><span class="p">,</span>
+  <span class="k">CASE</span> 
+    <span class="k">WHEN</span> <span class="n">avg_value</span> <span class="o">&gt;</span> <span class="p">(</span><span class="k">SELECT</span> <span class="k">AVG</span><span class="p">(</span><span class="n">avg_value</span><span class="p">)</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">STDDEV</span><span class="p">(</span><span class="n">avg_value</span><span class="p">)</span> 
+                      <span class="k">FROM</span> <span class="n">iot</span><span class="p">.</span><span class="n">sensor_hourly_summary</span> 
+                      <span class="k">WHERE</span> <span class="n">sensor_type</span> <span class="o">=</span> <span class="n">s</span><span class="p">.</span><span class="n">sensor_type</span><span class="p">)</span> <span class="k">THEN</span> <span class="s1">'HIGH_ALERT'</span>
+    <span class="k">WHEN</span> <span class="n">avg_value</span> <span class="o">&lt;</span> <span class="p">(</span><span class="k">SELECT</span> <span class="k">AVG</span><span class="p">(</span><span class="n">avg_value</span><span class="p">)</span> <span class="o">-</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">STDDEV</span><span class="p">(</span><span class="n">avg_value</span><span class="p">)</span> 
+                      <span class="k">FROM</span> <span class="n">iot</span><span class="p">.</span><span class="n">sensor_hourly_summary</span> 
+                      <span class="k">WHERE</span> <span class="n">sensor_type</span> <span class="o">=</span> <span class="n">s</span><span class="p">.</span><span class="n">sensor_type</span><span class="p">)</span> <span class="k">THEN</span> <span class="s1">'LOW_ALERT'</span>
+    <span class="k">ELSE</span> <span class="s1">'NORMAL'</span>
+  <span class="k">END</span> <span class="k">as</span> <span class="n">alert_status</span>
+<span class="k">FROM</span> <span class="n">iot</span><span class="p">.</span><span class="n">sensor_hourly_summary</span> <span class="n">s</span>
+<span class="k">WHERE</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">hour</span><span class="p">)</span> <span class="o">=</span> <span class="k">CURRENT_DATE</span><span class="p">()</span>
+  <span class="k">AND</span> <span class="n">alert_status</span> <span class="o">!=</span> <span class="s1">'NORMAL'</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">hour</span> <span class="k">DESC</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="9-모범-사례와-주의점">9. 모범 사례와 주의점</h2>
+
+<h3 id="91-설계-모범-사례">9.1 설계 모범 사례</h3>
+
+<h4 id="911-효율적인-집계-설계">9.1.1 효율적인 집계 설계</h4>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ✅ 좋은 예: 계층적 집계</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">sales</span><span class="p">.</span><span class="n">monthly_summary</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="k">EXTRACT</span><span class="p">(</span><span class="nb">YEAR</span> <span class="k">FROM</span> <span class="n">order_date</span><span class="p">)</span> <span class="k">as</span> <span class="nb">year</span><span class="p">,</span>
+  <span class="k">EXTRACT</span><span class="p">(</span><span class="k">MONTH</span> <span class="k">FROM</span> <span class="n">order_date</span><span class="p">)</span> <span class="k">as</span> <span class="k">month</span><span class="p">,</span>
+  <span class="n">product_category</span><span class="p">,</span>
+  <span class="n">customer_segment</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_count</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_sales</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">customer_id</span><span class="p">)</span> <span class="k">as</span> <span class="n">unique_customers</span>
+<span class="k">FROM</span> <span class="n">orders</span> <span class="n">o</span>
+<span class="k">JOIN</span> <span class="n">customers</span> <span class="k">c</span> <span class="k">ON</span> <span class="n">o</span><span class="p">.</span><span class="n">customer_id</span> <span class="o">=</span> <span class="k">c</span><span class="p">.</span><span class="n">customer_id</span>
+<span class="k">JOIN</span> <span class="n">products</span> <span class="n">p</span> <span class="k">ON</span> <span class="n">o</span><span class="p">.</span><span class="n">product_id</span> <span class="o">=</span> <span class="n">p</span><span class="p">.</span><span class="n">product_id</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">;</span>
+
+<span class="c1">-- 세부 분석은 월별 요약에서 추가 집계</span>
+<span class="k">SELECT</span> 
+  <span class="nb">year</span><span class="p">,</span>
+  <span class="n">product_category</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">total_sales</span><span class="p">)</span> <span class="k">as</span> <span class="n">yearly_sales</span><span class="p">,</span>
+  <span class="k">AVG</span><span class="p">(</span><span class="n">order_count</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_monthly_orders</span>
+<span class="k">FROM</span> <span class="n">sales</span><span class="p">.</span><span class="n">monthly_summary</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h4 id="912-파티션-전략">9.1.2 파티션 전략</h4>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ✅ 올바른 파티션 설계</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">analytics</span><span class="p">.</span><span class="n">user_activity</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">activity_date</span><span class="p">)</span>  <span class="c1">-- 쿼리 패턴에 맞는 파티션</span>
+<span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">user_segment</span><span class="p">,</span> <span class="n">region</span>   <span class="c1">-- 자주 필터링되는 컬럼으로 클러스터링</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">activity_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">activity_date</span><span class="p">,</span>
+  <span class="n">user_id</span><span class="p">,</span>
+  <span class="n">user_segment</span><span class="p">,</span>
+  <span class="n">region</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">activity_count</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">session_duration</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_duration</span>
+<span class="k">FROM</span> <span class="n">user_activities</span>
+<span class="k">WHERE</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">activity_timestamp</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">365</span> <span class="k">DAY</span><span class="p">)</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="92-성능-최적화">9.2 성능 최적화</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 머터리얼라이즈드 뷰 체인 구성</span>
+<span class="c1">-- 1단계: 기본 집계</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">base</span><span class="p">.</span><span class="n">daily_metrics</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="nb">DATE</span><span class="p">(</span><span class="nb">timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="nb">date</span><span class="p">,</span>
+  <span class="n">user_id</span><span class="p">,</span>
+  <span class="n">product_id</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">daily_amount</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">daily_count</span>
+<span class="k">FROM</span> <span class="n">transactions</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">;</span>
+
+<span class="c1">-- 2단계: 상위 집계 (1단계 뷰 활용)</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">analytics</span><span class="p">.</span><span class="n">weekly_summary</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">DATE_TRUNC</span><span class="p">(</span><span class="nb">date</span><span class="p">,</span> <span class="n">WEEK</span><span class="p">)</span> <span class="k">as</span> <span class="n">week</span><span class="p">,</span>
+  <span class="n">product_id</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">daily_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">weekly_amount</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">daily_count</span><span class="p">)</span> <span class="k">as</span> <span class="n">weekly_count</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">user_id</span><span class="p">)</span> <span class="k">as</span> <span class="n">unique_users</span>
+<span class="k">FROM</span> <span class="n">base</span><span class="p">.</span><span class="n">daily_metrics</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="93-주의사항과-문제-해결">9.3 주의사항과 문제 해결</h3>
+
+<h4 id="931-일반적인-오류와-해결책">9.3.1 일반적인 오류와 해결책</h4>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ❌ 문제: 새로고침 실패</span>
+<span class="c1">-- 원인: 기본 테이블의 스키마 변경</span>
+<span class="c1">-- 해결: 머터리얼라이즈드 뷰 재생성</span>
+
+<span class="c1">-- 스키마 변경 감지 및 대응</span>
+<span class="k">SELECT</span> 
+  <span class="n">materialized_view_name</span><span class="p">,</span>
+  <span class="n">last_refresh_time</span><span class="p">,</span>
+  <span class="n">refresh_error_message</span>
+<span class="k">FROM</span> <span class="n">dataset</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">MATERIALIZED_VIEWS</span>
+<span class="k">WHERE</span> <span class="n">refresh_error_message</span> <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span><span class="p">;</span>
+
+<span class="c1">-- 머터리얼라이즈드 뷰 재생성</span>
+<span class="k">DROP</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">IF</span> <span class="k">EXISTS</span> <span class="n">problem_view</span><span class="p">;</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">problem_view</span> <span class="k">AS</span>
+<span class="c1">-- 새로운 스키마에 맞는 쿼리</span>
+<span class="k">SELECT</span> <span class="p">...;</span>
+</code></pre></div></div>
+
+<h4 id="932-모니터링-및-알림">9.3.2 모니터링 및 알림</h4>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 머터리얼라이즈드 뷰 상태 모니터링</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">monitoring</span><span class="p">.</span><span class="n">mv_health_check</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="k">CURRENT_TIMESTAMP</span><span class="p">()</span> <span class="k">as</span> <span class="n">check_time</span><span class="p">,</span>
+  <span class="n">materialized_view_name</span><span class="p">,</span>
+  <span class="n">last_refresh_time</span><span class="p">,</span>
+  <span class="n">TIMESTAMP_DIFF</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">last_refresh_time</span><span class="p">,</span> <span class="n">HOUR</span><span class="p">)</span> <span class="k">as</span> <span class="n">hours_since_refresh</span><span class="p">,</span>
+  <span class="k">CASE</span> 
+    <span class="k">WHEN</span> <span class="n">TIMESTAMP_DIFF</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">last_refresh_time</span><span class="p">,</span> <span class="n">HOUR</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">24</span> <span class="k">THEN</span> <span class="s1">'STALE'</span>
+    <span class="k">WHEN</span> <span class="n">refresh_error_message</span> <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="s1">'ERROR'</span>
+    <span class="k">ELSE</span> <span class="s1">'HEALTHY'</span>
+  <span class="k">END</span> <span class="k">as</span> <span class="n">status</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.INFORMATION_SCHEMA.MATERIALIZED_VIEWS`</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="94-마이그레이션-가이드">9.4 마이그레이션 가이드</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 기존 뷰를 머터리얼라이즈드 뷰로 전환</span>
+<span class="c1">-- 1단계: 기존 뷰 백업</span>
+<span class="k">CREATE</span> <span class="k">VIEW</span> <span class="n">sales_summary_backup</span> <span class="k">AS</span>
+<span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">sales_summary</span><span class="p">;</span>
+
+<span class="c1">-- 2단계: 기존 뷰 제거</span>
+<span class="k">DROP</span> <span class="k">VIEW</span> <span class="n">sales_summary</span><span class="p">;</span>
+
+<span class="c1">-- 3단계: 머터리얼라이즈드 뷰 생성</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">sales_summary</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">order_date</span><span class="p">)</span>
+<span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">product_category</span>
+<span class="k">AS</span>
+<span class="c1">-- 기존 뷰와 동일한 쿼리 로직</span>
+<span class="k">SELECT</span> 
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_date</span><span class="p">,</span>
+  <span class="n">product_category</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_count</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_sales</span>
+<span class="k">FROM</span> <span class="n">orders</span> <span class="n">o</span>
+<span class="k">JOIN</span> <span class="n">products</span> <span class="n">p</span> <span class="k">ON</span> <span class="n">o</span><span class="p">.</span><span class="n">product_id</span> <span class="o">=</span> <span class="n">p</span><span class="p">.</span><span class="n">product_id</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">;</span>
+
+<span class="c1">-- 4단계: 결과 검증</span>
+<span class="k">SELECT</span> 
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">mv_count</span> 
+<span class="k">FROM</span> <span class="n">sales_summary</span><span class="p">;</span>
+
+<span class="k">SELECT</span> 
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">backup_count</span> 
+<span class="k">FROM</span> <span class="n">sales_summary_backup</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="결론">결론</h2>
+
+<p>머터리얼라이즈드 뷰는 BigQuery에서 <strong>복잡한 집계 쿼리의 성능을 대폭 향상</strong>시킬 수 있는 강력한 도구입니다.</p>
+
+<h3 id="핵심-포인트">핵심 포인트</h3>
+<ul>
+  <li>✅ <strong>복잡한 집계와 조인</strong>이 필요한 경우 적극 활용</li>
+  <li>✅ <strong>파티션과 클러스터링</strong>을 통한 추가 최적화</li>
+  <li>✅ <strong>비용과 성능의 균형</strong> 고려한 설계</li>
+  <li>✅ <strong>정기적인 모니터링</strong>과 유지보수</li>
+</ul>
+
+<p>머터리얼라이즈드 뷰를 올바르게 활용하면 <strong>쿼리 성능 향상과 비용 최적화</strong>를 동시에 달성할 수 있습니다.</p>
+
+
+  
+</section>
+
+
+  <div class="chapter-pager">
+
+    
+      
+      <a
+        href="/bigquery-workbook/chapters/010-core/055-materialized-view-history.html"
+        class="chapter-next "
+        aria-label="Next page: Materialized View 히스토리"
+        data-level="1.1"
+        data-path="/bigquery-workbook/chapters/010-core/055-materialized-view-history.html">
+        <div class="pager-arrow">
+          <i class="fa fa-arrow-right"></i>
+        </div>
+        <div class="pager-labels">
+          <div class="part">
+            Next:
+            
+              
+                Core
+                 &#8250;
+              
+              Chapter 7.
+            
+          </div>
+          <div class="chapter-label">
+            Materialized View 히스토리
+          </div>
+        </div>
+      </a>
+    
+
+    
+      
+      <a
+        href="/bigquery-workbook/chapters/010-core/040-view.html"
+        class="chapter-prev "
+        aria-label="Previous page: 빅쿼리 뷰"
+        data-level="1.1"
+        data-path="/bigquery-workbook/chapters/010-core/040-view.html">
+        <div class="pager-arrow">
+          <i class="fa fa-arrow-left"></i>
+        </div>
+        <div class="pager-labels">
+          <div class="part">
+            Previous:
+            
+              
+                Core
+                &#8250;
+              
+              Chapter 5.
+            
+          </div>
+          <div class="chapter-label">
+            빅쿼리 뷰
+          </div>
+        </div>
+      </a>
+    
+
+    <div style="clear: both;"></div>
+  </div>
+  <!-- .chapter-pager -->
+
+
+
+              
+
+            </div>
+            <!-- .page-inner -->
+          </div>
+          <!-- .page-wrapper -->
+        </div>
+        <!-- .body-inner -->
+        <div class="page-footer">
+          <div class="google-colors">
+  <span class="blue"></span>
+  <span class="red"></span>
+  <span class="yellow"></span>
+  <span class="green"></span>
+</div>
+
+
+          <div class="bottom-nav">
+            <a href="/bigquery-workbook/index.html" class="book-title">BigQuery Workbook</a>
+            <span class="copyright">&copy; 2026 Seonghak Hong</span>
+          </div>
+
+          
+            <div class="copyright">
+              
+              
+              
+              &copy;
+              
+                
+                -
+              2026
+              Seonghak Hong
+              
+            </div>
+          
+
+        </div>
+        <!-- .chapter-footer -->
+
+      </div>
+      <!-- .book-body -->
+    </div>
+    <!-- .book --><!--
+<script src="/bigquery-workbook/assets/chapterbook/require.js"></script>
+<script src="/bigquery-workbook/assets/chapterbook/jquery-3.6.0.min.js"></script>
+-->
+
+<script src="/bigquery-workbook/assets/gitbook/gitbook.js"></script>
+<script src="/bigquery-workbook/assets/gitbook/theme.js"></script>
+
+<script src="/bigquery-workbook/assets/chapterbook/chapterbook.js"></script>
+
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+
+<!--
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-sharing/buttons.js"></script>
+-->
+
+<!-- <script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+<script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search.js"></script> -->
+
+<!-- // JG
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/jquery.mark.min.js"></script>
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/search.js"></script>
+-->
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.js"></script>
+
+<!--
+<script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+-->
+
+
+<script>
+      // var gitbook = gitbook || [];
+      gitbook.push(function() {
+        gitbook.page.hasChanged({
+  "page": {
+    "title": "Introduction",
+    "level": "1.1",
+    "depth": 1,
+    "dir": "ltr"
+  },
+
+  "config": {
+   "plugins": ["fontsettings"],
+    "styles": {
+      "ebook": "styles/ebook.css",
+      "epub": "styles/epub.css",
+      "mobi": "styles/mobi.css",
+      "pdf": "styles/pdf.css",
+      "print": "styles/print.css",
+      "website": "styles/website.css"
+    },
+    "pluginsConfig": {
+      "fontsettings": {
+        "family": "sans",
+        "size": 0,
+        "theme": "white"
+      },
+      "theme-default": {
+        "showLevel": false,
+        "styles": {
+          "ebook": "styles/ebook.css",
+          "epub": "styles/epub.css",
+          "mobi": "styles/mobi.css",
+          "pdf": "styles/pdf.css",
+          "print": "styles/print.css",
+          "website": "styles/website.css"
+        }
+      }
+    },
+    "theme": "default",
+    "author": "",
+    "pdf": {
+      "pageNumbers": true,
+      "fontSize": 12,
+      "fontFamily": "Arial",
+      "paperSize": "a4",
+      "chapterMark": "pagebreak",
+      "pageBreaksBefore": "/",
+      "margin": {
+        "right": 62,
+        "left": 62,
+        "top": 56,
+        "bottom": 56
+      }
+    },
+    "structure": {
+      "langs": "LANGS.md",
+      "readme": "README.md",
+    },
+    "variables": {},
+    "title": "BigQuery Workbook",
+    "language": "en",
+    "gitbook": "*"
+  },
+  "file": {
+    "path": "_chapters/010-core/050-materialized-view.md",
+    "mtime": "2026-01-21 20:14:15 +0900",
+    "type": "markdown"
+  },
+  "gitbook": {
+    "version": "",
+    "time": "2026-01-21 20:14:15 +0900"
+  },
+  "basePath": "/bigquery-workbook",
+  "book": {
+    "language": ""
+  }
+}
+);
+      });
+    </script>
+  </body>
+</html>

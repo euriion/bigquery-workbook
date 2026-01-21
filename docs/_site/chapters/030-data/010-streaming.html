@@ -1,0 +1,4500 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    
+<!-- 웹폰트 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google Sans (영문용) + Noto Sans KR (한글용) + Noto Serif (Serif 영문용) - Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<!-- 리디바탕 (Serif용) - 눈누 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/RIDIBatang/RIDIBatang.css" type="text/css"/>
+<!-- Cascadia Code (코드용) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@4.2.1/index.css" type="text/css"/>
+
+
+<meta charset="UTF-8">
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"><title>빅쿼리 스트리밍 · BigQuery Workbook</title><meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="description" content="BigQuery 기능에 대한 종합 문서 및 실습 예제">
+
+<meta name="generator" content="Jekyll (using jekyll-chapterbook theme)"><meta name="author" content="Seonghak Hong"><link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/style.css">
+<link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-fontsettings/website.css"><!--
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/search.css">
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.css">
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/rouge/colorful.css">
+  --><link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/custom.css">
+<link rel="stylesheet" href="/bigquery-workbook/assets/chapterbook/chapterbook.css">
+
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<!--
+<link
+  rel="apple-touch-icon-precomposed"
+  sizes="152x152"
+  href="/bigquery-workbook/assets/gitbook/images/apple-touch-icon-precomposed-152.png">
+-->
+
+
+
+
+
+
+<script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']]
+    },
+    svg: {
+      fontCache: 'global'
+    }
+  };
+</script>
+
+    
+      
+        <link rel="prev" href="/bigquery-workbook/chapters/030-data/000-index.html" />
+      
+
+      
+        <link rel="next" href="/bigquery-workbook/chapters/030-data/020-external-table.html" />
+      
+    
+
+  </head>
+  <body>
+    <div class="book">
+      
+  <div class="book-summary">
+    <nav role="navigation">
+      <div class="google-colors">
+        <span class="blue"></span>
+        <span class="red"></span>
+        <span class="yellow"></span>
+        <span class="green"></span>
+      </div>
+      <ul class="summary chapter-summary">
+
+        
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="/bigquery-workbook/index.html" class="">Home</a>
+            </li>
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="https://github.com/mz-seonghak/bigquery-workbook" class="">GitHub</a>
+            </li>
+          
+          <li class="divider"></li>
+        
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/contents.html">
+              
+              목차
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/010-core/000-index.html">
+              
+              Part 1: Core
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/010-slot.html">
+              
+                1.
+              
+              빅쿼리 슬롯
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/020-partition.html">
+              
+                2.
+              
+              빅쿼리 파티션
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/025-partition-timezone.html">
+              
+                3.
+              
+              빅쿼리 파티션 타임존
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/030-cluster.html">
+              
+                4.
+              
+              빅쿼리 클러스터
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/040-view.html">
+              
+                5.
+              
+              빅쿼리 뷰
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/050-materialized-view.html">
+              
+                6.
+              
+              빅쿼리 Materialized View
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/055-materialized-view-history.html">
+              
+                7.
+              
+              Materialized View 히스토리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/020-performance/000-index.html">
+              
+              Part 2: Performance
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/010-advanced-optimization.html">
+              
+                8.
+              
+              성능 최적화 고급
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/020-scan-cost-optimization.html">
+              
+                9.
+              
+              스캔 비용 최적화
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/030-scan-cost-caution.html">
+              
+                10.
+              
+              스캔 비용 주의사항
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/030-data/000-index.html">
+              
+              Part 3: Data
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter active">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/010-streaming.html">
+              
+                11.
+              
+              빅쿼리 스트리밍
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+              
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/020-external-table.html">
+              
+                12.
+              
+              빅쿼리 익스터널 테이블
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/030-json.html">
+              
+                13.
+              
+              빅쿼리 JSON 처리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/040-array-struct.html">
+              
+                14.
+              
+              빅쿼리 배열과 구조체
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/040-sql/000-index.html">
+              
+              Part 4: Sql
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/010-cte.html">
+              
+                15.
+              
+              빅쿼리 CTE
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/020-window-function.html">
+              
+                16.
+              
+              빅쿼리 윈도우 함수
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/030-geospatial.html">
+              
+                17.
+              
+              빅쿼리 지리공간 함수
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/040-ctas.html">
+              
+                18.
+              
+              빅쿼리 CTAS
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/050-ml/000-index.html">
+              
+              Part 5: Ml
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/050-ml/010-bigquery-ml.html">
+              
+                19.
+              
+              빅쿼리 ML
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/060-governance/000-index.html">
+              
+              Part 6: Governance
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/060-governance/010-data-governance.html">
+              
+                20.
+              
+              데이터 거버넌스
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/060-governance/020-security.html">
+              
+                21.
+              
+              보안 관리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/070-operations/000-index.html">
+              
+              Part 7: Operations
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/010-slot-pricing.html">
+              
+                22.
+              
+              슬롯 요금제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/020-slot-autoscaling.html">
+              
+                23.
+              
+              슬롯 자동 스케일링
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/030-monitoring.html">
+              
+                24.
+              
+              빅쿼리 모니터링
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/040-scheduled-query.html">
+              
+                25.
+              
+              스케줄된 쿼리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/080-workflow/000-index.html">
+              
+              Part 8: Workflow
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/010-dataform.html">
+              
+                26.
+              
+              빅쿼리 데이터폼
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/020-dataform-ui.html">
+              
+                27.
+              
+              데이터폼 UI
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/030-api.html">
+              
+                28.
+              
+              API 활용
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/090-migration/000-index.html">
+              
+              Part 9: Migration
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/010-oracle-procedure.html">
+              
+                29.
+              
+              Oracle 스토어드 프로시저 이관
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/020-oracle-function.html">
+              
+                30.
+              
+              Oracle Function 이관
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/030-duckdb.html">
+              
+                31.
+              
+              DuckDB 연동
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/100-examples/000-index.html">
+              
+              Part 10: Examples
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/100-examples/010-slot-examples.html">
+              
+                32.
+              
+              슬롯 관리 예제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/100-examples/020-partition-examples.html">
+              
+                33.
+              
+              파티션 활용 예제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+        
+          <li class="divider"></li>
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="https://cloud.google.com/bigquery/docs" class="">BigQuery 공식 문서</a>
+            </li>
+          
+        
+
+      </ul>
+    </nav>
+  </div>
+  
+
+      <div class="book-body">
+        <div class="book-header" role="navigation">
+          
+            <a
+              href="https://github.com/mz-seonghak/bigquery-workbook/edit/main/docs/_chapters/030-data/010-streaming.md"
+              target="_blank"
+              title="Edit on GitHub"
+              class="github-edit-link">
+              <i class="fa fa-github"></i>
+            </a>
+          
+          <h1>
+            <a href="/bigquery-workbook/index.html">BigQuery Workbook</a>
+          </h1>
+        </div>
+        <!-- .book-header -->
+
+        <div class="body-inner">
+          <div
+            class="page-wrapper"
+            tabindex="-1"
+            role="main">
+            <div class="page-inner ">
+
+              
+
+              
+
+
+
+
+  <nav aria-label="Breadcrumb" class="breadcrumb markdown-section">
+    <ul>
+      
+        
+          <li>
+              
+              <a href="/bigquery-workbook/contents.html">
+            
+              
+              Book
+            
+              </a>
+            
+          </li>
+      
+
+      
+        
+        <li >
+          
+            <a href="/bigquery-workbook/contents.html">
+          
+            Contents
+          
+            </a>
+          
+        </li>
+      
+
+      
+
+      
+        
+
+          
+            
+              <li class="breadcrumb-part">
+                
+                  <a href="/bigquery-workbook/chapters/030-data/000-index.html">
+                
+                Part 3: Data
+                
+                  </a>
+                
+              </li>
+            
+          
+
+          
+            <li class="no-arrow">
+              Chapter 11.
+            </li>
+          
+
+        
+      
+    </ul>
+  </nav>
+
+  
+    <h1
+      id="streaming"
+      data-level="1.1"
+      class="heading-chapter-title no_toc">빅쿼리 스트리밍</h1>
+  
+
+
+<section class="normal markdown-section">
+
+  
+    <div class="chapter-abstract color-callout-dark">
+      실시간 데이터 수집
+    </div>
+  
+
+  
+
+  <p>BigQuery에서 실시간 데이터 스트리밍 처리 방법을 다루는 종합 가이드입니다.</p>
+
+<hr />
+
+<h2 id="목차">목차</h2>
+<ol>
+  <li><a href="#1-bigquery-스트리밍-개요">BigQuery 스트리밍 개요</a></li>
+  <li><a href="#2-스트리밍-인서트">스트리밍 인서트</a></li>
+  <li><a href="#3-dataflow와-연동">Dataflow와 연동</a></li>
+  <li><a href="#4-pubsub-통합">Pub/Sub 통합</a></li>
+  <li><a href="#5-실시간-분석">실시간 분석</a></li>
+  <li><a href="#6-성능-최적화">성능 최적화</a></li>
+  <li><a href="#7-실제-활용-사례">실제 활용 사례</a></li>
+</ol>
+
+<hr />
+
+<h2 id="1-bigquery-스트리밍-개요">1. BigQuery 스트리밍 개요</h2>
+
+<h3 id="11-스트리밍이란">1.1 스트리밍이란?</h3>
+
+<p><strong>BigQuery 스트리밍</strong>은 데이터를 실시간으로 BigQuery에 삽입하여 즉시 분석 가능하게 하는 기능입니다.</p>
+
+<h3 id="12-주요-특징">1.2 주요 특징</h3>
+
+<ul>
+  <li><strong>실시간 삽입</strong>: 초 단위 지연시간</li>
+  <li><strong>자동 스키마 감지</strong>: 새로운 필드 자동 추가</li>
+  <li><strong>높은 처리량</strong>: 초당 수백만 레코드 처리</li>
+  <li><strong>중복 제거</strong>: insertId를 통한 중복 방지</li>
+</ul>
+
+<hr />
+
+<h2 id="2-스트리밍-인서트">2. 스트리밍 인서트</h2>
+
+<h3 id="21-기본-스트리밍-인서트">2.1 기본 스트리밍 인서트</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">google.cloud</span> <span class="kn">import</span> <span class="n">bigquery</span>
+
+<span class="c1"># 클라이언트 초기화
+</span><span class="n">client</span> <span class="o">=</span> <span class="n">bigquery</span><span class="p">.</span><span class="nc">Client</span><span class="p">()</span>
+<span class="n">table_id</span> <span class="o">=</span> <span class="sh">"</span><span class="s">project.dataset.streaming_table</span><span class="sh">"</span>
+
+<span class="c1"># 스트리밍 데이터
+</span><span class="n">rows_to_insert</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span>
+        <span class="sh">"</span><span class="s">user_id</span><span class="sh">"</span><span class="p">:</span> <span class="sh">"</span><span class="s">12345</span><span class="sh">"</span><span class="p">,</span>
+        <span class="sh">"</span><span class="s">event_type</span><span class="sh">"</span><span class="p">:</span> <span class="sh">"</span><span class="s">page_view</span><span class="sh">"</span><span class="p">,</span>
+        <span class="sh">"</span><span class="s">timestamp</span><span class="sh">"</span><span class="p">:</span> <span class="sh">"</span><span class="s">2024-01-01 10:00:00</span><span class="sh">"</span><span class="p">,</span>
+        <span class="sh">"</span><span class="s">page_url</span><span class="sh">"</span><span class="p">:</span> <span class="sh">"</span><span class="s">/home</span><span class="sh">"</span><span class="p">,</span>
+        <span class="sh">"</span><span class="s">session_id</span><span class="sh">"</span><span class="p">:</span> <span class="sh">"</span><span class="s">session_123</span><span class="sh">"</span>
+    <span class="p">},</span>
+    <span class="p">{</span>
+        <span class="sh">"</span><span class="s">user_id</span><span class="sh">"</span><span class="p">:</span> <span class="sh">"</span><span class="s">67890</span><span class="sh">"</span><span class="p">,</span>
+        <span class="sh">"</span><span class="s">event_type</span><span class="sh">"</span><span class="p">:</span> <span class="sh">"</span><span class="s">click</span><span class="sh">"</span><span class="p">,</span>
+        <span class="sh">"</span><span class="s">timestamp</span><span class="sh">"</span><span class="p">:</span> <span class="sh">"</span><span class="s">2024-01-01 10:00:01</span><span class="sh">"</span><span class="p">,</span>
+        <span class="sh">"</span><span class="s">button_id</span><span class="sh">"</span><span class="p">:</span> <span class="sh">"</span><span class="s">signup_btn</span><span class="sh">"</span><span class="p">,</span>
+        <span class="sh">"</span><span class="s">session_id</span><span class="sh">"</span><span class="p">:</span> <span class="sh">"</span><span class="s">session_456</span><span class="sh">"</span>
+    <span class="p">}</span>
+<span class="p">]</span>
+
+<span class="c1"># 스트리밍 삽입
+</span><span class="n">errors</span> <span class="o">=</span> <span class="n">client</span><span class="p">.</span><span class="nf">insert_rows_json</span><span class="p">(</span><span class="n">table_id</span><span class="p">,</span> <span class="n">rows_to_insert</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">errors</span><span class="p">:</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Errors occurred: </span><span class="si">{</span><span class="n">errors</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">Data streamed successfully</span><span class="sh">"</span><span class="p">)</span>
+</code></pre></div></div>
+
+<h3 id="22-중복-제거-활용">2.2 중복 제거 활용</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">uuid</span>
+<span class="kn">from</span> <span class="n">datetime</span> <span class="kn">import</span> <span class="n">datetime</span>
+
+<span class="k">def</span> <span class="nf">stream_with_deduplication</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">table_id</span><span class="p">,</span> <span class="n">event_data</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">중복 제거를 위한 insertId 사용</span><span class="sh">"""</span>
+    
+    <span class="c1"># 고유 ID 생성 (타임스탬프 + 해시)
+</span>    <span class="n">insert_id</span> <span class="o">=</span> <span class="nf">str</span><span class="p">(</span><span class="n">uuid</span><span class="p">.</span><span class="nf">uuid4</span><span class="p">())</span>
+    
+    <span class="n">row</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="sh">"</span><span class="s">insertId</span><span class="sh">"</span><span class="p">:</span> <span class="n">insert_id</span><span class="p">,</span>  <span class="c1"># 중복 제거용 ID
+</span>        <span class="sh">"</span><span class="s">json</span><span class="sh">"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="sh">"</span><span class="s">event_id</span><span class="sh">"</span><span class="p">:</span> <span class="n">insert_id</span><span class="p">,</span>
+            <span class="sh">"</span><span class="s">user_id</span><span class="sh">"</span><span class="p">:</span> <span class="n">event_data</span><span class="p">[</span><span class="sh">"</span><span class="s">user_id</span><span class="sh">"</span><span class="p">],</span>
+            <span class="sh">"</span><span class="s">event_type</span><span class="sh">"</span><span class="p">:</span> <span class="n">event_data</span><span class="p">[</span><span class="sh">"</span><span class="s">event_type</span><span class="sh">"</span><span class="p">],</span>
+            <span class="sh">"</span><span class="s">timestamp</span><span class="sh">"</span><span class="p">:</span> <span class="n">datetime</span><span class="p">.</span><span class="nf">utcnow</span><span class="p">().</span><span class="nf">isoformat</span><span class="p">(),</span>
+            <span class="sh">"</span><span class="s">properties</span><span class="sh">"</span><span class="p">:</span> <span class="n">event_data</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="sh">"</span><span class="s">properties</span><span class="sh">"</span><span class="p">,</span> <span class="p">{})</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+    
+    <span class="n">errors</span> <span class="o">=</span> <span class="n">client</span><span class="p">.</span><span class="nf">insert_rows_json</span><span class="p">(</span>
+        <span class="n">table_id</span><span class="p">,</span> 
+        <span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="sh">"</span><span class="s">json</span><span class="sh">"</span><span class="p">]],</span> 
+        <span class="n">row_ids</span><span class="o">=</span><span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="sh">"</span><span class="s">insertId</span><span class="sh">"</span><span class="p">]]</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">errors</span>
+</code></pre></div></div>
+
+<h3 id="23-스키마-자동-적응">2.3 스키마 자동 적응</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">adaptive_streaming</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">table_id</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">스키마 변화에 적응하는 스트리밍</span><span class="sh">"""</span>
+    
+    <span class="c1"># 스키마 자동 감지 활성화
+</span>    <span class="n">job_config</span> <span class="o">=</span> <span class="n">bigquery</span><span class="p">.</span><span class="nc">LoadJobConfig</span><span class="p">(</span>
+        <span class="n">autodetect</span><span class="o">=</span><span class="bp">True</span><span class="p">,</span>
+        <span class="n">schema_update_options</span><span class="o">=</span><span class="p">[</span>
+            <span class="n">bigquery</span><span class="p">.</span><span class="n">SchemaUpdateOption</span><span class="p">.</span><span class="n">ALLOW_FIELD_ADDITION</span>
+        <span class="p">]</span>
+    <span class="p">)</span>
+    
+    <span class="c1"># 데이터 스트리밍
+</span>    <span class="n">errors</span> <span class="o">=</span> <span class="n">client</span><span class="p">.</span><span class="nf">insert_rows_json</span><span class="p">(</span>
+        <span class="n">table_id</span><span class="p">,</span> 
+        <span class="n">data</span><span class="p">,</span> 
+        <span class="n">ignore_unknown_values</span><span class="o">=</span><span class="bp">False</span>  <span class="c1"># 새 필드 허용
+</span>    <span class="p">)</span>
+    
+    <span class="k">return</span> <span class="n">errors</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="3-dataflow와-연동">3. Dataflow와 연동</h2>
+
+<h3 id="31-apache-beam-파이프라인">3.1 Apache Beam 파이프라인</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">apache_beam</span> <span class="k">as</span> <span class="n">beam</span>
+<span class="kn">from</span> <span class="n">apache_beam.options.pipeline_options</span> <span class="kn">import</span> <span class="n">PipelineOptions</span>
+
+<span class="k">def</span> <span class="nf">run_streaming_pipeline</span><span class="p">():</span>
+    <span class="sh">"""</span><span class="s">실시간 데이터 처리 파이프라인</span><span class="sh">"""</span>
+    
+    <span class="n">options</span> <span class="o">=</span> <span class="nc">PipelineOptions</span><span class="p">([</span>
+        <span class="sh">'</span><span class="s">--project=your-project</span><span class="sh">'</span><span class="p">,</span>
+        <span class="sh">'</span><span class="s">--runner=DataflowRunner</span><span class="sh">'</span><span class="p">,</span>
+        <span class="sh">'</span><span class="s">--streaming</span><span class="sh">'</span><span class="p">,</span>
+        <span class="sh">'</span><span class="s">--region=us-central1</span><span class="sh">'</span>
+    <span class="p">])</span>
+    
+    <span class="k">with</span> <span class="n">beam</span><span class="p">.</span><span class="nc">Pipeline</span><span class="p">(</span><span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)</span> <span class="k">as</span> <span class="n">p</span><span class="p">:</span>
+        <span class="p">(</span><span class="n">p</span>
+         <span class="c1"># Pub/Sub에서 메시지 읽기
+</span>         <span class="o">|</span> <span class="sh">'</span><span class="s">Read from PubSub</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="n">io</span><span class="p">.</span><span class="nc">ReadFromPubSub</span><span class="p">(</span>
+             <span class="n">subscription</span><span class="o">=</span><span class="sh">'</span><span class="s">projects/project/subscriptions/events-sub</span><span class="sh">'</span>
+         <span class="p">)</span>
+         <span class="c1"># JSON 파싱
+</span>         <span class="o">|</span> <span class="sh">'</span><span class="s">Parse JSON</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="nc">Map</span><span class="p">(</span><span class="n">parse_json_message</span><span class="p">)</span>
+         <span class="c1"># 데이터 변환
+</span>         <span class="o">|</span> <span class="sh">'</span><span class="s">Transform Data</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="nc">Map</span><span class="p">(</span><span class="n">transform_event_data</span><span class="p">)</span>
+         <span class="c1"># 집계 (윈도우 적용)
+</span>         <span class="o">|</span> <span class="sh">'</span><span class="s">Window</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="nc">WindowInto</span><span class="p">(</span>
+             <span class="n">beam</span><span class="p">.</span><span class="n">window</span><span class="p">.</span><span class="nc">FixedWindows</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>  <span class="c1"># 1분 윈도우
+</span>         <span class="p">)</span>
+         <span class="o">|</span> <span class="sh">'</span><span class="s">Group by Key</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="nc">GroupByKey</span><span class="p">()</span>
+         <span class="o">|</span> <span class="sh">'</span><span class="s">Aggregate</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="nc">Map</span><span class="p">(</span><span class="n">calculate_metrics</span><span class="p">)</span>
+         <span class="c1"># BigQuery에 스트리밍
+</span>         <span class="o">|</span> <span class="sh">'</span><span class="s">Write to BigQuery</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="n">io</span><span class="p">.</span><span class="nc">WriteToBigQuery</span><span class="p">(</span>
+             <span class="n">table</span><span class="o">=</span><span class="sh">'</span><span class="s">project:dataset.streaming_metrics</span><span class="sh">'</span><span class="p">,</span>
+             <span class="n">write_disposition</span><span class="o">=</span><span class="n">beam</span><span class="p">.</span><span class="n">io</span><span class="p">.</span><span class="n">BigQueryDisposition</span><span class="p">.</span><span class="n">WRITE_APPEND</span><span class="p">,</span>
+             <span class="n">method</span><span class="o">=</span><span class="sh">'</span><span class="s">STREAMING_INSERTS</span><span class="sh">'</span>
+         <span class="p">))</span>
+
+<span class="k">def</span> <span class="nf">parse_json_message</span><span class="p">(</span><span class="n">message</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">JSON 메시지 파싱</span><span class="sh">"""</span>
+    <span class="kn">import</span> <span class="n">json</span>
+    <span class="k">return</span> <span class="n">json</span><span class="p">.</span><span class="nf">loads</span><span class="p">(</span><span class="n">message</span><span class="p">.</span><span class="nf">decode</span><span class="p">(</span><span class="sh">'</span><span class="s">utf-8</span><span class="sh">'</span><span class="p">))</span>
+
+<span class="k">def</span> <span class="nf">transform_event_data</span><span class="p">(</span><span class="n">event</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">이벤트 데이터 변환</span><span class="sh">"""</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="sh">'</span><span class="s">user_id</span><span class="sh">'</span><span class="p">:</span> <span class="n">event</span><span class="p">[</span><span class="sh">'</span><span class="s">user_id</span><span class="sh">'</span><span class="p">],</span>
+        <span class="sh">'</span><span class="s">event_type</span><span class="sh">'</span><span class="p">:</span> <span class="n">event</span><span class="p">[</span><span class="sh">'</span><span class="s">event_type</span><span class="sh">'</span><span class="p">],</span>
+        <span class="sh">'</span><span class="s">timestamp</span><span class="sh">'</span><span class="p">:</span> <span class="n">event</span><span class="p">[</span><span class="sh">'</span><span class="s">timestamp</span><span class="sh">'</span><span class="p">],</span>
+        <span class="sh">'</span><span class="s">processed_at</span><span class="sh">'</span><span class="p">:</span> <span class="n">beam</span><span class="p">.</span><span class="n">window</span><span class="p">.</span><span class="n">TimestampedValue</span><span class="p">.</span><span class="nf">now</span><span class="p">()</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="32-실시간-집계-파이프라인">3.2 실시간 집계 파이프라인</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">streaming_aggregation_pipeline</span><span class="p">():</span>
+    <span class="sh">"""</span><span class="s">실시간 집계 파이프라인</span><span class="sh">"""</span>
+    
+    <span class="k">with</span> <span class="n">beam</span><span class="p">.</span><span class="nc">Pipeline</span><span class="p">(</span><span class="n">options</span><span class="o">=</span><span class="n">options</span><span class="p">)</span> <span class="k">as</span> <span class="n">p</span><span class="p">:</span>
+        <span class="n">events</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span>
+            <span class="o">|</span> <span class="sh">'</span><span class="s">Read Events</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="n">io</span><span class="p">.</span><span class="nc">ReadFromPubSub</span><span class="p">(</span>
+                <span class="n">subscription</span><span class="o">=</span><span class="sh">'</span><span class="s">events-subscription</span><span class="sh">'</span>
+            <span class="p">)</span>
+            <span class="o">|</span> <span class="sh">'</span><span class="s">Parse Events</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="nc">Map</span><span class="p">(</span><span class="n">parse_event</span><span class="p">)</span>
+        <span class="p">)</span>
+        
+        <span class="c1"># 사용자별 세션 메트릭
+</span>        <span class="n">user_metrics</span> <span class="o">=</span> <span class="p">(</span><span class="n">events</span>
+            <span class="o">|</span> <span class="sh">'</span><span class="s">Extract User Events</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="nc">Map</span><span class="p">(</span>
+                <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="sh">'</span><span class="s">user_id</span><span class="sh">'</span><span class="p">],</span> <span class="n">x</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="o">|</span> <span class="sh">'</span><span class="s">Window by Session</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="nc">WindowInto</span><span class="p">(</span>
+                <span class="n">beam</span><span class="p">.</span><span class="n">window</span><span class="p">.</span><span class="nc">Sessions</span><span class="p">(</span><span class="n">gap</span><span class="o">=</span><span class="n">beam</span><span class="p">.</span><span class="n">window</span><span class="p">.</span><span class="nc">Duration</span><span class="p">(</span><span class="n">minutes</span><span class="o">=</span><span class="mi">30</span><span class="p">))</span>
+            <span class="p">)</span>
+            <span class="o">|</span> <span class="sh">'</span><span class="s">Group by User</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="nc">GroupByKey</span><span class="p">()</span>
+            <span class="o">|</span> <span class="sh">'</span><span class="s">Calculate User Metrics</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="nc">Map</span><span class="p">(</span><span class="n">calculate_user_session</span><span class="p">)</span>
+            <span class="o">|</span> <span class="sh">'</span><span class="s">Write User Metrics</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="n">io</span><span class="p">.</span><span class="nc">WriteToBigQuery</span><span class="p">(</span>
+                <span class="sh">'</span><span class="s">project:dataset.user_sessions</span><span class="sh">'</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        
+        <span class="c1"># 실시간 대시보드 메트릭
+</span>        <span class="n">realtime_metrics</span> <span class="o">=</span> <span class="p">(</span><span class="n">events</span>
+            <span class="o">|</span> <span class="sh">'</span><span class="s">Window for Realtime</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="nc">WindowInto</span><span class="p">(</span>
+                <span class="n">beam</span><span class="p">.</span><span class="n">window</span><span class="p">.</span><span class="nc">FixedWindows</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>  <span class="c1"># 1분
+</span>            <span class="p">)</span>
+            <span class="o">|</span> <span class="sh">'</span><span class="s">Count Events</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="n">combiners</span><span class="p">.</span><span class="n">Count</span><span class="p">.</span><span class="nc">Globally</span><span class="p">()</span>
+            <span class="o">|</span> <span class="sh">'</span><span class="s">Format Metrics</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="nc">Map</span><span class="p">(</span><span class="n">format_realtime_metrics</span><span class="p">)</span>
+            <span class="o">|</span> <span class="sh">'</span><span class="s">Write Realtime</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="n">io</span><span class="p">.</span><span class="nc">WriteToBigQuery</span><span class="p">(</span>
+                <span class="sh">'</span><span class="s">project:dataset.realtime_dashboard</span><span class="sh">'</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="4-pubsub-통합">4. Pub/Sub 통합</h2>
+
+<h3 id="41-pubsub-스트리밍">4.1 Pub/Sub 스트리밍</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- Pub/Sub 구독에서 직접 스트리밍 테이블 생성</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">EXTERNAL</span> <span class="k">TABLE</span> <span class="nv">`project.dataset.pubsub_stream`</span>
+<span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="n">format</span> <span class="o">=</span> <span class="s1">'CLOUD_PUBSUB'</span><span class="p">,</span>
+  <span class="n">uris</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'projects/project/subscriptions/event-stream'</span><span class="p">]</span>
+<span class="p">);</span>
+
+<span class="c1">-- 실시간 쿼리</span>
+<span class="k">SELECT</span> 
+  <span class="n">JSON_VALUE</span><span class="p">(</span><span class="k">data</span><span class="p">,</span> <span class="s1">'$.user_id'</span><span class="p">)</span> <span class="k">as</span> <span class="n">user_id</span><span class="p">,</span>
+  <span class="n">JSON_VALUE</span><span class="p">(</span><span class="k">data</span><span class="p">,</span> <span class="s1">'$.event_type'</span><span class="p">)</span> <span class="k">as</span> <span class="n">event_type</span><span class="p">,</span>
+  <span class="n">PARSE_TIMESTAMP</span><span class="p">(</span><span class="s1">'%Y-%m-%d %H:%M:%S'</span><span class="p">,</span> 
+    <span class="n">JSON_VALUE</span><span class="p">(</span><span class="k">data</span><span class="p">,</span> <span class="s1">'$.timestamp'</span><span class="p">))</span> <span class="k">as</span> <span class="n">event_time</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.pubsub_stream`</span>
+<span class="k">WHERE</span> <span class="n">TIMESTAMP_DIFF</span><span class="p">(</span>
+  <span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> 
+  <span class="n">PARSE_TIMESTAMP</span><span class="p">(</span><span class="s1">'%Y-%m-%d %H:%M:%S'</span><span class="p">,</span> 
+    <span class="n">JSON_VALUE</span><span class="p">(</span><span class="k">data</span><span class="p">,</span> <span class="s1">'$.timestamp'</span><span class="p">)),</span> 
+  <span class="k">SECOND</span>
+<span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">300</span><span class="p">;</span>  <span class="c1">-- 최근 5분 데이터만</span>
+</code></pre></div></div>
+
+<h3 id="42-스트리밍-변환">4.2 스트리밍 변환</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">pubsub_to_bigquery_streaming</span><span class="p">():</span>
+    <span class="sh">"""</span><span class="s">Pub/Sub에서 BigQuery로 실시간 스트리밍</span><span class="sh">"""</span>
+    
+    <span class="kn">from</span> <span class="n">google.cloud</span> <span class="kn">import</span> <span class="n">pubsub_v1</span><span class="p">,</span> <span class="n">bigquery</span>
+    <span class="kn">import</span> <span class="n">json</span>
+    <span class="kn">import</span> <span class="n">threading</span>
+    
+    <span class="c1"># 클라이언트 초기화
+</span>    <span class="n">subscriber</span> <span class="o">=</span> <span class="n">pubsub_v1</span><span class="p">.</span><span class="nc">SubscriberClient</span><span class="p">()</span>
+    <span class="n">bq_client</span> <span class="o">=</span> <span class="n">bigquery</span><span class="p">.</span><span class="nc">Client</span><span class="p">()</span>
+    
+    <span class="n">subscription_path</span> <span class="o">=</span> <span class="n">subscriber</span><span class="p">.</span><span class="nf">subscription_path</span><span class="p">(</span>
+        <span class="sh">'</span><span class="s">project-id</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">subscription-name</span><span class="sh">'</span>
+    <span class="p">)</span>
+    <span class="n">table_id</span> <span class="o">=</span> <span class="sh">'</span><span class="s">project.dataset.events</span><span class="sh">'</span>
+    
+    <span class="k">def</span> <span class="nf">callback</span><span class="p">(</span><span class="n">message</span><span class="p">):</span>
+        <span class="sh">"""</span><span class="s">메시지 처리 콜백</span><span class="sh">"""</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="c1"># JSON 파싱
+</span>            <span class="n">event_data</span> <span class="o">=</span> <span class="n">json</span><span class="p">.</span><span class="nf">loads</span><span class="p">(</span><span class="n">message</span><span class="p">.</span><span class="n">data</span><span class="p">.</span><span class="nf">decode</span><span class="p">(</span><span class="sh">'</span><span class="s">utf-8</span><span class="sh">'</span><span class="p">))</span>
+            
+            <span class="c1"># 데이터 변환
+</span>            <span class="n">transformed_data</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="sh">'</span><span class="s">event_id</span><span class="sh">'</span><span class="p">:</span> <span class="n">event_data</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="sh">'</span><span class="s">id</span><span class="sh">'</span><span class="p">),</span>
+                <span class="sh">'</span><span class="s">user_id</span><span class="sh">'</span><span class="p">:</span> <span class="n">event_data</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="sh">'</span><span class="s">user_id</span><span class="sh">'</span><span class="p">),</span>
+                <span class="sh">'</span><span class="s">event_type</span><span class="sh">'</span><span class="p">:</span> <span class="n">event_data</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="sh">'</span><span class="s">type</span><span class="sh">'</span><span class="p">),</span>
+                <span class="sh">'</span><span class="s">timestamp</span><span class="sh">'</span><span class="p">:</span> <span class="n">event_data</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="sh">'</span><span class="s">timestamp</span><span class="sh">'</span><span class="p">),</span>
+                <span class="sh">'</span><span class="s">properties</span><span class="sh">'</span><span class="p">:</span> <span class="n">json</span><span class="p">.</span><span class="nf">dumps</span><span class="p">(</span><span class="n">event_data</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="sh">'</span><span class="s">properties</span><span class="sh">'</span><span class="p">,</span> <span class="p">{})),</span>
+                <span class="sh">'</span><span class="s">processed_at</span><span class="sh">'</span><span class="p">:</span> <span class="n">datetime</span><span class="p">.</span><span class="nf">utcnow</span><span class="p">().</span><span class="nf">isoformat</span><span class="p">()</span>
+            <span class="p">}</span>
+            
+            <span class="c1"># BigQuery 스트리밍 인서트
+</span>            <span class="n">errors</span> <span class="o">=</span> <span class="n">bq_client</span><span class="p">.</span><span class="nf">insert_rows_json</span><span class="p">(</span><span class="n">table_id</span><span class="p">,</span> <span class="p">[</span><span class="n">transformed_data</span><span class="p">])</span>
+            
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">errors</span><span class="p">:</span>
+                <span class="n">message</span><span class="p">.</span><span class="nf">ack</span><span class="p">()</span>
+                <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Successfully processed message: </span><span class="si">{</span><span class="n">message</span><span class="p">.</span><span class="n">message_id</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Errors inserting to BigQuery: </span><span class="si">{</span><span class="n">errors</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+                <span class="n">message</span><span class="p">.</span><span class="nf">nack</span><span class="p">()</span>
+                
+        <span class="k">except</span> <span class="nb">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Error processing message: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+            <span class="n">message</span><span class="p">.</span><span class="nf">nack</span><span class="p">()</span>
+    
+    <span class="c1"># 스트리밍 시작
+</span>    <span class="n">streaming_pull_future</span> <span class="o">=</span> <span class="n">subscriber</span><span class="p">.</span><span class="nf">subscribe</span><span class="p">(</span>
+        <span class="n">subscription_path</span><span class="p">,</span> 
+        <span class="n">callback</span><span class="o">=</span><span class="n">callback</span><span class="p">,</span>
+        <span class="n">flow_control</span><span class="o">=</span><span class="n">pubsub_v1</span><span class="p">.</span><span class="n">types</span><span class="p">.</span><span class="nc">FlowControl</span><span class="p">(</span><span class="n">max_messages</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
+    <span class="p">)</span>
+    
+    <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Listening for messages on </span><span class="si">{</span><span class="n">subscription_path</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+    
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">streaming_pull_future</span><span class="p">.</span><span class="nf">result</span><span class="p">()</span>
+    <span class="k">except</span> <span class="nb">KeyboardInterrupt</span><span class="p">:</span>
+        <span class="n">streaming_pull_future</span><span class="p">.</span><span class="nf">cancel</span><span class="p">()</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="5-실시간-분석">5. 실시간 분석</h2>
+
+<h3 id="51-스트리밍-분석-쿼리">5.1 스트리밍 분석 쿼리</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 실시간 사용자 활동 분석</span>
+<span class="k">WITH</span> <span class="n">realtime_events</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">user_id</span><span class="p">,</span>
+    <span class="n">event_type</span><span class="p">,</span>
+    <span class="n">PARSE_TIMESTAMP</span><span class="p">(</span><span class="s1">'%Y-%m-%d %H:%M:%S'</span><span class="p">,</span> <span class="nb">timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">event_time</span><span class="p">,</span>
+    <span class="n">JSON_EXTRACT_SCALAR</span><span class="p">(</span><span class="n">properties</span><span class="p">,</span> <span class="s1">'$.page_url'</span><span class="p">)</span> <span class="k">as</span> <span class="n">page_url</span>
+  <span class="k">FROM</span> <span class="nv">`project.dataset.streaming_events`</span>
+  <span class="k">WHERE</span> <span class="n">TIMESTAMP_DIFF</span><span class="p">(</span>
+    <span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> 
+    <span class="n">PARSE_TIMESTAMP</span><span class="p">(</span><span class="s1">'%Y-%m-%d %H:%M:%S'</span><span class="p">,</span> <span class="nb">timestamp</span><span class="p">),</span> 
+    <span class="k">MINUTE</span>
+  <span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">5</span>  <span class="c1">-- 최근 5분</span>
+<span class="p">),</span>
+<span class="n">user_sessions</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">user_id</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> 
+      <span class="n">CONCAT</span><span class="p">(</span><span class="n">user_id</span><span class="p">,</span> <span class="s1">'_'</span><span class="p">,</span> 
+        <span class="n">FORMAT_TIMESTAMP</span><span class="p">(</span><span class="s1">'%Y%m%d%H%M'</span><span class="p">,</span> 
+          <span class="n">TIMESTAMP_TRUNC</span><span class="p">(</span><span class="n">event_time</span><span class="p">,</span> <span class="k">MINUTE</span><span class="p">,</span> <span class="nv">"UTC"</span><span class="p">)</span>
+        <span class="p">)</span>
+      <span class="p">)</span>
+    <span class="p">)</span> <span class="k">as</span> <span class="n">active_sessions</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_events</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">event_type</span><span class="p">)</span> <span class="k">as</span> <span class="n">event_types</span><span class="p">,</span>
+    <span class="k">MIN</span><span class="p">(</span><span class="n">event_time</span><span class="p">)</span> <span class="k">as</span> <span class="n">first_event</span><span class="p">,</span>
+    <span class="k">MAX</span><span class="p">(</span><span class="n">event_time</span><span class="p">)</span> <span class="k">as</span> <span class="n">last_event</span>
+  <span class="k">FROM</span> <span class="n">realtime_events</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="n">user_id</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">user_id</span><span class="p">)</span> <span class="k">as</span> <span class="n">active_users</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">total_events</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_events</span><span class="p">,</span>
+  <span class="k">AVG</span><span class="p">(</span><span class="n">total_events</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_events_per_user</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="k">CASE</span> <span class="k">WHEN</span> <span class="n">total_events</span> <span class="o">&gt;=</span> <span class="mi">10</span> <span class="k">THEN</span> <span class="mi">1</span> <span class="k">END</span><span class="p">)</span> <span class="k">as</span> <span class="n">highly_active_users</span>
+<span class="k">FROM</span> <span class="n">user_sessions</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="52-실시간-이상-감지">5.2 실시간 이상 감지</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 실시간 트래픽 이상 감지</span>
+<span class="k">WITH</span> <span class="n">minute_metrics</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">TIMESTAMP_TRUNC</span><span class="p">(</span>
+      <span class="n">PARSE_TIMESTAMP</span><span class="p">(</span><span class="s1">'%Y-%m-%d %H:%M:%S'</span><span class="p">,</span> <span class="nb">timestamp</span><span class="p">),</span> 
+      <span class="k">MINUTE</span>
+    <span class="p">)</span> <span class="k">as</span> <span class="k">minute</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">events_count</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">user_id</span><span class="p">)</span> <span class="k">as</span> <span class="n">unique_users</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">session_id</span><span class="p">)</span> <span class="k">as</span> <span class="n">unique_sessions</span>
+  <span class="k">FROM</span> <span class="nv">`project.dataset.streaming_events`</span>
+  <span class="k">WHERE</span> <span class="n">TIMESTAMP_DIFF</span><span class="p">(</span>
+    <span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> 
+    <span class="n">PARSE_TIMESTAMP</span><span class="p">(</span><span class="s1">'%Y-%m-%d %H:%M:%S'</span><span class="p">,</span> <span class="nb">timestamp</span><span class="p">),</span> 
+    <span class="k">MINUTE</span>
+  <span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">60</span>  <span class="c1">-- 최근 1시간</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="k">minute</span>
+<span class="p">),</span>
+<span class="n">baseline_stats</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="k">AVG</span><span class="p">(</span><span class="n">events_count</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_events</span><span class="p">,</span>
+    <span class="n">STDDEV</span><span class="p">(</span><span class="n">events_count</span><span class="p">)</span> <span class="k">as</span> <span class="n">stddev_events</span><span class="p">,</span>
+    <span class="k">AVG</span><span class="p">(</span><span class="n">unique_users</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_users</span><span class="p">,</span>
+    <span class="n">STDDEV</span><span class="p">(</span><span class="n">unique_users</span><span class="p">)</span> <span class="k">as</span> <span class="n">stddev_users</span>
+  <span class="k">FROM</span> <span class="n">minute_metrics</span>
+  <span class="k">WHERE</span> <span class="k">minute</span> <span class="o">&lt;=</span> <span class="n">TIMESTAMP_SUB</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">10</span> <span class="k">MINUTE</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">mm</span><span class="p">.</span><span class="k">minute</span><span class="p">,</span>
+  <span class="n">mm</span><span class="p">.</span><span class="n">events_count</span><span class="p">,</span>
+  <span class="n">mm</span><span class="p">.</span><span class="n">unique_users</span><span class="p">,</span>
+  <span class="n">bs</span><span class="p">.</span><span class="n">avg_events</span><span class="p">,</span>
+  <span class="n">bs</span><span class="p">.</span><span class="n">avg_users</span><span class="p">,</span>
+  
+  <span class="c1">-- 이상 감지</span>
+  <span class="k">CASE</span> 
+    <span class="k">WHEN</span> <span class="n">mm</span><span class="p">.</span><span class="n">events_count</span> <span class="o">&gt;</span> <span class="n">bs</span><span class="p">.</span><span class="n">avg_events</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">bs</span><span class="p">.</span><span class="n">stddev_events</span> <span class="k">THEN</span> <span class="s1">'HIGH_TRAFFIC'</span>
+    <span class="k">WHEN</span> <span class="n">mm</span><span class="p">.</span><span class="n">events_count</span> <span class="o">&lt;</span> <span class="n">bs</span><span class="p">.</span><span class="n">avg_events</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">bs</span><span class="p">.</span><span class="n">stddev_events</span> <span class="k">THEN</span> <span class="s1">'LOW_TRAFFIC'</span>
+    <span class="k">ELSE</span> <span class="s1">'NORMAL'</span>
+  <span class="k">END</span> <span class="k">as</span> <span class="n">traffic_anomaly</span><span class="p">,</span>
+  
+  <span class="k">CASE</span> 
+    <span class="k">WHEN</span> <span class="n">mm</span><span class="p">.</span><span class="n">unique_users</span> <span class="o">&gt;</span> <span class="n">bs</span><span class="p">.</span><span class="n">avg_users</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">bs</span><span class="p">.</span><span class="n">stddev_users</span> <span class="k">THEN</span> <span class="s1">'USER_SPIKE'</span>
+    <span class="k">WHEN</span> <span class="n">mm</span><span class="p">.</span><span class="n">unique_users</span> <span class="o">&lt;</span> <span class="n">bs</span><span class="p">.</span><span class="n">avg_users</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">bs</span><span class="p">.</span><span class="n">stddev_users</span> <span class="k">THEN</span> <span class="s1">'USER_DROP'</span>
+    <span class="k">ELSE</span> <span class="s1">'NORMAL'</span>
+  <span class="k">END</span> <span class="k">as</span> <span class="n">user_anomaly</span>
+  
+<span class="k">FROM</span> <span class="n">minute_metrics</span> <span class="n">mm</span>
+<span class="k">CROSS</span> <span class="k">JOIN</span> <span class="n">baseline_stats</span> <span class="n">bs</span>
+<span class="k">WHERE</span> <span class="n">mm</span><span class="p">.</span><span class="k">minute</span> <span class="o">&gt;=</span> <span class="n">TIMESTAMP_SUB</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">10</span> <span class="k">MINUTE</span><span class="p">)</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">mm</span><span class="p">.</span><span class="k">minute</span> <span class="k">DESC</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="6-성능-최적화">6. 성능 최적화</h2>
+
+<h3 id="61-배치-크기-최적화">6.1 배치 크기 최적화</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">OptimizedStreamer</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">client</span><span class="p">,</span> <span class="n">table_id</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">batch_timeout</span><span class="o">=</span><span class="mi">5</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">table_id</span> <span class="o">=</span> <span class="n">table_id</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">batch_size</span> <span class="o">=</span> <span class="n">batch_size</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">batch_timeout</span> <span class="o">=</span> <span class="n">batch_timeout</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">batch</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">last_flush</span> <span class="o">=</span> <span class="n">time</span><span class="p">.</span><span class="nf">time</span><span class="p">()</span>
+    
+    <span class="k">def</span> <span class="nf">add_event</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
+        <span class="sh">"""</span><span class="s">이벤트 추가 (배치 처리)</span><span class="sh">"""</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">batch</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">event</span><span class="p">)</span>
+        
+        <span class="c1"># 배치 크기 또는 시간 초과 시 플러시
+</span>        <span class="nf">if </span><span class="p">(</span><span class="nf">len</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">batch</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">self</span><span class="p">.</span><span class="n">batch_size</span> <span class="ow">or</span> 
+            <span class="n">time</span><span class="p">.</span><span class="nf">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">self</span><span class="p">.</span><span class="n">last_flush</span> <span class="o">&gt;=</span> <span class="n">self</span><span class="p">.</span><span class="n">batch_timeout</span><span class="p">):</span>
+            <span class="n">self</span><span class="p">.</span><span class="nf">flush_batch</span><span class="p">()</span>
+    
+    <span class="k">def</span> <span class="nf">flush_batch</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="sh">"""</span><span class="s">배치 데이터 전송</span><span class="sh">"""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">self</span><span class="p">.</span><span class="n">batch</span><span class="p">:</span>
+            <span class="k">return</span>
+            
+        <span class="n">errors</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">client</span><span class="p">.</span><span class="nf">insert_rows_json</span><span class="p">(</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">table_id</span><span class="p">,</span> 
+            <span class="n">self</span><span class="p">.</span><span class="n">batch</span>
+        <span class="p">)</span>
+        
+        <span class="k">if</span> <span class="n">errors</span><span class="p">:</span>
+            <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Batch insert errors: </span><span class="si">{</span><span class="n">errors</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Successfully inserted </span><span class="si">{</span><span class="nf">len</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">batch</span><span class="p">)</span><span class="si">}</span><span class="s"> rows</span><span class="sh">"</span><span class="p">)</span>
+        
+        <span class="n">self</span><span class="p">.</span><span class="n">batch</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">last_flush</span> <span class="o">=</span> <span class="n">time</span><span class="p">.</span><span class="nf">time</span><span class="p">()</span>
+</code></pre></div></div>
+
+<h3 id="62-테이블-파티셔닝">6.2 테이블 파티셔닝</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 스트리밍에 최적화된 파티션 테이블</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="nv">`project.dataset.streaming_events`</span> <span class="p">(</span>
+  <span class="n">event_id</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">user_id</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">event_type</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="nb">timestamp</span> <span class="nb">TIMESTAMP</span><span class="p">,</span>
+  <span class="n">properties</span> <span class="n">JSON</span><span class="p">,</span>
+  <span class="n">_inserted_at</span> <span class="nb">TIMESTAMP</span> <span class="k">DEFAULT</span> <span class="k">CURRENT_TIMESTAMP</span><span class="p">()</span>
+<span class="p">)</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">_inserted_at</span><span class="p">)</span>
+<span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">user_id</span><span class="p">,</span> <span class="n">event_type</span>
+<span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="n">partition_expiration_days</span> <span class="o">=</span> <span class="mi">365</span><span class="p">,</span>
+  <span class="n">require_partition_filter</span> <span class="o">=</span> <span class="k">false</span>  <span class="c1">-- 스트리밍에서 false 권장</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="63-스트리밍-버퍼-최적화">6.3 스트리밍 버퍼 최적화</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">optimized_streaming_buffer</span><span class="p">():</span>
+    <span class="sh">"""</span><span class="s">메모리 기반 버퍼로 성능 최적화</span><span class="sh">"""</span>
+    
+    <span class="kn">import</span> <span class="n">queue</span>
+    <span class="kn">import</span> <span class="n">threading</span>
+    <span class="kn">from</span> <span class="n">collections</span> <span class="kn">import</span> <span class="n">defaultdict</span>
+    
+    <span class="k">class</span> <span class="nc">StreamingBuffer</span><span class="p">:</span>
+        <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">client</span><span class="p">,</span> <span class="n">table_id</span><span class="p">):</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">table_id</span> <span class="o">=</span> <span class="n">table_id</span>
+            <span class="n">self</span><span class="p">.</span><span class="nb">buffer</span> <span class="o">=</span> <span class="n">queue</span><span class="p">.</span><span class="nc">Queue</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">10000</span><span class="p">)</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">running</span> <span class="o">=</span> <span class="bp">True</span>
+            
+            <span class="c1"># 백그라운드 처리 스레드 시작
+</span>            <span class="n">self</span><span class="p">.</span><span class="n">worker_thread</span> <span class="o">=</span> <span class="n">threading</span><span class="p">.</span><span class="nc">Thread</span><span class="p">(</span>
+                <span class="n">target</span><span class="o">=</span><span class="n">self</span><span class="p">.</span><span class="n">_process_buffer</span>
+            <span class="p">)</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">worker_thread</span><span class="p">.</span><span class="nf">start</span><span class="p">()</span>
+        
+        <span class="k">def</span> <span class="nf">add_event</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">event</span><span class="p">):</span>
+            <span class="sh">"""</span><span class="s">이벤트를 버퍼에 추가</span><span class="sh">"""</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">self</span><span class="p">.</span><span class="nb">buffer</span><span class="p">.</span><span class="nf">put</span><span class="p">(</span><span class="n">event</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+            <span class="k">except</span> <span class="n">queue</span><span class="p">.</span><span class="n">Full</span><span class="p">:</span>
+                <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">Buffer full, dropping event</span><span class="sh">"</span><span class="p">)</span>
+        
+        <span class="k">def</span> <span class="nf">_process_buffer</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+            <span class="sh">"""</span><span class="s">백그라운드에서 버퍼 처리</span><span class="sh">"""</span>
+            <span class="n">batch</span> <span class="o">=</span> <span class="p">[]</span>
+            
+            <span class="k">while</span> <span class="n">self</span><span class="p">.</span><span class="n">running</span><span class="p">:</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="c1"># 배치 수집 (최대 1초 대기)
+</span>                    <span class="k">while</span> <span class="nf">len</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">1000</span><span class="p">:</span>
+                        <span class="k">try</span><span class="p">:</span>
+                            <span class="n">event</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nb">buffer</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="n">timeout</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+                            <span class="n">batch</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">event</span><span class="p">)</span>
+                            <span class="n">self</span><span class="p">.</span><span class="nb">buffer</span><span class="p">.</span><span class="nf">task_done</span><span class="p">()</span>
+                        <span class="k">except</span> <span class="n">queue</span><span class="p">.</span><span class="n">Empty</span><span class="p">:</span>
+                            <span class="k">break</span>
+                    
+                    <span class="c1"># 배치 전송
+</span>                    <span class="k">if</span> <span class="n">batch</span><span class="p">:</span>
+                        <span class="n">errors</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">client</span><span class="p">.</span><span class="nf">insert_rows_json</span><span class="p">(</span>
+                            <span class="n">self</span><span class="p">.</span><span class="n">table_id</span><span class="p">,</span> <span class="n">batch</span>
+                        <span class="p">)</span>
+                        <span class="k">if</span> <span class="n">errors</span><span class="p">:</span>
+                            <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Insert errors: </span><span class="si">{</span><span class="n">errors</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+                        <span class="n">batch</span> <span class="o">=</span> <span class="p">[]</span>
+                        
+                <span class="k">except</span> <span class="nb">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                    <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Buffer processing error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+        
+        <span class="k">def</span> <span class="nf">close</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+            <span class="sh">"""</span><span class="s">버퍼 종료</span><span class="sh">"""</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">running</span> <span class="o">=</span> <span class="bp">False</span>
+            <span class="n">self</span><span class="p">.</span><span class="n">worker_thread</span><span class="p">.</span><span class="nf">join</span><span class="p">()</span>
+    
+    <span class="k">return</span> <span class="n">StreamingBuffer</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="7-실제-활용-사례">7. 실제 활용 사례</h2>
+
+<h3 id="71-실시간-웹-분석">7.1 실시간 웹 분석</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 실시간 웹사이트 트래픽 대시보드</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">VIEW</span> <span class="nv">`project.analytics.realtime_dashboard`</span> <span class="k">AS</span>
+<span class="k">WITH</span> <span class="n">recent_events</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> <span class="o">*</span>
+  <span class="k">FROM</span> <span class="nv">`project.dataset.streaming_events`</span>
+  <span class="k">WHERE</span> <span class="n">TIMESTAMP_DIFF</span><span class="p">(</span>
+    <span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> 
+    <span class="n">PARSE_TIMESTAMP</span><span class="p">(</span><span class="s1">'%Y-%m-%d %H:%M:%S'</span><span class="p">,</span> <span class="nb">timestamp</span><span class="p">),</span> 
+    <span class="k">MINUTE</span>
+  <span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">30</span>
+<span class="p">),</span>
+<span class="n">page_views</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">JSON_EXTRACT_SCALAR</span><span class="p">(</span><span class="n">properties</span><span class="p">,</span> <span class="s1">'$.page_url'</span><span class="p">)</span> <span class="k">as</span> <span class="n">page_url</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">views</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">user_id</span><span class="p">)</span> <span class="k">as</span> <span class="n">unique_visitors</span>
+  <span class="k">FROM</span> <span class="n">recent_events</span>
+  <span class="k">WHERE</span> <span class="n">event_type</span> <span class="o">=</span> <span class="s1">'page_view'</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="n">page_url</span>
+<span class="p">),</span>
+<span class="n">traffic_sources</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">JSON_EXTRACT_SCALAR</span><span class="p">(</span><span class="n">properties</span><span class="p">,</span> <span class="s1">'$.referrer'</span><span class="p">)</span> <span class="k">as</span> <span class="n">traffic_source</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">user_id</span><span class="p">)</span> <span class="k">as</span> <span class="n">users</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">sessions</span>
+  <span class="k">FROM</span> <span class="n">recent_events</span>
+  <span class="k">WHERE</span> <span class="n">event_type</span> <span class="o">=</span> <span class="s1">'session_start'</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="n">traffic_source</span>
+<span class="p">),</span>
+<span class="n">conversion_funnel</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="s1">'page_view'</span> <span class="k">as</span> <span class="n">step</span><span class="p">,</span>
+    <span class="mi">1</span> <span class="k">as</span> <span class="n">step_order</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">user_id</span><span class="p">)</span> <span class="k">as</span> <span class="n">users</span>
+  <span class="k">FROM</span> <span class="n">recent_events</span>
+  <span class="k">WHERE</span> <span class="n">event_type</span> <span class="o">=</span> <span class="s1">'page_view'</span>
+  
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  
+  <span class="k">SELECT</span> 
+    <span class="s1">'add_to_cart'</span> <span class="k">as</span> <span class="n">step</span><span class="p">,</span>
+    <span class="mi">2</span> <span class="k">as</span> <span class="n">step_order</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">user_id</span><span class="p">)</span> <span class="k">as</span> <span class="n">users</span>
+  <span class="k">FROM</span> <span class="n">recent_events</span>
+  <span class="k">WHERE</span> <span class="n">event_type</span> <span class="o">=</span> <span class="s1">'add_to_cart'</span>
+  
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  
+  <span class="k">SELECT</span> 
+    <span class="s1">'purchase'</span> <span class="k">as</span> <span class="n">step</span><span class="p">,</span>
+    <span class="mi">3</span> <span class="k">as</span> <span class="n">step_order</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">user_id</span><span class="p">)</span> <span class="k">as</span> <span class="n">users</span>
+  <span class="k">FROM</span> <span class="n">recent_events</span>
+  <span class="k">WHERE</span> <span class="n">event_type</span> <span class="o">=</span> <span class="s1">'purchase'</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="k">CURRENT_TIMESTAMP</span><span class="p">()</span> <span class="k">as</span> <span class="n">dashboard_timestamp</span><span class="p">,</span>
+  
+  <span class="c1">-- 트래픽 메트릭</span>
+  <span class="p">(</span><span class="k">SELECT</span> <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">FROM</span> <span class="n">recent_events</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_events</span><span class="p">,</span>
+  <span class="p">(</span><span class="k">SELECT</span> <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">user_id</span><span class="p">)</span> <span class="k">FROM</span> <span class="n">recent_events</span><span class="p">)</span> <span class="k">as</span> <span class="n">active_users</span><span class="p">,</span>
+  <span class="p">(</span><span class="k">SELECT</span> <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">session_id</span><span class="p">)</span> <span class="k">FROM</span> <span class="n">recent_events</span><span class="p">)</span> <span class="k">as</span> <span class="n">active_sessions</span><span class="p">,</span>
+  
+  <span class="c1">-- 상위 페이지</span>
+  <span class="n">ARRAY</span><span class="p">(</span>
+    <span class="k">SELECT</span> <span class="n">STRUCT</span><span class="p">(</span><span class="n">page_url</span><span class="p">,</span> <span class="n">views</span><span class="p">,</span> <span class="n">unique_visitors</span><span class="p">)</span>
+    <span class="k">FROM</span> <span class="n">page_views</span> 
+    <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">views</span> <span class="k">DESC</span> 
+    <span class="k">LIMIT</span> <span class="mi">10</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">top_pages</span><span class="p">,</span>
+  
+  <span class="c1">-- 트래픽 소스</span>
+  <span class="n">ARRAY</span><span class="p">(</span>
+    <span class="k">SELECT</span> <span class="n">STRUCT</span><span class="p">(</span><span class="n">traffic_source</span><span class="p">,</span> <span class="n">users</span><span class="p">)</span>
+    <span class="k">FROM</span> <span class="n">traffic_sources</span> 
+    <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">users</span> <span class="k">DESC</span> 
+    <span class="k">LIMIT</span> <span class="mi">5</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">traffic_sources</span><span class="p">,</span>
+  
+  <span class="c1">-- 전환 깔때기</span>
+  <span class="n">ARRAY</span><span class="p">(</span>
+    <span class="k">SELECT</span> <span class="n">STRUCT</span><span class="p">(</span><span class="n">step</span><span class="p">,</span> <span class="n">users</span><span class="p">)</span>
+    <span class="k">FROM</span> <span class="n">conversion_funnel</span> 
+    <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">step_order</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">conversion_funnel</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="72-iot-센서-데이터-실시간-처리">7.2 IoT 센서 데이터 실시간 처리</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">iot_streaming_pipeline</span><span class="p">():</span>
+    <span class="sh">"""</span><span class="s">IoT 센서 데이터 실시간 처리</span><span class="sh">"""</span>
+    
+    <span class="k">def</span> <span class="nf">process_sensor_data</span><span class="p">(</span><span class="n">element</span><span class="p">):</span>
+        <span class="sh">"""</span><span class="s">센서 데이터 처리 및 이상 감지</span><span class="sh">"""</span>
+        <span class="kn">import</span> <span class="n">json</span>
+        
+        <span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="p">.</span><span class="nf">loads</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
+        
+        <span class="c1"># 센서 값 정규화
+</span>        <span class="n">normalized_value</span> <span class="o">=</span> <span class="nf">normalize_sensor_value</span><span class="p">(</span>
+            <span class="n">data</span><span class="p">[</span><span class="sh">'</span><span class="s">sensor_type</span><span class="sh">'</span><span class="p">],</span> 
+            <span class="n">data</span><span class="p">[</span><span class="sh">'</span><span class="s">value</span><span class="sh">'</span><span class="p">]</span>
+        <span class="p">)</span>
+        
+        <span class="c1"># 이상값 감지
+</span>        <span class="n">is_anomaly</span> <span class="o">=</span> <span class="nf">detect_anomaly</span><span class="p">(</span>
+            <span class="n">data</span><span class="p">[</span><span class="sh">'</span><span class="s">sensor_id</span><span class="sh">'</span><span class="p">],</span> 
+            <span class="n">normalized_value</span>
+        <span class="p">)</span>
+        
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="sh">'</span><span class="s">sensor_id</span><span class="sh">'</span><span class="p">:</span> <span class="n">data</span><span class="p">[</span><span class="sh">'</span><span class="s">sensor_id</span><span class="sh">'</span><span class="p">],</span>
+            <span class="sh">'</span><span class="s">sensor_type</span><span class="sh">'</span><span class="p">:</span> <span class="n">data</span><span class="p">[</span><span class="sh">'</span><span class="s">sensor_type</span><span class="sh">'</span><span class="p">],</span>
+            <span class="sh">'</span><span class="s">location</span><span class="sh">'</span><span class="p">:</span> <span class="n">data</span><span class="p">[</span><span class="sh">'</span><span class="s">location</span><span class="sh">'</span><span class="p">],</span>
+            <span class="sh">'</span><span class="s">timestamp</span><span class="sh">'</span><span class="p">:</span> <span class="n">data</span><span class="p">[</span><span class="sh">'</span><span class="s">timestamp</span><span class="sh">'</span><span class="p">],</span>
+            <span class="sh">'</span><span class="s">raw_value</span><span class="sh">'</span><span class="p">:</span> <span class="n">data</span><span class="p">[</span><span class="sh">'</span><span class="s">value</span><span class="sh">'</span><span class="p">],</span>
+            <span class="sh">'</span><span class="s">normalized_value</span><span class="sh">'</span><span class="p">:</span> <span class="n">normalized_value</span><span class="p">,</span>
+            <span class="sh">'</span><span class="s">is_anomaly</span><span class="sh">'</span><span class="p">:</span> <span class="n">is_anomaly</span><span class="p">,</span>
+            <span class="sh">'</span><span class="s">processed_at</span><span class="sh">'</span><span class="p">:</span> <span class="n">beam</span><span class="p">.</span><span class="n">window</span><span class="p">.</span><span class="n">TimestampedValue</span><span class="p">.</span><span class="nf">now</span><span class="p">()</span>
+        <span class="p">}</span>
+    
+    <span class="k">with</span> <span class="n">beam</span><span class="p">.</span><span class="nc">Pipeline</span><span class="p">(</span><span class="n">options</span><span class="o">=</span><span class="n">pipeline_options</span><span class="p">)</span> <span class="k">as</span> <span class="n">p</span><span class="p">:</span>
+        <span class="c1"># 센서 데이터 스트리밍
+</span>        <span class="n">sensor_stream</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span>
+            <span class="o">|</span> <span class="sh">'</span><span class="s">Read Sensor Data</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="n">io</span><span class="p">.</span><span class="nc">ReadFromPubSub</span><span class="p">(</span>
+                <span class="n">subscription</span><span class="o">=</span><span class="sh">'</span><span class="s">projects/project/subscriptions/sensors</span><span class="sh">'</span>
+            <span class="p">)</span>
+            <span class="o">|</span> <span class="sh">'</span><span class="s">Process Data</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="nc">Map</span><span class="p">(</span><span class="n">process_sensor_data</span><span class="p">)</span>
+        <span class="p">)</span>
+        
+        <span class="c1"># 정상 데이터는 집계 테이블로
+</span>        <span class="n">normal_data</span> <span class="o">=</span> <span class="p">(</span><span class="n">sensor_stream</span>
+            <span class="o">|</span> <span class="sh">'</span><span class="s">Filter Normal</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="nc">Filter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="ow">not</span> <span class="n">x</span><span class="p">[</span><span class="sh">'</span><span class="s">is_anomaly</span><span class="sh">'</span><span class="p">])</span>
+            <span class="o">|</span> <span class="sh">'</span><span class="s">Window 5min</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="nc">WindowInto</span><span class="p">(</span>
+                <span class="n">beam</span><span class="p">.</span><span class="n">window</span><span class="p">.</span><span class="nc">FixedWindows</span><span class="p">(</span><span class="mi">300</span><span class="p">)</span>  <span class="c1"># 5분
+</span>            <span class="p">)</span>
+            <span class="o">|</span> <span class="sh">'</span><span class="s">Aggregate by Location</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="nc">GroupBy</span><span class="p">(</span><span class="sh">'</span><span class="s">location</span><span class="sh">'</span><span class="p">)</span>
+            <span class="o">|</span> <span class="sh">'</span><span class="s">Calculate Stats</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="nc">Map</span><span class="p">(</span><span class="n">calculate_sensor_stats</span><span class="p">)</span>
+            <span class="o">|</span> <span class="sh">'</span><span class="s">Write Aggregated</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="n">io</span><span class="p">.</span><span class="nc">WriteToBigQuery</span><span class="p">(</span>
+                <span class="sh">'</span><span class="s">project:iot.sensor_aggregates</span><span class="sh">'</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        
+        <span class="c1"># 이상 데이터는 알림 테이블로
+</span>        <span class="n">anomaly_data</span> <span class="o">=</span> <span class="p">(</span><span class="n">sensor_stream</span>
+            <span class="o">|</span> <span class="sh">'</span><span class="s">Filter Anomalies</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="nc">Filter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="sh">'</span><span class="s">is_anomaly</span><span class="sh">'</span><span class="p">])</span>
+            <span class="o">|</span> <span class="sh">'</span><span class="s">Write Anomalies</span><span class="sh">'</span> <span class="o">&gt;&gt;</span> <span class="n">beam</span><span class="p">.</span><span class="n">io</span><span class="p">.</span><span class="nc">WriteToBigQuery</span><span class="p">(</span>
+                <span class="sh">'</span><span class="s">project:iot.sensor_anomalies</span><span class="sh">'</span><span class="p">,</span>
+                <span class="n">method</span><span class="o">=</span><span class="sh">'</span><span class="s">STREAMING_INSERTS</span><span class="sh">'</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+</code></pre></div></div>
+
+<h3 id="73-실시간-추천-시스템">7.3 실시간 추천 시스템</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 실시간 사용자 행동 기반 추천</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">PROCEDURE</span> <span class="nv">`project.ml.update_realtime_recommendations`</span><span class="p">()</span>
+<span class="k">BEGIN</span>
+  <span class="c1">-- 최근 활동 분석</span>
+  <span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TEMP</span> <span class="k">TABLE</span> <span class="n">user_recent_activity</span> <span class="k">AS</span>
+  <span class="k">SELECT</span> 
+    <span class="n">user_id</span><span class="p">,</span>
+    <span class="n">ARRAY_AGG</span><span class="p">(</span>
+      <span class="n">JSON_EXTRACT_SCALAR</span><span class="p">(</span><span class="n">properties</span><span class="p">,</span> <span class="s1">'$.product_id'</span><span class="p">)</span> 
+      <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">PARSE_TIMESTAMP</span><span class="p">(</span><span class="s1">'%Y-%m-%d %H:%M:%S'</span><span class="p">,</span> <span class="nb">timestamp</span><span class="p">)</span> <span class="k">DESC</span>
+      <span class="k">LIMIT</span> <span class="mi">10</span>
+    <span class="p">)</span> <span class="k">as</span> <span class="n">recent_products</span><span class="p">,</span>
+    <span class="n">ARRAY_AGG</span><span class="p">(</span><span class="k">DISTINCT</span> 
+      <span class="n">JSON_EXTRACT_SCALAR</span><span class="p">(</span><span class="n">properties</span><span class="p">,</span> <span class="s1">'$.category'</span><span class="p">)</span>
+    <span class="p">)</span> <span class="k">as</span> <span class="n">interested_categories</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">activity_score</span>
+  <span class="k">FROM</span> <span class="nv">`project.dataset.streaming_events`</span>
+  <span class="k">WHERE</span> <span class="n">event_type</span> <span class="k">IN</span> <span class="p">(</span><span class="s1">'view'</span><span class="p">,</span> <span class="s1">'click'</span><span class="p">,</span> <span class="s1">'add_to_cart'</span><span class="p">)</span>
+    <span class="k">AND</span> <span class="n">TIMESTAMP_DIFF</span><span class="p">(</span>
+      <span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span>
+      <span class="n">PARSE_TIMESTAMP</span><span class="p">(</span><span class="s1">'%Y-%m-%d %H:%M:%S'</span><span class="p">,</span> <span class="nb">timestamp</span><span class="p">),</span>
+      <span class="n">HOUR</span>
+    <span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">2</span>  <span class="c1">-- 최근 2시간</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="n">user_id</span>
+  <span class="k">HAVING</span> <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">3</span><span class="p">;</span>  <span class="c1">-- 최소 3번 활동</span>
+  
+  <span class="c1">-- 실시간 추천 업데이트</span>
+  <span class="n">MERGE</span> <span class="nv">`project.recommendations.realtime_user_recs`</span> <span class="n">target</span>
+  <span class="k">USING</span> <span class="p">(</span>
+    <span class="k">SELECT</span> 
+      <span class="n">ura</span><span class="p">.</span><span class="n">user_id</span><span class="p">,</span>
+      <span class="n">ARRAY</span><span class="p">(</span>
+        <span class="k">SELECT</span> <span class="n">STRUCT</span><span class="p">(</span>
+          <span class="n">p</span><span class="p">.</span><span class="n">product_id</span><span class="p">,</span>
+          <span class="n">p</span><span class="p">.</span><span class="n">product_name</span><span class="p">,</span>
+          <span class="n">p</span><span class="p">.</span><span class="n">category</span><span class="p">,</span>
+          <span class="c1">-- 실시간 점수 계산</span>
+          <span class="p">(</span><span class="mi">0</span><span class="p">.</span><span class="mi">5</span> <span class="o">*</span> <span class="n">p</span><span class="p">.</span><span class="n">popularity_score</span> <span class="o">+</span> 
+           <span class="mi">0</span><span class="p">.</span><span class="mi">3</span> <span class="o">*</span> <span class="k">CASE</span> <span class="k">WHEN</span> <span class="n">p</span><span class="p">.</span><span class="n">category</span> <span class="k">IN</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">ura</span><span class="p">.</span><span class="n">interested_categories</span><span class="p">)</span> <span class="k">THEN</span> <span class="mi">100</span> <span class="k">ELSE</span> <span class="mi">0</span> <span class="k">END</span> <span class="o">+</span>
+           <span class="mi">0</span><span class="p">.</span><span class="mi">2</span> <span class="o">*</span> <span class="n">ura</span><span class="p">.</span><span class="n">activity_score</span><span class="p">)</span> <span class="k">as</span> <span class="n">recommendation_score</span>
+        <span class="p">)</span>
+        <span class="k">FROM</span> <span class="nv">`project.master.products`</span> <span class="n">p</span>
+        <span class="k">WHERE</span> <span class="n">p</span><span class="p">.</span><span class="n">status</span> <span class="o">=</span> <span class="s1">'active'</span>
+          <span class="k">AND</span> <span class="n">p</span><span class="p">.</span><span class="n">product_id</span> <span class="k">NOT</span> <span class="k">IN</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">ura</span><span class="p">.</span><span class="n">recent_products</span><span class="p">)</span>  <span class="c1">-- 최근 본 상품 제외</span>
+          <span class="k">AND</span> <span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">category</span> <span class="k">IN</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">ura</span><span class="p">.</span><span class="n">interested_categories</span><span class="p">)</span> 
+               <span class="k">OR</span> <span class="n">p</span><span class="p">.</span><span class="n">popularity_score</span> <span class="o">&gt;</span> <span class="mi">80</span><span class="p">)</span>
+        <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">recommendation_score</span> <span class="k">DESC</span>
+        <span class="k">LIMIT</span> <span class="mi">20</span>
+      <span class="p">)</span> <span class="k">as</span> <span class="n">recommendations</span><span class="p">,</span>
+      <span class="k">CURRENT_TIMESTAMP</span><span class="p">()</span> <span class="k">as</span> <span class="n">updated_at</span>
+    <span class="k">FROM</span> <span class="n">user_recent_activity</span> <span class="n">ura</span>
+  <span class="p">)</span> <span class="k">source</span>
+  <span class="k">ON</span> <span class="n">target</span><span class="p">.</span><span class="n">user_id</span> <span class="o">=</span> <span class="k">source</span><span class="p">.</span><span class="n">user_id</span>
+  <span class="k">WHEN</span> <span class="n">MATCHED</span> <span class="k">THEN</span> <span class="k">UPDATE</span> <span class="k">SET</span>
+    <span class="n">recommendations</span> <span class="o">=</span> <span class="k">source</span><span class="p">.</span><span class="n">recommendations</span><span class="p">,</span>
+    <span class="n">updated_at</span> <span class="o">=</span> <span class="k">source</span><span class="p">.</span><span class="n">updated_at</span>
+  <span class="k">WHEN</span> <span class="k">NOT</span> <span class="n">MATCHED</span> <span class="k">THEN</span> <span class="k">INSERT</span> <span class="p">(</span>
+    <span class="n">user_id</span><span class="p">,</span> <span class="n">recommendations</span><span class="p">,</span> <span class="n">updated_at</span>
+  <span class="p">)</span> <span class="k">VALUES</span> <span class="p">(</span>
+    <span class="k">source</span><span class="p">.</span><span class="n">user_id</span><span class="p">,</span> <span class="k">source</span><span class="p">.</span><span class="n">recommendations</span><span class="p">,</span> <span class="k">source</span><span class="p">.</span><span class="n">updated_at</span>
+  <span class="p">);</span>
+<span class="k">END</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<p>BigQuery 스트리밍을 활용하면 실시간으로 대용량 데이터를 처리하고 즉시 분석할 수 있습니다. 적절한 파티셔닝, 배치 처리, 버퍼링을 통해 성능을 최적화하고 안정적인 실시간 데이터 파이프라인을 구축할 수 있습니다.</p>
+
+
+  
+</section>
+
+
+  <div class="chapter-pager">
+
+    
+      
+      <a
+        href="/bigquery-workbook/chapters/030-data/020-external-table.html"
+        class="chapter-next "
+        aria-label="Next page: 빅쿼리 익스터널 테이블"
+        data-level="1.1"
+        data-path="/bigquery-workbook/chapters/030-data/020-external-table.html">
+        <div class="pager-arrow">
+          <i class="fa fa-arrow-right"></i>
+        </div>
+        <div class="pager-labels">
+          <div class="part">
+            Next:
+            
+              
+                Data
+                 &#8250;
+              
+              Chapter 12.
+            
+          </div>
+          <div class="chapter-label">
+            빅쿼리 익스터널 테이블
+          </div>
+        </div>
+      </a>
+    
+
+    
+      
+      <a
+        href="/bigquery-workbook/chapters/030-data/000-index.html"
+        class="chapter-prev "
+        aria-label="Previous page: Data"
+        data-level="1.1"
+        data-path="/bigquery-workbook/chapters/030-data/000-index.html">
+        <div class="pager-arrow">
+          <i class="fa fa-arrow-left"></i>
+        </div>
+        <div class="pager-labels">
+          <div class="part">
+            Previous:
+            
+              Part 3.
+            
+          </div>
+          <div class="chapter-label">
+            Data
+          </div>
+        </div>
+      </a>
+    
+
+    <div style="clear: both;"></div>
+  </div>
+  <!-- .chapter-pager -->
+
+
+
+              
+
+            </div>
+            <!-- .page-inner -->
+          </div>
+          <!-- .page-wrapper -->
+        </div>
+        <!-- .body-inner -->
+        <div class="page-footer">
+          <div class="google-colors">
+  <span class="blue"></span>
+  <span class="red"></span>
+  <span class="yellow"></span>
+  <span class="green"></span>
+</div>
+
+
+          <div class="bottom-nav">
+            <a href="/bigquery-workbook/index.html" class="book-title">BigQuery Workbook</a>
+            <span class="copyright">&copy; 2026 Seonghak Hong</span>
+          </div>
+
+          
+            <div class="copyright">
+              
+              
+              
+              &copy;
+              
+                
+                -
+              2026
+              Seonghak Hong
+              
+            </div>
+          
+
+        </div>
+        <!-- .chapter-footer -->
+
+      </div>
+      <!-- .book-body -->
+    </div>
+    <!-- .book --><!--
+<script src="/bigquery-workbook/assets/chapterbook/require.js"></script>
+<script src="/bigquery-workbook/assets/chapterbook/jquery-3.6.0.min.js"></script>
+-->
+
+<script src="/bigquery-workbook/assets/gitbook/gitbook.js"></script>
+<script src="/bigquery-workbook/assets/gitbook/theme.js"></script>
+
+<script src="/bigquery-workbook/assets/chapterbook/chapterbook.js"></script>
+
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+
+<!--
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-sharing/buttons.js"></script>
+-->
+
+<!-- <script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+<script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search.js"></script> -->
+
+<!-- // JG
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/jquery.mark.min.js"></script>
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/search.js"></script>
+-->
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.js"></script>
+
+<!--
+<script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+-->
+
+
+<script>
+      // var gitbook = gitbook || [];
+      gitbook.push(function() {
+        gitbook.page.hasChanged({
+  "page": {
+    "title": "Introduction",
+    "level": "1.1",
+    "depth": 1,
+    "dir": "ltr"
+  },
+
+  "config": {
+   "plugins": ["fontsettings"],
+    "styles": {
+      "ebook": "styles/ebook.css",
+      "epub": "styles/epub.css",
+      "mobi": "styles/mobi.css",
+      "pdf": "styles/pdf.css",
+      "print": "styles/print.css",
+      "website": "styles/website.css"
+    },
+    "pluginsConfig": {
+      "fontsettings": {
+        "family": "sans",
+        "size": 0,
+        "theme": "white"
+      },
+      "theme-default": {
+        "showLevel": false,
+        "styles": {
+          "ebook": "styles/ebook.css",
+          "epub": "styles/epub.css",
+          "mobi": "styles/mobi.css",
+          "pdf": "styles/pdf.css",
+          "print": "styles/print.css",
+          "website": "styles/website.css"
+        }
+      }
+    },
+    "theme": "default",
+    "author": "",
+    "pdf": {
+      "pageNumbers": true,
+      "fontSize": 12,
+      "fontFamily": "Arial",
+      "paperSize": "a4",
+      "chapterMark": "pagebreak",
+      "pageBreaksBefore": "/",
+      "margin": {
+        "right": 62,
+        "left": 62,
+        "top": 56,
+        "bottom": 56
+      }
+    },
+    "structure": {
+      "langs": "LANGS.md",
+      "readme": "README.md",
+    },
+    "variables": {},
+    "title": "BigQuery Workbook",
+    "language": "en",
+    "gitbook": "*"
+  },
+  "file": {
+    "path": "_chapters/030-data/010-streaming.md",
+    "mtime": "2026-01-21 20:14:15 +0900",
+    "type": "markdown"
+  },
+  "gitbook": {
+    "version": "",
+    "time": "2026-01-21 20:14:15 +0900"
+  },
+  "basePath": "/bigquery-workbook",
+  "book": {
+    "language": ""
+  }
+}
+);
+      });
+    </script>
+  </body>
+</html>

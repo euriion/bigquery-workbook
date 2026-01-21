@@ -1,0 +1,4510 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    
+<!-- 웹폰트 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google Sans (영문용) + Noto Sans KR (한글용) + Noto Serif (Serif 영문용) - Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<!-- 리디바탕 (Serif용) - 눈누 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/RIDIBatang/RIDIBatang.css" type="text/css"/>
+<!-- Cascadia Code (코드용) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@4.2.1/index.css" type="text/css"/>
+
+
+<meta charset="UTF-8">
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"><title>API 활용 · BigQuery Workbook</title><meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="description" content="BigQuery 기능에 대한 종합 문서 및 실습 예제">
+
+<meta name="generator" content="Jekyll (using jekyll-chapterbook theme)"><meta name="author" content="Seonghak Hong"><link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/style.css">
+<link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-fontsettings/website.css"><!--
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/search.css">
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.css">
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/rouge/colorful.css">
+  --><link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/custom.css">
+<link rel="stylesheet" href="/bigquery-workbook/assets/chapterbook/chapterbook.css">
+
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<!--
+<link
+  rel="apple-touch-icon-precomposed"
+  sizes="152x152"
+  href="/bigquery-workbook/assets/gitbook/images/apple-touch-icon-precomposed-152.png">
+-->
+
+
+
+
+
+
+<script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']]
+    },
+    svg: {
+      fontCache: 'global'
+    }
+  };
+</script>
+
+    
+      
+        <link rel="prev" href="/bigquery-workbook/chapters/080-workflow/020-dataform-ui.html" />
+      
+
+      
+        <link rel="next" href="/bigquery-workbook/chapters/090-migration/000-index.html" />
+      
+    
+
+  </head>
+  <body>
+    <div class="book">
+      
+  <div class="book-summary">
+    <nav role="navigation">
+      <div class="google-colors">
+        <span class="blue"></span>
+        <span class="red"></span>
+        <span class="yellow"></span>
+        <span class="green"></span>
+      </div>
+      <ul class="summary chapter-summary">
+
+        
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="/bigquery-workbook/index.html" class="">Home</a>
+            </li>
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="https://github.com/mz-seonghak/bigquery-workbook" class="">GitHub</a>
+            </li>
+          
+          <li class="divider"></li>
+        
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/contents.html">
+              
+              목차
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/010-core/000-index.html">
+              
+              Part 1: Core
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/010-slot.html">
+              
+                1.
+              
+              빅쿼리 슬롯
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/020-partition.html">
+              
+                2.
+              
+              빅쿼리 파티션
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/025-partition-timezone.html">
+              
+                3.
+              
+              빅쿼리 파티션 타임존
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/030-cluster.html">
+              
+                4.
+              
+              빅쿼리 클러스터
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/040-view.html">
+              
+                5.
+              
+              빅쿼리 뷰
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/050-materialized-view.html">
+              
+                6.
+              
+              빅쿼리 Materialized View
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/055-materialized-view-history.html">
+              
+                7.
+              
+              Materialized View 히스토리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/020-performance/000-index.html">
+              
+              Part 2: Performance
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/010-advanced-optimization.html">
+              
+                8.
+              
+              성능 최적화 고급
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/020-scan-cost-optimization.html">
+              
+                9.
+              
+              스캔 비용 최적화
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/030-scan-cost-caution.html">
+              
+                10.
+              
+              스캔 비용 주의사항
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/030-data/000-index.html">
+              
+              Part 3: Data
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/010-streaming.html">
+              
+                11.
+              
+              빅쿼리 스트리밍
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/020-external-table.html">
+              
+                12.
+              
+              빅쿼리 익스터널 테이블
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/030-json.html">
+              
+                13.
+              
+              빅쿼리 JSON 처리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/040-array-struct.html">
+              
+                14.
+              
+              빅쿼리 배열과 구조체
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/040-sql/000-index.html">
+              
+              Part 4: Sql
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/010-cte.html">
+              
+                15.
+              
+              빅쿼리 CTE
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/020-window-function.html">
+              
+                16.
+              
+              빅쿼리 윈도우 함수
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/030-geospatial.html">
+              
+                17.
+              
+              빅쿼리 지리공간 함수
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/040-ctas.html">
+              
+                18.
+              
+              빅쿼리 CTAS
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/050-ml/000-index.html">
+              
+              Part 5: Ml
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/050-ml/010-bigquery-ml.html">
+              
+                19.
+              
+              빅쿼리 ML
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/060-governance/000-index.html">
+              
+              Part 6: Governance
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/060-governance/010-data-governance.html">
+              
+                20.
+              
+              데이터 거버넌스
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/060-governance/020-security.html">
+              
+                21.
+              
+              보안 관리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/070-operations/000-index.html">
+              
+              Part 7: Operations
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/010-slot-pricing.html">
+              
+                22.
+              
+              슬롯 요금제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/020-slot-autoscaling.html">
+              
+                23.
+              
+              슬롯 자동 스케일링
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/030-monitoring.html">
+              
+                24.
+              
+              빅쿼리 모니터링
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/040-scheduled-query.html">
+              
+                25.
+              
+              스케줄된 쿼리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/080-workflow/000-index.html">
+              
+              Part 8: Workflow
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/010-dataform.html">
+              
+                26.
+              
+              빅쿼리 데이터폼
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/020-dataform-ui.html">
+              
+                27.
+              
+              데이터폼 UI
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter active">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/030-api.html">
+              
+                28.
+              
+              API 활용
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+              
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/090-migration/000-index.html">
+              
+              Part 9: Migration
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/010-oracle-procedure.html">
+              
+                29.
+              
+              Oracle 스토어드 프로시저 이관
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/020-oracle-function.html">
+              
+                30.
+              
+              Oracle Function 이관
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/030-duckdb.html">
+              
+                31.
+              
+              DuckDB 연동
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/100-examples/000-index.html">
+              
+              Part 10: Examples
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/100-examples/010-slot-examples.html">
+              
+                32.
+              
+              슬롯 관리 예제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/100-examples/020-partition-examples.html">
+              
+                33.
+              
+              파티션 활용 예제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+        
+          <li class="divider"></li>
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="https://cloud.google.com/bigquery/docs" class="">BigQuery 공식 문서</a>
+            </li>
+          
+        
+
+      </ul>
+    </nav>
+  </div>
+  
+
+      <div class="book-body">
+        <div class="book-header" role="navigation">
+          
+            <a
+              href="https://github.com/mz-seonghak/bigquery-workbook/edit/main/docs/_chapters/080-workflow/030-api.md"
+              target="_blank"
+              title="Edit on GitHub"
+              class="github-edit-link">
+              <i class="fa fa-github"></i>
+            </a>
+          
+          <h1>
+            <a href="/bigquery-workbook/index.html">BigQuery Workbook</a>
+          </h1>
+        </div>
+        <!-- .book-header -->
+
+        <div class="body-inner">
+          <div
+            class="page-wrapper"
+            tabindex="-1"
+            role="main">
+            <div class="page-inner ">
+
+              
+
+              
+
+
+
+
+  <nav aria-label="Breadcrumb" class="breadcrumb markdown-section">
+    <ul>
+      
+        
+          <li>
+              
+              <a href="/bigquery-workbook/contents.html">
+            
+              
+              Book
+            
+              </a>
+            
+          </li>
+      
+
+      
+        
+        <li >
+          
+            <a href="/bigquery-workbook/contents.html">
+          
+            Contents
+          
+            </a>
+          
+        </li>
+      
+
+      
+
+      
+        
+
+          
+            
+              <li class="breadcrumb-part">
+                
+                  <a href="/bigquery-workbook/chapters/080-workflow/000-index.html">
+                
+                Part 8: Workflow
+                
+                  </a>
+                
+              </li>
+            
+          
+
+          
+            <li class="no-arrow">
+              Chapter 28.
+            </li>
+          
+
+        
+      
+    </ul>
+  </nav>
+
+  
+    <h1
+      id="api"
+      data-level="1.1"
+      class="heading-chapter-title no_toc">API 활용</h1>
+  
+
+
+<section class="normal markdown-section">
+
+  
+    <div class="chapter-abstract color-callout-dark">
+      BigQuery API 프로그래밍
+    </div>
+  
+
+  
+
+  <p>BigQuery의 다양한 API를 활용한 프로그래밍 방식의 데이터 처리 방법을 다루는 가이드입니다.</p>
+
+<hr />
+
+<h2 id="목차">목차</h2>
+
+<ol>
+  <li><a href="#1-bigquery-api-개요">BigQuery API 개요</a></li>
+  <li><a href="#2-python-클라이언트-라이브러리">Python 클라이언트 라이브러리</a></li>
+  <li><a href="#3-javascriptnodejs-활용">JavaScript/Node.js 활용</a></li>
+  <li><a href="#4-rest-api-직접-호출">REST API 직접 호출</a></li>
+  <li><a href="#5-스트리밍-api">스트리밍 API</a></li>
+  <li><a href="#6-실제-활용-사례">실제 활용 사례</a></li>
+</ol>
+
+<hr />
+
+<h2 id="1-bigquery-api-개요">1. BigQuery API 개요</h2>
+
+<h3 id="11-지원하는-api-유형">1.1 지원하는 API 유형</h3>
+
+<ul>
+  <li><strong>REST API</strong>: HTTP 기반 직접 호출</li>
+  <li><strong>클라이언트 라이브러리</strong>: Python, Java, Node.js, Go 등</li>
+  <li><strong>gRPC API</strong>: 고성능 스트리밍</li>
+  <li><strong>Storage Write API</strong>: 고성능 스트리밍 삽입</li>
+</ul>
+
+<h3 id="12-인증-설정">1.2 인증 설정</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">google.cloud</span> <span class="kn">import</span> <span class="n">bigquery</span>
+<span class="kn">from</span> <span class="n">google.oauth2</span> <span class="kn">import</span> <span class="n">service_account</span>
+
+<span class="c1"># 서비스 계정 키 파일 사용
+</span><span class="n">credentials</span> <span class="o">=</span> <span class="n">service_account</span><span class="p">.</span><span class="n">Credentials</span><span class="p">.</span><span class="nf">from_service_account_file</span><span class="p">(</span>
+    <span class="sh">'</span><span class="s">path/to/service-account-key.json</span><span class="sh">'</span>
+<span class="p">)</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">bigquery</span><span class="p">.</span><span class="nc">Client</span><span class="p">(</span><span class="n">credentials</span><span class="o">=</span><span class="n">credentials</span><span class="p">,</span> <span class="n">project</span><span class="o">=</span><span class="sh">'</span><span class="s">your-project-id</span><span class="sh">'</span><span class="p">)</span>
+
+<span class="c1"># 기본 인증 (gcloud auth application-default login 사용)
+</span><span class="n">client</span> <span class="o">=</span> <span class="n">bigquery</span><span class="p">.</span><span class="nc">Client</span><span class="p">()</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="2-python-클라이언트-라이브러리">2. Python 클라이언트 라이브러리</h2>
+
+<h3 id="21-기본-쿼리-실행">2.1 기본 쿼리 실행</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">google.cloud</span> <span class="kn">import</span> <span class="n">bigquery</span>
+<span class="kn">import</span> <span class="n">pandas</span> <span class="k">as</span> <span class="n">pd</span>
+
+<span class="k">def</span> <span class="nf">run_query</span><span class="p">(</span><span class="n">sql_query</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">기본 쿼리 실행</span><span class="sh">"""</span>
+    <span class="n">client</span> <span class="o">=</span> <span class="n">bigquery</span><span class="p">.</span><span class="nc">Client</span><span class="p">()</span>
+    
+    <span class="c1"># 쿼리 실행
+</span>    <span class="n">query_job</span> <span class="o">=</span> <span class="n">client</span><span class="p">.</span><span class="nf">query</span><span class="p">(</span><span class="n">sql_query</span><span class="p">)</span>
+    
+    <span class="c1"># 결과 가져오기
+</span>    <span class="n">results</span> <span class="o">=</span> <span class="n">query_job</span><span class="p">.</span><span class="nf">result</span><span class="p">()</span>
+    
+    <span class="c1"># DataFrame으로 변환
+</span>    <span class="n">df</span> <span class="o">=</span> <span class="n">results</span><span class="p">.</span><span class="nf">to_dataframe</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">df</span>
+
+<span class="c1"># 사용 예시
+</span><span class="n">sql</span> <span class="o">=</span> <span class="sh">"""</span><span class="s">
+    SELECT 
+        customer_id,
+        SUM(order_amount) as total_amount
+    FROM `project.dataset.orders`
+    WHERE order_date &gt;= </span><span class="sh">'</span><span class="s">2024-01-01</span><span class="sh">'</span><span class="s">
+    GROUP BY customer_id
+    ORDER BY total_amount DESC
+    LIMIT 10
+</span><span class="sh">"""</span>
+
+<span class="n">top_customers</span> <span class="o">=</span> <span class="nf">run_query</span><span class="p">(</span><span class="n">sql</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="n">top_customers</span><span class="p">)</span>
+</code></pre></div></div>
+
+<h3 id="22-테이블-생성-및-데이터-로드">2.2 테이블 생성 및 데이터 로드</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">create_table_from_dataframe</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">table_id</span><span class="p">,</span> <span class="n">schema</span><span class="o">=</span><span class="bp">None</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">DataFrame에서 테이블 생성</span><span class="sh">"""</span>
+    <span class="n">client</span> <span class="o">=</span> <span class="n">bigquery</span><span class="p">.</span><span class="nc">Client</span><span class="p">()</span>
+    
+    <span class="c1"># 작업 구성
+</span>    <span class="n">job_config</span> <span class="o">=</span> <span class="n">bigquery</span><span class="p">.</span><span class="nc">LoadJobConfig</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">schema</span><span class="p">:</span>
+        <span class="n">job_config</span><span class="p">.</span><span class="n">schema</span> <span class="o">=</span> <span class="n">schema</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">job_config</span><span class="p">.</span><span class="n">autodetect</span> <span class="o">=</span> <span class="bp">True</span>
+    
+    <span class="c1"># 기존 테이블 덮어쓰기
+</span>    <span class="n">job_config</span><span class="p">.</span><span class="n">write_disposition</span> <span class="o">=</span> <span class="n">bigquery</span><span class="p">.</span><span class="n">WriteDisposition</span><span class="p">.</span><span class="n">WRITE_TRUNCATE</span>
+    
+    <span class="c1"># 데이터 로드
+</span>    <span class="n">job</span> <span class="o">=</span> <span class="n">client</span><span class="p">.</span><span class="nf">load_table_from_dataframe</span><span class="p">(</span>
+        <span class="n">df</span><span class="p">,</span> <span class="n">table_id</span><span class="p">,</span> <span class="n">job_config</span><span class="o">=</span><span class="n">job_config</span>
+    <span class="p">)</span>
+    <span class="n">job</span><span class="p">.</span><span class="nf">result</span><span class="p">()</span>  <span class="c1"># 작업 완료까지 대기
+</span>    
+    <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Loaded </span><span class="si">{</span><span class="n">job</span><span class="p">.</span><span class="n">output_rows</span><span class="si">}</span><span class="s"> rows into </span><span class="si">{</span><span class="n">table_id</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+
+<span class="c1"># 사용 예시
+</span><span class="kn">import</span> <span class="n">pandas</span> <span class="k">as</span> <span class="n">pd</span>
+
+<span class="n">sample_data</span> <span class="o">=</span> <span class="n">pd</span><span class="p">.</span><span class="nc">DataFrame</span><span class="p">({</span>
+    <span class="sh">'</span><span class="s">customer_id</span><span class="sh">'</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+    <span class="sh">'</span><span class="s">customer_name</span><span class="sh">'</span><span class="p">:</span> <span class="p">[</span><span class="sh">'</span><span class="s">Alice</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">Bob</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">Charlie</span><span class="sh">'</span><span class="p">],</span>
+    <span class="sh">'</span><span class="s">signup_date</span><span class="sh">'</span><span class="p">:</span> <span class="p">[</span><span class="sh">'</span><span class="s">2024-01-01</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">2024-01-02</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">2024-01-03</span><span class="sh">'</span><span class="p">]</span>
+<span class="p">})</span>
+
+<span class="nf">create_table_from_dataframe</span><span class="p">(</span>
+    <span class="n">sample_data</span><span class="p">,</span> 
+    <span class="sh">'</span><span class="s">project.dataset.customers</span><span class="sh">'</span>
+<span class="p">)</span>
+</code></pre></div></div>
+
+<h3 id="23-배치-작업-관리">2.3 배치 작업 관리</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">run_batch_queries</span><span class="p">(</span><span class="n">queries</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">여러 쿼리를 배치로 실행</span><span class="sh">"""</span>
+    <span class="n">client</span> <span class="o">=</span> <span class="n">bigquery</span><span class="p">.</span><span class="nc">Client</span><span class="p">()</span>
+    <span class="n">jobs</span> <span class="o">=</span> <span class="p">[]</span>
+    
+    <span class="c1"># 모든 쿼리 시작
+</span>    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">query</span> <span class="ow">in</span> <span class="nf">enumerate</span><span class="p">(</span><span class="n">queries</span><span class="p">):</span>
+        <span class="n">job_config</span> <span class="o">=</span> <span class="n">bigquery</span><span class="p">.</span><span class="nc">QueryJobConfig</span><span class="p">(</span>
+            <span class="n">job_id</span><span class="o">=</span><span class="sa">f</span><span class="sh">"</span><span class="s">batch_job_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s">_</span><span class="si">{</span><span class="nf">int</span><span class="p">(</span><span class="n">time</span><span class="p">.</span><span class="nf">time</span><span class="p">())</span><span class="si">}</span><span class="sh">"</span>
+        <span class="p">)</span>
+        <span class="n">job</span> <span class="o">=</span> <span class="n">client</span><span class="p">.</span><span class="nf">query</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">job_config</span><span class="o">=</span><span class="n">job_config</span><span class="p">)</span>
+        <span class="n">jobs</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">job</span><span class="p">)</span>
+        <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Started job: </span><span class="si">{</span><span class="n">job</span><span class="p">.</span><span class="n">job_id</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+    
+    <span class="c1"># 모든 작업 완료 대기
+</span>    <span class="n">results</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">job</span> <span class="ow">in</span> <span class="n">jobs</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">job</span><span class="p">.</span><span class="nf">result</span><span class="p">()</span>
+        <span class="n">results</span><span class="p">.</span><span class="nf">append</span><span class="p">({</span>
+            <span class="sh">'</span><span class="s">job_id</span><span class="sh">'</span><span class="p">:</span> <span class="n">job</span><span class="p">.</span><span class="n">job_id</span><span class="p">,</span>
+            <span class="sh">'</span><span class="s">state</span><span class="sh">'</span><span class="p">:</span> <span class="n">job</span><span class="p">.</span><span class="n">state</span><span class="p">,</span>
+            <span class="sh">'</span><span class="s">total_bytes_processed</span><span class="sh">'</span><span class="p">:</span> <span class="n">job</span><span class="p">.</span><span class="n">total_bytes_processed</span><span class="p">,</span>
+            <span class="sh">'</span><span class="s">rows</span><span class="sh">'</span><span class="p">:</span> <span class="p">[</span><span class="nf">dict</span><span class="p">(</span><span class="n">row</span><span class="p">)</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">result</span><span class="p">]</span>
+        <span class="p">})</span>
+    
+    <span class="k">return</span> <span class="n">results</span>
+
+<span class="c1"># 사용 예시
+</span><span class="n">batch_queries</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="sh">"</span><span class="s">SELECT COUNT(*) as total_orders FROM `project.dataset.orders`</span><span class="sh">"</span><span class="p">,</span>
+    <span class="sh">"</span><span class="s">SELECT COUNT(DISTINCT customer_id) as unique_customers FROM `project.dataset.orders`</span><span class="sh">"</span><span class="p">,</span>
+    <span class="sh">"</span><span class="s">SELECT AVG(order_amount) as avg_order_amount FROM `project.dataset.orders`</span><span class="sh">"</span>
+<span class="p">]</span>
+
+<span class="n">batch_results</span> <span class="o">=</span> <span class="nf">run_batch_queries</span><span class="p">(</span><span class="n">batch_queries</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">batch_results</span><span class="p">:</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Job </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="sh">'</span><span class="s">job_id</span><span class="sh">'</span><span class="p">]</span><span class="si">}</span><span class="s">: </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="sh">'</span><span class="s">rows</span><span class="sh">'</span><span class="p">]</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+</code></pre></div></div>
+
+<h3 id="24-동적-쿼리-생성">2.4 동적 쿼리 생성</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">DynamicQueryBuilder</span><span class="p">:</span>
+    <span class="sh">"""</span><span class="s">동적 쿼리 빌더 클래스</span><span class="sh">"""</span>
+    
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">base_table</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">base_table</span> <span class="o">=</span> <span class="n">base_table</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">select_fields</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">where_conditions</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">group_by_fields</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">order_by_fields</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">limit_count</span> <span class="o">=</span> <span class="bp">None</span>
+    
+    <span class="k">def</span> <span class="nf">select</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="o">*</span><span class="n">fields</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">select_fields</span><span class="p">.</span><span class="nf">extend</span><span class="p">(</span><span class="n">fields</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">self</span>
+    
+    <span class="k">def</span> <span class="nf">where</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">condition</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">where_conditions</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">condition</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">self</span>
+    
+    <span class="k">def</span> <span class="nf">group_by</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="o">*</span><span class="n">fields</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">group_by_fields</span><span class="p">.</span><span class="nf">extend</span><span class="p">(</span><span class="n">fields</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">self</span>
+    
+    <span class="k">def</span> <span class="nf">order_by</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">field</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="sh">'</span><span class="s">ASC</span><span class="sh">'</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">order_by_fields</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="si">{</span><span class="n">field</span><span class="si">}</span><span class="s"> </span><span class="si">{</span><span class="n">direction</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">self</span>
+    
+    <span class="k">def</span> <span class="nf">limit</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">count</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">limit_count</span> <span class="o">=</span> <span class="n">count</span>
+        <span class="k">return</span> <span class="n">self</span>
+    
+    <span class="k">def</span> <span class="nf">build</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="sh">"""</span><span class="s">쿼리 문자열 생성</span><span class="sh">"""</span>
+        <span class="n">query_parts</span> <span class="o">=</span> <span class="p">[]</span>
+        
+        <span class="c1"># SELECT
+</span>        <span class="n">select_clause</span> <span class="o">=</span> <span class="sh">"</span><span class="s">SELECT </span><span class="sh">"</span> <span class="o">+</span> <span class="sh">"</span><span class="s">, </span><span class="sh">"</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">select_fields</span> <span class="ow">or</span> <span class="p">[</span><span class="sh">"</span><span class="s">*</span><span class="sh">"</span><span class="p">])</span>
+        <span class="n">query_parts</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">select_clause</span><span class="p">)</span>
+        
+        <span class="c1"># FROM
+</span>        <span class="n">query_parts</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">FROM `</span><span class="si">{</span><span class="n">self</span><span class="p">.</span><span class="n">base_table</span><span class="si">}</span><span class="s">`</span><span class="sh">"</span><span class="p">)</span>
+        
+        <span class="c1"># WHERE
+</span>        <span class="k">if</span> <span class="n">self</span><span class="p">.</span><span class="n">where_conditions</span><span class="p">:</span>
+            <span class="n">where_clause</span> <span class="o">=</span> <span class="sh">"</span><span class="s">WHERE </span><span class="sh">"</span> <span class="o">+</span> <span class="sh">"</span><span class="s"> AND </span><span class="sh">"</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">where_conditions</span><span class="p">)</span>
+            <span class="n">query_parts</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">where_clause</span><span class="p">)</span>
+        
+        <span class="c1"># GROUP BY
+</span>        <span class="k">if</span> <span class="n">self</span><span class="p">.</span><span class="n">group_by_fields</span><span class="p">:</span>
+            <span class="n">group_clause</span> <span class="o">=</span> <span class="sh">"</span><span class="s">GROUP BY </span><span class="sh">"</span> <span class="o">+</span> <span class="sh">"</span><span class="s">, </span><span class="sh">"</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">group_by_fields</span><span class="p">)</span>
+            <span class="n">query_parts</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">group_clause</span><span class="p">)</span>
+        
+        <span class="c1"># ORDER BY
+</span>        <span class="k">if</span> <span class="n">self</span><span class="p">.</span><span class="n">order_by_fields</span><span class="p">:</span>
+            <span class="n">order_clause</span> <span class="o">=</span> <span class="sh">"</span><span class="s">ORDER BY </span><span class="sh">"</span> <span class="o">+</span> <span class="sh">"</span><span class="s">, </span><span class="sh">"</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">order_by_fields</span><span class="p">)</span>
+            <span class="n">query_parts</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">order_clause</span><span class="p">)</span>
+        
+        <span class="c1"># LIMIT
+</span>        <span class="k">if</span> <span class="n">self</span><span class="p">.</span><span class="n">limit_count</span><span class="p">:</span>
+            <span class="n">query_parts</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">LIMIT </span><span class="si">{</span><span class="n">self</span><span class="p">.</span><span class="n">limit_count</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+        
+        <span class="k">return</span> <span class="sh">"</span><span class="se">\n</span><span class="sh">"</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="n">query_parts</span><span class="p">)</span>
+    
+    <span class="k">def</span> <span class="nf">execute</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="sh">"""</span><span class="s">쿼리 실행</span><span class="sh">"""</span>
+        <span class="n">client</span> <span class="o">=</span> <span class="n">bigquery</span><span class="p">.</span><span class="nc">Client</span><span class="p">()</span>
+        <span class="n">query</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">build</span><span class="p">()</span>
+        <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Executing query:</span><span class="se">\n</span><span class="si">{</span><span class="n">query</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">client</span><span class="p">.</span><span class="nf">query</span><span class="p">(</span><span class="n">query</span><span class="p">).</span><span class="nf">result</span><span class="p">().</span><span class="nf">to_dataframe</span><span class="p">()</span>
+
+<span class="c1"># 사용 예시
+</span><span class="n">builder</span> <span class="o">=</span> <span class="nc">DynamicQueryBuilder</span><span class="p">(</span><span class="sh">'</span><span class="s">project.dataset.orders</span><span class="sh">'</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="p">(</span><span class="n">builder</span>
+    <span class="p">.</span><span class="nf">select</span><span class="p">(</span><span class="sh">'</span><span class="s">customer_id</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">SUM(order_amount) as total_spent</span><span class="sh">'</span><span class="p">)</span>
+    <span class="p">.</span><span class="nf">where</span><span class="p">(</span><span class="sh">'</span><span class="s">order_date &gt;= </span><span class="sh">"</span><span class="s">2024-01-01</span><span class="sh">"'</span><span class="p">)</span>
+    <span class="p">.</span><span class="nf">where</span><span class="p">(</span><span class="sh">'</span><span class="s">order_amount &gt; 100</span><span class="sh">'</span><span class="p">)</span>
+    <span class="p">.</span><span class="nf">group_by</span><span class="p">(</span><span class="sh">'</span><span class="s">customer_id</span><span class="sh">'</span><span class="p">)</span>
+    <span class="p">.</span><span class="nf">order_by</span><span class="p">(</span><span class="sh">'</span><span class="s">total_spent</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">DESC</span><span class="sh">'</span><span class="p">)</span>
+    <span class="p">.</span><span class="nf">limit</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+    <span class="p">.</span><span class="nf">execute</span><span class="p">()</span>
+<span class="p">)</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="3-javascriptnodejs-활용">3. JavaScript/Node.js 활용</h2>
+
+<h3 id="31-기본-설정">3.1 기본 설정</h3>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// npm install @google-cloud/bigquery</span>
+
+<span class="kd">const</span> <span class="p">{</span> <span class="nx">BigQuery</span> <span class="p">}</span> <span class="o">=</span> <span class="nf">require</span><span class="p">(</span><span class="dl">'</span><span class="s1">@google-cloud/bigquery</span><span class="dl">'</span><span class="p">);</span>
+
+<span class="c1">// 클라이언트 초기화</span>
+<span class="kd">const</span> <span class="nx">bigquery</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">BigQuery</span><span class="p">({</span>
+    <span class="na">projectId</span><span class="p">:</span> <span class="dl">'</span><span class="s1">your-project-id</span><span class="dl">'</span><span class="p">,</span>
+    <span class="na">keyFilename</span><span class="p">:</span> <span class="dl">'</span><span class="s1">path/to/service-account-key.json</span><span class="dl">'</span>
+<span class="p">});</span>
+
+<span class="k">async</span> <span class="kd">function</span> <span class="nf">runQuery</span><span class="p">(</span><span class="nx">sqlQuery</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">options</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="na">query</span><span class="p">:</span> <span class="nx">sqlQuery</span><span class="p">,</span>
+        <span class="na">location</span><span class="p">:</span> <span class="dl">'</span><span class="s1">US</span><span class="dl">'</span><span class="p">,</span>
+    <span class="p">};</span>
+
+    <span class="k">try</span> <span class="p">{</span>
+        <span class="kd">const</span> <span class="p">[</span><span class="nx">job</span><span class="p">]</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">bigquery</span><span class="p">.</span><span class="nf">createQueryJob</span><span class="p">(</span><span class="nx">options</span><span class="p">);</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="s2">`Job </span><span class="p">${</span><span class="nx">job</span><span class="p">.</span><span class="nx">id</span><span class="p">}</span><span class="s2"> started.`</span><span class="p">);</span>
+
+        <span class="kd">const</span> <span class="p">[</span><span class="nx">rows</span><span class="p">]</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">job</span><span class="p">.</span><span class="nf">getQueryResults</span><span class="p">();</span>
+        <span class="k">return</span> <span class="nx">rows</span><span class="p">;</span>
+    <span class="p">}</span> <span class="k">catch </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nf">error</span><span class="p">(</span><span class="dl">'</span><span class="s1">Query failed:</span><span class="dl">'</span><span class="p">,</span> <span class="nx">error</span><span class="p">);</span>
+        <span class="k">throw</span> <span class="nx">error</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// 사용 예시</span>
+<span class="k">async</span> <span class="kd">function</span> <span class="nf">getTopCustomers</span><span class="p">()</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">query</span> <span class="o">=</span> <span class="s2">`
+        SELECT 
+            customer_id,
+            SUM(order_amount) as total_amount
+        FROM </span><span class="se">\`</span><span class="s2">project.dataset.orders</span><span class="se">\`</span><span class="s2">
+        GROUP BY customer_id
+        ORDER BY total_amount DESC
+        LIMIT 5
+    `</span><span class="p">;</span>
+    
+    <span class="kd">const</span> <span class="nx">rows</span> <span class="o">=</span> <span class="k">await</span> <span class="nf">runQuery</span><span class="p">(</span><span class="nx">query</span><span class="p">);</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">'</span><span class="s1">Top customers:</span><span class="dl">'</span><span class="p">);</span>
+    <span class="nx">rows</span><span class="p">.</span><span class="nf">forEach</span><span class="p">(</span><span class="nx">row</span> <span class="o">=&gt;</span> <span class="p">{</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="s2">`Customer </span><span class="p">${</span><span class="nx">row</span><span class="p">.</span><span class="nx">customer_id</span><span class="p">}</span><span class="s2">: $</span><span class="p">${</span><span class="nx">row</span><span class="p">.</span><span class="nx">total_amount</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
+    <span class="p">});</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="32-스트리밍-삽입">3.2 스트리밍 삽입</h3>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">async</span> <span class="kd">function</span> <span class="nf">streamData</span><span class="p">(</span><span class="nx">tableId</span><span class="p">,</span> <span class="nx">data</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">const</span> <span class="nx">dataset</span> <span class="o">=</span> <span class="nx">bigquery</span><span class="p">.</span><span class="nf">dataset</span><span class="p">(</span><span class="dl">'</span><span class="s1">your-dataset</span><span class="dl">'</span><span class="p">);</span>
+    <span class="kd">const</span> <span class="nx">table</span> <span class="o">=</span> <span class="nx">dataset</span><span class="p">.</span><span class="nf">table</span><span class="p">(</span><span class="nx">tableId</span><span class="p">);</span>
+
+    <span class="k">try</span> <span class="p">{</span>
+        <span class="k">await</span> <span class="nx">table</span><span class="p">.</span><span class="nf">insert</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="s2">`Inserted </span><span class="p">${</span><span class="nx">data</span><span class="p">.</span><span class="nx">length</span><span class="p">}</span><span class="s2"> rows`</span><span class="p">);</span>
+    <span class="p">}</span> <span class="k">catch </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">if </span><span class="p">(</span><span class="nx">error</span><span class="p">.</span><span class="nx">name</span> <span class="o">===</span> <span class="dl">'</span><span class="s1">PartialFailureError</span><span class="dl">'</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">'</span><span class="s1">Some rows failed to insert:</span><span class="dl">'</span><span class="p">);</span>
+            <span class="nx">error</span><span class="p">.</span><span class="nx">errors</span><span class="p">.</span><span class="nf">forEach</span><span class="p">(</span><span class="nx">err</span> <span class="o">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">err</span><span class="p">));</span>
+        <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+            <span class="nx">console</span><span class="p">.</span><span class="nf">error</span><span class="p">(</span><span class="dl">'</span><span class="s1">Insert failed:</span><span class="dl">'</span><span class="p">,</span> <span class="nx">error</span><span class="p">);</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// 사용 예시</span>
+<span class="kd">const</span> <span class="nx">eventData</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span>
+        <span class="na">user_id</span><span class="p">:</span> <span class="dl">'</span><span class="s1">12345</span><span class="dl">'</span><span class="p">,</span>
+        <span class="na">event_type</span><span class="p">:</span> <span class="dl">'</span><span class="s1">page_view</span><span class="dl">'</span><span class="p">,</span>
+        <span class="na">timestamp</span><span class="p">:</span> <span class="k">new</span> <span class="nc">Date</span><span class="p">().</span><span class="nf">toISOString</span><span class="p">(),</span>
+        <span class="na">properties</span><span class="p">:</span> <span class="p">{</span> <span class="na">page</span><span class="p">:</span> <span class="dl">'</span><span class="s1">/home</span><span class="dl">'</span> <span class="p">}</span>
+    <span class="p">},</span>
+    <span class="p">{</span>
+        <span class="na">user_id</span><span class="p">:</span> <span class="dl">'</span><span class="s1">67890</span><span class="dl">'</span><span class="p">,</span> 
+        <span class="na">event_type</span><span class="p">:</span> <span class="dl">'</span><span class="s1">click</span><span class="dl">'</span><span class="p">,</span>
+        <span class="na">timestamp</span><span class="p">:</span> <span class="k">new</span> <span class="nc">Date</span><span class="p">().</span><span class="nf">toISOString</span><span class="p">(),</span>
+        <span class="na">properties</span><span class="p">:</span> <span class="p">{</span> <span class="na">button</span><span class="p">:</span> <span class="dl">'</span><span class="s1">signup</span><span class="dl">'</span> <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">];</span>
+
+<span class="nf">streamData</span><span class="p">(</span><span class="dl">'</span><span class="s1">events</span><span class="dl">'</span><span class="p">,</span> <span class="nx">eventData</span><span class="p">);</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="4-rest-api-직접-호출">4. REST API 직접 호출</h2>
+
+<h3 id="41-http-요청-예시">4.1 HTTP 요청 예시</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">requests</span>
+<span class="kn">import</span> <span class="n">json</span>
+<span class="kn">from</span> <span class="n">google.auth.transport.requests</span> <span class="kn">import</span> <span class="n">Request</span>
+<span class="kn">from</span> <span class="n">google.oauth2</span> <span class="kn">import</span> <span class="n">service_account</span>
+
+<span class="k">def</span> <span class="nf">get_access_token</span><span class="p">():</span>
+    <span class="sh">"""</span><span class="s">액세스 토큰 획득</span><span class="sh">"""</span>
+    <span class="n">credentials</span> <span class="o">=</span> <span class="n">service_account</span><span class="p">.</span><span class="n">Credentials</span><span class="p">.</span><span class="nf">from_service_account_file</span><span class="p">(</span>
+        <span class="sh">'</span><span class="s">path/to/service-account-key.json</span><span class="sh">'</span><span class="p">,</span>
+        <span class="n">scopes</span><span class="o">=</span><span class="p">[</span><span class="sh">'</span><span class="s">https://www.googleapis.com/auth/bigquery</span><span class="sh">'</span><span class="p">]</span>
+    <span class="p">)</span>
+    <span class="n">credentials</span><span class="p">.</span><span class="nf">refresh</span><span class="p">(</span><span class="nc">Request</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">credentials</span><span class="p">.</span><span class="n">token</span>
+
+<span class="k">def</span> <span class="nf">run_query_rest_api</span><span class="p">(</span><span class="n">project_id</span><span class="p">,</span> <span class="n">sql_query</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">REST API로 쿼리 실행</span><span class="sh">"""</span>
+    <span class="n">token</span> <span class="o">=</span> <span class="nf">get_access_token</span><span class="p">()</span>
+    
+    <span class="n">url</span> <span class="o">=</span> <span class="sa">f</span><span class="sh">'</span><span class="s">https://bigquery.googleapis.com/bigquery/v2/projects/</span><span class="si">{</span><span class="n">project_id</span><span class="si">}</span><span class="s">/queries</span><span class="sh">'</span>
+    
+    <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="sh">'</span><span class="s">Authorization</span><span class="sh">'</span><span class="p">:</span> <span class="sa">f</span><span class="sh">'</span><span class="s">Bearer </span><span class="si">{</span><span class="n">token</span><span class="si">}</span><span class="sh">'</span><span class="p">,</span>
+        <span class="sh">'</span><span class="s">Content-Type</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">application/json</span><span class="sh">'</span>
+    <span class="p">}</span>
+    
+    <span class="n">payload</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="sh">'</span><span class="s">query</span><span class="sh">'</span><span class="p">:</span> <span class="n">sql_query</span><span class="p">,</span>
+        <span class="sh">'</span><span class="s">useLegacySql</span><span class="sh">'</span><span class="p">:</span> <span class="bp">False</span><span class="p">,</span>
+        <span class="sh">'</span><span class="s">maxResults</span><span class="sh">'</span><span class="p">:</span> <span class="mi">1000</span>
+    <span class="p">}</span>
+    
+    <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="p">.</span><span class="nf">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="n">payload</span><span class="p">)</span>
+    
+    <span class="k">if</span> <span class="n">response</span><span class="p">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">200</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">response</span><span class="p">.</span><span class="nf">json</span><span class="p">()</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="nc">Exception</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Query failed: </span><span class="si">{</span><span class="n">response</span><span class="p">.</span><span class="n">text</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+
+<span class="c1"># 사용 예시
+</span><span class="n">result</span> <span class="o">=</span> <span class="nf">run_query_rest_api</span><span class="p">(</span>
+    <span class="sh">'</span><span class="s">your-project-id</span><span class="sh">'</span><span class="p">,</span>
+    <span class="sh">'</span><span class="s">SELECT COUNT(*) as total FROM `project.dataset.table`</span><span class="sh">'</span>
+<span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="n">json</span><span class="p">.</span><span class="nf">dumps</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+</code></pre></div></div>
+
+<h3 id="42-테이블-메타데이터-조회">4.2 테이블 메타데이터 조회</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">get_table_metadata</span><span class="p">(</span><span class="n">project_id</span><span class="p">,</span> <span class="n">dataset_id</span><span class="p">,</span> <span class="n">table_id</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">테이블 메타데이터 조회</span><span class="sh">"""</span>
+    <span class="n">token</span> <span class="o">=</span> <span class="nf">get_access_token</span><span class="p">()</span>
+    
+    <span class="n">url</span> <span class="o">=</span> <span class="sa">f</span><span class="sh">'</span><span class="s">https://bigquery.googleapis.com/bigquery/v2/projects/</span><span class="si">{</span><span class="n">project_id</span><span class="si">}</span><span class="s">/datasets/</span><span class="si">{</span><span class="n">dataset_id</span><span class="si">}</span><span class="s">/tables/</span><span class="si">{</span><span class="n">table_id</span><span class="si">}</span><span class="sh">'</span>
+    
+    <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="sh">'</span><span class="s">Authorization</span><span class="sh">'</span><span class="p">:</span> <span class="sa">f</span><span class="sh">'</span><span class="s">Bearer </span><span class="si">{</span><span class="n">token</span><span class="si">}</span><span class="sh">'</span><span class="p">}</span>
+    
+    <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span>
+    
+    <span class="k">if</span> <span class="n">response</span><span class="p">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">200</span><span class="p">:</span>
+        <span class="n">metadata</span> <span class="o">=</span> <span class="n">response</span><span class="p">.</span><span class="nf">json</span><span class="p">()</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="sh">'</span><span class="s">table_id</span><span class="sh">'</span><span class="p">:</span> <span class="n">metadata</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="sh">'</span><span class="s">id</span><span class="sh">'</span><span class="p">),</span>
+            <span class="sh">'</span><span class="s">description</span><span class="sh">'</span><span class="p">:</span> <span class="n">metadata</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="sh">'</span><span class="s">description</span><span class="sh">'</span><span class="p">),</span>
+            <span class="sh">'</span><span class="s">num_rows</span><span class="sh">'</span><span class="p">:</span> <span class="n">metadata</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="sh">'</span><span class="s">numRows</span><span class="sh">'</span><span class="p">),</span>
+            <span class="sh">'</span><span class="s">num_bytes</span><span class="sh">'</span><span class="p">:</span> <span class="n">metadata</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="sh">'</span><span class="s">numBytes</span><span class="sh">'</span><span class="p">),</span>
+            <span class="sh">'</span><span class="s">creation_time</span><span class="sh">'</span><span class="p">:</span> <span class="n">metadata</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="sh">'</span><span class="s">creationTime</span><span class="sh">'</span><span class="p">),</span>
+            <span class="sh">'</span><span class="s">last_modified</span><span class="sh">'</span><span class="p">:</span> <span class="n">metadata</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="sh">'</span><span class="s">lastModifiedTime</span><span class="sh">'</span><span class="p">),</span>
+            <span class="sh">'</span><span class="s">schema_fields</span><span class="sh">'</span><span class="p">:</span> <span class="nf">len</span><span class="p">(</span><span class="n">metadata</span><span class="p">.</span><span class="nf">get</span><span class="p">(</span><span class="sh">'</span><span class="s">schema</span><span class="sh">'</span><span class="p">,</span> <span class="p">{}).</span><span class="nf">get</span><span class="p">(</span><span class="sh">'</span><span class="s">fields</span><span class="sh">'</span><span class="p">,</span> <span class="p">[]))</span>
+        <span class="p">}</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="nc">Exception</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Failed to get metadata: </span><span class="si">{</span><span class="n">response</span><span class="p">.</span><span class="n">text</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+
+<span class="c1"># 사용 예시
+</span><span class="n">metadata</span> <span class="o">=</span> <span class="nf">get_table_metadata</span><span class="p">(</span><span class="sh">'</span><span class="s">project</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">dataset</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">table</span><span class="sh">'</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Table has </span><span class="si">{</span><span class="n">metadata</span><span class="p">[</span><span class="sh">'</span><span class="s">num_rows</span><span class="sh">'</span><span class="p">]</span><span class="si">}</span><span class="s"> rows and </span><span class="si">{</span><span class="n">metadata</span><span class="p">[</span><span class="sh">'</span><span class="s">schema_fields</span><span class="sh">'</span><span class="p">]</span><span class="si">}</span><span class="s"> columns</span><span class="sh">"</span><span class="p">)</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="5-스트리밍-api">5. 스트리밍 API</h2>
+
+<h3 id="51-storage-write-api-활용">5.1 Storage Write API 활용</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">google.cloud</span> <span class="kn">import</span> <span class="n">bigquery_storage_v1</span>
+<span class="kn">from</span> <span class="n">google.cloud.bigquery_storage_v1</span> <span class="kn">import</span> <span class="n">types</span>
+<span class="kn">from</span> <span class="n">google.cloud.bigquery_storage_v1</span> <span class="kn">import</span> <span class="n">writer</span>
+<span class="kn">import</span> <span class="n">json</span>
+
+<span class="k">def</span> <span class="nf">stream_data_storage_api</span><span class="p">(</span><span class="n">project_id</span><span class="p">,</span> <span class="n">dataset_id</span><span class="p">,</span> <span class="n">table_id</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+    <span class="sh">"""</span><span class="s">Storage Write API를 사용한 고성능 스트리밍</span><span class="sh">"""</span>
+    
+    <span class="n">client</span> <span class="o">=</span> <span class="n">bigquery_storage_v1</span><span class="p">.</span><span class="nc">BigQueryWriteClient</span><span class="p">()</span>
+    <span class="n">table_path</span> <span class="o">=</span> <span class="n">client</span><span class="p">.</span><span class="nf">table_path</span><span class="p">(</span><span class="n">project_id</span><span class="p">,</span> <span class="n">dataset_id</span><span class="p">,</span> <span class="n">table_id</span><span class="p">)</span>
+    
+    <span class="c1"># 스트림 생성
+</span>    <span class="n">write_stream</span> <span class="o">=</span> <span class="n">types</span><span class="p">.</span><span class="nc">WriteStream</span><span class="p">()</span>
+    <span class="n">write_stream</span><span class="p">.</span><span class="n">type_</span> <span class="o">=</span> <span class="n">types</span><span class="p">.</span><span class="n">WriteStream</span><span class="p">.</span><span class="n">Type</span><span class="p">.</span><span class="n">COMMITTED</span>
+    <span class="n">write_stream</span> <span class="o">=</span> <span class="n">client</span><span class="p">.</span><span class="nf">create_write_stream</span><span class="p">(</span>
+        <span class="n">parent</span><span class="o">=</span><span class="n">table_path</span><span class="p">,</span>
+        <span class="n">write_stream</span><span class="o">=</span><span class="n">write_stream</span>
+    <span class="p">)</span>
+    
+    <span class="c1"># 스트리밍 writer 생성
+</span>    <span class="n">stream_writer</span> <span class="o">=</span> <span class="n">writer</span><span class="p">.</span><span class="nc">AppendRowsStream</span><span class="p">(</span>
+        <span class="n">client</span><span class="p">,</span> <span class="n">write_stream</span><span class="p">.</span><span class="n">name</span>
+    <span class="p">)</span>
+    
+    <span class="k">try</span><span class="p">:</span>
+        <span class="c1"># 데이터 전송
+</span>        <span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+            <span class="c1"># JSON 직렬화
+</span>            <span class="n">serialized_rows</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">batch</span><span class="p">:</span>
+                <span class="n">serialized_rows</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">json</span><span class="p">.</span><span class="nf">dumps</span><span class="p">(</span><span class="n">row</span><span class="p">).</span><span class="nf">encode</span><span class="p">(</span><span class="sh">'</span><span class="s">utf-8</span><span class="sh">'</span><span class="p">))</span>
+            
+            <span class="c1"># 요청 생성
+</span>            <span class="n">append_request</span> <span class="o">=</span> <span class="n">types</span><span class="p">.</span><span class="nc">AppendRowsRequest</span><span class="p">()</span>
+            <span class="n">append_request</span><span class="p">.</span><span class="n">write_stream</span> <span class="o">=</span> <span class="n">write_stream</span><span class="p">.</span><span class="n">name</span>
+            
+            <span class="n">json_rows</span> <span class="o">=</span> <span class="n">types</span><span class="p">.</span><span class="n">AppendRowsRequest</span><span class="p">.</span><span class="nc">ProtoData</span><span class="p">()</span>
+            <span class="n">json_rows</span><span class="p">.</span><span class="n">rows</span><span class="p">.</span><span class="n">serialized_rows</span> <span class="o">=</span> <span class="n">serialized_rows</span>
+            <span class="n">append_request</span><span class="p">.</span><span class="n">proto_rows</span> <span class="o">=</span> <span class="n">json_rows</span>
+            
+            <span class="c1"># 전송
+</span>            <span class="n">response</span> <span class="o">=</span> <span class="n">stream_writer</span><span class="p">.</span><span class="nf">send</span><span class="p">(</span><span class="n">append_request</span><span class="p">)</span>
+            <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Streamed batch, offset: </span><span class="si">{</span><span class="n">response</span><span class="p">.</span><span class="n">append_result</span><span class="p">.</span><span class="n">offset</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+    
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="c1"># 스트림 종료
+</span>        <span class="n">stream_writer</span><span class="p">.</span><span class="nf">close</span><span class="p">()</span>
+        
+        <span class="c1"># 스트림 완료
+</span>        <span class="n">client</span><span class="p">.</span><span class="nf">finalize_write_stream</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">write_stream</span><span class="p">.</span><span class="n">name</span><span class="p">)</span>
+
+<span class="c1"># 사용 예시
+</span><span class="n">sample_data</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">[</span>
+        <span class="p">{</span><span class="sh">'</span><span class="s">user_id</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">123</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">action</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">login</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">timestamp</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">2024-01-01T10:00:00</span><span class="sh">'</span><span class="p">},</span>
+        <span class="p">{</span><span class="sh">'</span><span class="s">user_id</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">456</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">action</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">logout</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">timestamp</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">2024-01-01T11:00:00</span><span class="sh">'</span><span class="p">}</span>
+    <span class="p">]</span>
+<span class="p">]</span>
+
+<span class="nf">stream_data_storage_api</span><span class="p">(</span><span class="sh">'</span><span class="s">project</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">dataset</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">events</span><span class="sh">'</span><span class="p">,</span> <span class="n">sample_data</span><span class="p">)</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="6-실제-활용-사례">6. 실제 활용 사례</h2>
+
+<h3 id="61-실시간-etl-파이프라인">6.1 실시간 ETL 파이프라인</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">RealTimeETLPipeline</span><span class="p">:</span>
+    <span class="sh">"""</span><span class="s">실시간 ETL 파이프라인</span><span class="sh">"""</span>
+    
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">project_id</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">project_id</span> <span class="o">=</span> <span class="n">project_id</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">bigquery</span><span class="p">.</span><span class="nc">Client</span><span class="p">(</span><span class="n">project</span><span class="o">=</span><span class="n">project_id</span><span class="p">)</span>
+        
+    <span class="k">def</span> <span class="nf">extract_from_source</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">source_table</span><span class="p">,</span> <span class="n">last_sync_time</span><span class="p">):</span>
+        <span class="sh">"""</span><span class="s">소스에서 데이터 추출</span><span class="sh">"""</span>
+        <span class="n">query</span> <span class="o">=</span> <span class="sa">f</span><span class="sh">"""</span><span class="s">
+            SELECT *
+            FROM `</span><span class="si">{</span><span class="n">source_table</span><span class="si">}</span><span class="s">`
+            WHERE updated_at &gt; TIMESTAMP(</span><span class="sh">'</span><span class="si">{</span><span class="n">last_sync_time</span><span class="si">}</span><span class="sh">'</span><span class="s">)
+            ORDER BY updated_at
+        </span><span class="sh">"""</span>
+        <span class="k">return</span> <span class="n">self</span><span class="p">.</span><span class="n">client</span><span class="p">.</span><span class="nf">query</span><span class="p">(</span><span class="n">query</span><span class="p">).</span><span class="nf">result</span><span class="p">().</span><span class="nf">to_dataframe</span><span class="p">()</span>
+    
+    <span class="k">def</span> <span class="nf">transform_data</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">df</span><span class="p">):</span>
+        <span class="sh">"""</span><span class="s">데이터 변환</span><span class="sh">"""</span>
+        <span class="c1"># 데이터 정제
+</span>        <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="p">.</span><span class="nf">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="sh">'</span><span class="s">customer_id</span><span class="sh">'</span><span class="p">])</span>
+        
+        <span class="c1"># 새 컬럼 추가
+</span>        <span class="n">df</span><span class="p">[</span><span class="sh">'</span><span class="s">full_name</span><span class="sh">'</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="sh">'</span><span class="s">first_name</span><span class="sh">'</span><span class="p">]</span> <span class="o">+</span> <span class="sh">'</span><span class="s"> </span><span class="sh">'</span> <span class="o">+</span> <span class="n">df</span><span class="p">[</span><span class="sh">'</span><span class="s">last_name</span><span class="sh">'</span><span class="p">]</span>
+        <span class="n">df</span><span class="p">[</span><span class="sh">'</span><span class="s">processed_at</span><span class="sh">'</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="p">.</span><span class="n">Timestamp</span><span class="p">.</span><span class="nf">now</span><span class="p">()</span>
+        
+        <span class="c1"># 데이터 타입 변환
+</span>        <span class="n">df</span><span class="p">[</span><span class="sh">'</span><span class="s">customer_id</span><span class="sh">'</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="sh">'</span><span class="s">customer_id</span><span class="sh">'</span><span class="p">].</span><span class="nf">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
+        
+        <span class="k">return</span> <span class="n">df</span>
+    
+    <span class="k">def</span> <span class="nf">load_to_target</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">target_table</span><span class="p">):</span>
+        <span class="sh">"""</span><span class="s">타겟 테이블로 로드</span><span class="sh">"""</span>
+        <span class="n">job_config</span> <span class="o">=</span> <span class="n">bigquery</span><span class="p">.</span><span class="nc">LoadJobConfig</span><span class="p">()</span>
+        <span class="n">job_config</span><span class="p">.</span><span class="n">write_disposition</span> <span class="o">=</span> <span class="n">bigquery</span><span class="p">.</span><span class="n">WriteDisposition</span><span class="p">.</span><span class="n">WRITE_APPEND</span>
+        <span class="n">job_config</span><span class="p">.</span><span class="n">schema_update_options</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">bigquery</span><span class="p">.</span><span class="n">SchemaUpdateOption</span><span class="p">.</span><span class="n">ALLOW_FIELD_ADDITION</span>
+        <span class="p">]</span>
+        
+        <span class="n">job</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">client</span><span class="p">.</span><span class="nf">load_table_from_dataframe</span><span class="p">(</span>
+            <span class="n">df</span><span class="p">,</span> <span class="n">target_table</span><span class="p">,</span> <span class="n">job_config</span><span class="o">=</span><span class="n">job_config</span>
+        <span class="p">)</span>
+        <span class="n">job</span><span class="p">.</span><span class="nf">result</span><span class="p">()</span>
+        
+        <span class="k">return</span> <span class="n">job</span><span class="p">.</span><span class="n">output_rows</span>
+    
+    <span class="k">def</span> <span class="nf">run_etl</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">source_table</span><span class="p">,</span> <span class="n">target_table</span><span class="p">,</span> <span class="n">last_sync_time</span><span class="p">):</span>
+        <span class="sh">"""</span><span class="s">ETL 실행</span><span class="sh">"""</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Starting ETL: </span><span class="si">{</span><span class="n">source_table</span><span class="si">}</span><span class="s"> -&gt; </span><span class="si">{</span><span class="n">target_table</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+            
+            <span class="c1"># Extract
+</span>            <span class="n">df</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">extract_from_source</span><span class="p">(</span><span class="n">source_table</span><span class="p">,</span> <span class="n">last_sync_time</span><span class="p">)</span>
+            <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Extracted </span><span class="si">{</span><span class="nf">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="si">}</span><span class="s"> rows</span><span class="sh">"</span><span class="p">)</span>
+            
+            <span class="k">if</span> <span class="nf">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">No new data to process</span><span class="sh">"</span><span class="p">)</span>
+                <span class="k">return</span>
+            
+            <span class="c1"># Transform
+</span>            <span class="n">df_transformed</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">transform_data</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+            <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Transformed data: </span><span class="si">{</span><span class="n">df_transformed</span><span class="p">.</span><span class="n">shape</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+            
+            <span class="c1"># Load
+</span>            <span class="n">rows_loaded</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">load_to_target</span><span class="p">(</span><span class="n">df_transformed</span><span class="p">,</span> <span class="n">target_table</span><span class="p">)</span>
+            <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Loaded </span><span class="si">{</span><span class="n">rows_loaded</span><span class="si">}</span><span class="s"> rows to </span><span class="si">{</span><span class="n">target_table</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+            
+            <span class="k">return</span> <span class="n">df_transformed</span><span class="p">[</span><span class="sh">'</span><span class="s">updated_at</span><span class="sh">'</span><span class="p">].</span><span class="nf">max</span><span class="p">()</span>
+            
+        <span class="k">except</span> <span class="nb">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">ETL failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+            <span class="k">raise</span>
+
+<span class="c1"># 사용 예시
+</span><span class="n">pipeline</span> <span class="o">=</span> <span class="nc">RealTimeETLPipeline</span><span class="p">(</span><span class="sh">'</span><span class="s">your-project</span><span class="sh">'</span><span class="p">)</span>
+<span class="n">last_sync</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">.</span><span class="nf">run_etl</span><span class="p">(</span>
+    <span class="sh">'</span><span class="s">project.raw.customers</span><span class="sh">'</span><span class="p">,</span>
+    <span class="sh">'</span><span class="s">project.processed.customers</span><span class="sh">'</span><span class="p">,</span>
+    <span class="sh">'</span><span class="s">2024-01-01 00:00:00</span><span class="sh">'</span>
+<span class="p">)</span>
+</code></pre></div></div>
+
+<h3 id="62-데이터-품질-모니터링">6.2 데이터 품질 모니터링</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">DataQualityMonitor</span><span class="p">:</span>
+    <span class="sh">"""</span><span class="s">데이터 품질 모니터링 시스템</span><span class="sh">"""</span>
+    
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">project_id</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">bigquery</span><span class="p">.</span><span class="nc">Client</span><span class="p">(</span><span class="n">project</span><span class="o">=</span><span class="n">project_id</span><span class="p">)</span>
+    
+    <span class="k">def</span> <span class="nf">check_data_quality</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">table_id</span><span class="p">):</span>
+        <span class="sh">"""</span><span class="s">데이터 품질 검사</span><span class="sh">"""</span>
+        <span class="n">checks</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="sh">'</span><span class="s">total_rows</span><span class="sh">'</span><span class="p">:</span> <span class="n">self</span><span class="p">.</span><span class="nf">_count_rows</span><span class="p">(</span><span class="n">table_id</span><span class="p">),</span>
+            <span class="sh">'</span><span class="s">null_percentage</span><span class="sh">'</span><span class="p">:</span> <span class="n">self</span><span class="p">.</span><span class="nf">_calculate_null_percentage</span><span class="p">(</span><span class="n">table_id</span><span class="p">),</span>
+            <span class="sh">'</span><span class="s">duplicate_percentage</span><span class="sh">'</span><span class="p">:</span> <span class="n">self</span><span class="p">.</span><span class="nf">_calculate_duplicate_percentage</span><span class="p">(</span><span class="n">table_id</span><span class="p">),</span>
+            <span class="sh">'</span><span class="s">data_freshness_hours</span><span class="sh">'</span><span class="p">:</span> <span class="n">self</span><span class="p">.</span><span class="nf">_calculate_data_freshness</span><span class="p">(</span><span class="n">table_id</span><span class="p">)</span>
+        <span class="p">}</span>
+        
+        <span class="c1"># 품질 점수 계산
+</span>        <span class="n">quality_score</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">_calculate_quality_score</span><span class="p">(</span><span class="n">checks</span><span class="p">)</span>
+        <span class="n">checks</span><span class="p">[</span><span class="sh">'</span><span class="s">quality_score</span><span class="sh">'</span><span class="p">]</span> <span class="o">=</span> <span class="n">quality_score</span>
+        
+        <span class="c1"># 결과 저장
+</span>        <span class="n">self</span><span class="p">.</span><span class="nf">_save_quality_results</span><span class="p">(</span><span class="n">table_id</span><span class="p">,</span> <span class="n">checks</span><span class="p">)</span>
+        
+        <span class="k">return</span> <span class="n">checks</span>
+    
+    <span class="k">def</span> <span class="nf">_count_rows</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">table_id</span><span class="p">):</span>
+        <span class="n">query</span> <span class="o">=</span> <span class="sa">f</span><span class="sh">"</span><span class="s">SELECT COUNT(*) as count FROM `</span><span class="si">{</span><span class="n">table_id</span><span class="si">}</span><span class="s">`</span><span class="sh">"</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="nf">list</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">client</span><span class="p">.</span><span class="nf">query</span><span class="p">(</span><span class="n">query</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">result</span><span class="p">.</span><span class="n">count</span>
+    
+    <span class="k">def</span> <span class="nf">_calculate_null_percentage</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">table_id</span><span class="p">):</span>
+        <span class="c1"># 모든 컬럼의 NULL 비율 계산
+</span>        <span class="n">schema</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">client</span><span class="p">.</span><span class="nf">get_table</span><span class="p">(</span><span class="n">table_id</span><span class="p">).</span><span class="n">schema</span>
+        
+        <span class="n">null_checks</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">schema</span><span class="p">:</span>
+            <span class="n">null_checks</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">COUNTIF(</span><span class="si">{</span><span class="n">field</span><span class="p">.</span><span class="n">name</span><span class="si">}</span><span class="s"> IS NULL)</span><span class="sh">"</span><span class="p">)</span>
+        
+        <span class="n">query</span> <span class="o">=</span> <span class="sa">f</span><span class="sh">"""</span><span class="s">
+            SELECT 
+                (</span><span class="si">{</span><span class="sh">'</span><span class="s"> + </span><span class="sh">'</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="n">null_checks</span><span class="p">)</span><span class="si">}</span><span class="s">) as total_nulls,
+                COUNT(*) * </span><span class="si">{</span><span class="nf">len</span><span class="p">(</span><span class="n">schema</span><span class="p">)</span><span class="si">}</span><span class="s"> as total_cells
+            FROM `</span><span class="si">{</span><span class="n">table_id</span><span class="si">}</span><span class="s">`
+        </span><span class="sh">"""</span>
+        
+        <span class="n">result</span> <span class="o">=</span> <span class="nf">list</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">client</span><span class="p">.</span><span class="nf">query</span><span class="p">(</span><span class="n">query</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="nf">return </span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">total_nulls</span> <span class="o">/</span> <span class="n">result</span><span class="p">.</span><span class="n">total_cells</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span> <span class="k">if</span> <span class="n">result</span><span class="p">.</span><span class="n">total_cells</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">0</span>
+    
+    <span class="k">def</span> <span class="nf">_calculate_quality_score</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">checks</span><span class="p">):</span>
+        <span class="c1"># 간단한 점수 계산 로직
+</span>        <span class="n">score</span> <span class="o">=</span> <span class="mi">100</span>
+        <span class="n">score</span> <span class="o">-=</span> <span class="nf">min</span><span class="p">(</span><span class="n">checks</span><span class="p">[</span><span class="sh">'</span><span class="s">null_percentage</span><span class="sh">'</span><span class="p">],</span> <span class="mi">50</span><span class="p">)</span>  <span class="c1"># NULL 비율만큼 차감
+</span>        <span class="n">score</span> <span class="o">-=</span> <span class="nf">min</span><span class="p">(</span><span class="n">checks</span><span class="p">[</span><span class="sh">'</span><span class="s">duplicate_percentage</span><span class="sh">'</span><span class="p">],</span> <span class="mi">30</span><span class="p">)</span>  <span class="c1"># 중복 비율만큼 차감
+</span>        
+        <span class="k">if</span> <span class="n">checks</span><span class="p">[</span><span class="sh">'</span><span class="s">data_freshness_hours</span><span class="sh">'</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">24</span><span class="p">:</span>
+            <span class="n">score</span> <span class="o">-=</span> <span class="mi">20</span>  <span class="c1"># 24시간 이상 오래된 데이터
+</span>        
+        <span class="k">return</span> <span class="nf">max</span><span class="p">(</span><span class="n">score</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    
+    <span class="k">def</span> <span class="nf">_save_quality_results</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">table_id</span><span class="p">,</span> <span class="n">results</span><span class="p">):</span>
+        <span class="c1"># 결과를 품질 모니터링 테이블에 저장
+</span>        <span class="n">quality_data</span> <span class="o">=</span> <span class="p">[{</span>
+            <span class="sh">'</span><span class="s">table_id</span><span class="sh">'</span><span class="p">:</span> <span class="n">table_id</span><span class="p">,</span>
+            <span class="sh">'</span><span class="s">check_timestamp</span><span class="sh">'</span><span class="p">:</span> <span class="n">pd</span><span class="p">.</span><span class="n">Timestamp</span><span class="p">.</span><span class="nf">now</span><span class="p">().</span><span class="nf">isoformat</span><span class="p">(),</span>
+            <span class="o">**</span><span class="n">results</span>
+        <span class="p">}]</span>
+        
+        <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="p">.</span><span class="nc">DataFrame</span><span class="p">(</span><span class="n">quality_data</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">client</span><span class="p">.</span><span class="nf">load_table_from_dataframe</span><span class="p">(</span>
+            <span class="n">df</span><span class="p">,</span> <span class="sh">'</span><span class="s">project.monitoring.data_quality_results</span><span class="sh">'</span>
+        <span class="p">).</span><span class="nf">result</span><span class="p">()</span>
+
+<span class="c1"># 사용 예시
+</span><span class="n">monitor</span> <span class="o">=</span> <span class="nc">DataQualityMonitor</span><span class="p">(</span><span class="sh">'</span><span class="s">your-project</span><span class="sh">'</span><span class="p">)</span>
+<span class="n">quality_results</span> <span class="o">=</span> <span class="n">monitor</span><span class="p">.</span><span class="nf">check_data_quality</span><span class="p">(</span><span class="sh">'</span><span class="s">project.data.customers</span><span class="sh">'</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Quality Score: </span><span class="si">{</span><span class="n">quality_results</span><span class="p">[</span><span class="sh">'</span><span class="s">quality_score</span><span class="sh">'</span><span class="p">]</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+</code></pre></div></div>
+
+<h3 id="63-자동화된-보고서-생성">6.3 자동화된 보고서 생성</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">AutomatedReporting</span><span class="p">:</span>
+    <span class="sh">"""</span><span class="s">자동화된 보고서 생성 시스템</span><span class="sh">"""</span>
+    
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">project_id</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">bigquery</span><span class="p">.</span><span class="nc">Client</span><span class="p">(</span><span class="n">project</span><span class="o">=</span><span class="n">project_id</span><span class="p">)</span>
+    
+    <span class="k">def</span> <span class="nf">generate_sales_report</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">start_date</span><span class="p">,</span> <span class="n">end_date</span><span class="p">):</span>
+        <span class="sh">"""</span><span class="s">매출 보고서 생성</span><span class="sh">"""</span>
+        <span class="n">queries</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="sh">'</span><span class="s">daily_sales</span><span class="sh">'</span><span class="p">:</span> <span class="sa">f</span><span class="sh">"""</span><span class="s">
+                SELECT 
+                    DATE(order_timestamp) as date,
+                    SUM(amount) as daily_sales,
+                    COUNT(*) as order_count,
+                    COUNT(DISTINCT customer_id) as unique_customers
+                FROM `project.sales.orders`
+                WHERE DATE(order_timestamp) BETWEEN </span><span class="sh">'</span><span class="si">{</span><span class="n">start_date</span><span class="si">}</span><span class="sh">'</span><span class="s"> AND </span><span class="sh">'</span><span class="si">{</span><span class="n">end_date</span><span class="si">}</span><span class="sh">'</span><span class="s">
+                GROUP BY date
+                ORDER BY date
+            </span><span class="sh">"""</span><span class="p">,</span>
+            <span class="sh">'</span><span class="s">product_performance</span><span class="sh">'</span><span class="p">:</span> <span class="sa">f</span><span class="sh">"""</span><span class="s">
+                SELECT 
+                    product_name,
+                    SUM(quantity) as units_sold,
+                    SUM(amount) as revenue,
+                    AVG(amount / quantity) as avg_unit_price
+                FROM `project.sales.orders` o
+                JOIN `project.catalog.products` p ON o.product_id = p.product_id
+                WHERE DATE(order_timestamp) BETWEEN </span><span class="sh">'</span><span class="si">{</span><span class="n">start_date</span><span class="si">}</span><span class="sh">'</span><span class="s"> AND </span><span class="sh">'</span><span class="si">{</span><span class="n">end_date</span><span class="si">}</span><span class="sh">'</span><span class="s">
+                GROUP BY product_name
+                ORDER BY revenue DESC
+                LIMIT 20
+            </span><span class="sh">"""</span><span class="p">,</span>
+            <span class="sh">'</span><span class="s">customer_segments</span><span class="sh">'</span><span class="p">:</span> <span class="sa">f</span><span class="sh">"""</span><span class="s">
+                WITH customer_stats AS (
+                    SELECT 
+                        customer_id,
+                        SUM(amount) as total_spent,
+                        COUNT(*) as order_count
+                    FROM `project.sales.orders`
+                    WHERE DATE(order_timestamp) BETWEEN </span><span class="sh">'</span><span class="si">{</span><span class="n">start_date</span><span class="si">}</span><span class="sh">'</span><span class="s"> AND </span><span class="sh">'</span><span class="si">{</span><span class="n">end_date</span><span class="si">}</span><span class="sh">'</span><span class="s">
+                    GROUP BY customer_id
+                )
+                SELECT 
+                    CASE 
+                        WHEN total_spent &gt;= 1000 THEN </span><span class="sh">'</span><span class="s">VIP</span><span class="sh">'</span><span class="s">
+                        WHEN total_spent &gt;= 500 THEN </span><span class="sh">'</span><span class="s">Premium</span><span class="sh">'</span><span class="s">
+                        WHEN total_spent &gt;= 100 THEN </span><span class="sh">'</span><span class="s">Regular</span><span class="sh">'</span><span class="s">
+                        ELSE </span><span class="sh">'</span><span class="s">Basic</span><span class="sh">'</span><span class="s">
+                    END as segment,
+                    COUNT(*) as customer_count,
+                    SUM(total_spent) as segment_revenue,
+                    AVG(total_spent) as avg_customer_value
+                FROM customer_stats
+                GROUP BY segment
+                ORDER BY segment_revenue DESC
+            </span><span class="sh">"""</span>
+        <span class="p">}</span>
+        
+        <span class="n">report_data</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">report_name</span><span class="p">,</span> <span class="n">query</span> <span class="ow">in</span> <span class="n">queries</span><span class="p">.</span><span class="nf">items</span><span class="p">():</span>
+            <span class="n">df</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">client</span><span class="p">.</span><span class="nf">query</span><span class="p">(</span><span class="n">query</span><span class="p">).</span><span class="nf">result</span><span class="p">().</span><span class="nf">to_dataframe</span><span class="p">()</span>
+            <span class="n">report_data</span><span class="p">[</span><span class="n">report_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span>
+        
+        <span class="c1"># 보고서 생성
+</span>        <span class="n">report</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">_create_report</span><span class="p">(</span><span class="n">report_data</span><span class="p">,</span> <span class="n">start_date</span><span class="p">,</span> <span class="n">end_date</span><span class="p">)</span>
+        
+        <span class="c1"># 보고서 저장
+</span>        <span class="n">self</span><span class="p">.</span><span class="nf">_save_report</span><span class="p">(</span><span class="n">report</span><span class="p">,</span> <span class="sa">f</span><span class="sh">"</span><span class="s">sales_report_</span><span class="si">{</span><span class="n">start_date</span><span class="si">}</span><span class="s">_</span><span class="si">{</span><span class="n">end_date</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+        
+        <span class="k">return</span> <span class="n">report</span>
+    
+    <span class="k">def</span> <span class="nf">_create_report</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">start_date</span><span class="p">,</span> <span class="n">end_date</span><span class="p">):</span>
+        <span class="sh">"""</span><span class="s">HTML 보고서 생성</span><span class="sh">"""</span>
+        <span class="n">html</span> <span class="o">=</span> <span class="sa">f</span><span class="sh">"""</span><span class="s">
+        &lt;html&gt;
+        &lt;head&gt;
+            &lt;title&gt;Sales Report (</span><span class="si">{</span><span class="n">start_date</span><span class="si">}</span><span class="s"> - </span><span class="si">{</span><span class="n">end_date</span><span class="si">}</span><span class="s">)&lt;/title&gt;
+            &lt;style&gt;
+                body 
+                table 
+                th, td 
+                th 
+            &lt;/style&gt;
+        &lt;/head&gt;
+        &lt;body&gt;
+            &lt;h1&gt;Sales Report&lt;/h1&gt;
+            &lt;p&gt;Period: </span><span class="si">{</span><span class="n">start_date</span><span class="si">}</span><span class="s"> to </span><span class="si">{</span><span class="n">end_date</span><span class="si">}</span><span class="s">&lt;/p&gt;
+            
+            &lt;h2&gt;Daily Sales Summary&lt;/h2&gt;
+            </span><span class="si">{</span><span class="n">data</span><span class="p">[</span><span class="sh">'</span><span class="s">daily_sales</span><span class="sh">'</span><span class="p">].</span><span class="nf">to_html</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="bp">False</span><span class="p">)</span><span class="si">}</span><span class="s">
+            
+            &lt;h2&gt;Top Products&lt;/h2&gt;
+            </span><span class="si">{</span><span class="n">data</span><span class="p">[</span><span class="sh">'</span><span class="s">product_performance</span><span class="sh">'</span><span class="p">].</span><span class="nf">to_html</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="bp">False</span><span class="p">)</span><span class="si">}</span><span class="s">
+            
+            &lt;h2&gt;Customer Segments&lt;/h2&gt;
+            </span><span class="si">{</span><span class="n">data</span><span class="p">[</span><span class="sh">'</span><span class="s">customer_segments</span><span class="sh">'</span><span class="p">].</span><span class="nf">to_html</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="bp">False</span><span class="p">)</span><span class="si">}</span><span class="s">
+        &lt;/body&gt;
+        &lt;/html&gt;
+        </span><span class="sh">"""</span>
+        <span class="k">return</span> <span class="n">html</span>
+    
+    <span class="k">def</span> <span class="nf">_save_report</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">html_content</span><span class="p">,</span> <span class="n">filename</span><span class="p">):</span>
+        <span class="sh">"""</span><span class="s">보고서를 Cloud Storage에 저장</span><span class="sh">"""</span>
+        <span class="c1"># Cloud Storage 업로드 로직
+</span>        <span class="k">with</span> <span class="nf">open</span><span class="p">(</span><span class="sa">f</span><span class="sh">'</span><span class="s">/tmp/</span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s">.html</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">w</span><span class="sh">'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">f</span><span class="p">.</span><span class="nf">write</span><span class="p">(</span><span class="n">html_content</span><span class="p">)</span>
+        <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Report saved: </span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s">.html</span><span class="sh">"</span><span class="p">)</span>
+
+<span class="c1"># 사용 예시
+</span><span class="n">reporter</span> <span class="o">=</span> <span class="nc">AutomatedReporting</span><span class="p">(</span><span class="sh">'</span><span class="s">your-project</span><span class="sh">'</span><span class="p">)</span>
+<span class="n">report</span> <span class="o">=</span> <span class="n">reporter</span><span class="p">.</span><span class="nf">generate_sales_report</span><span class="p">(</span><span class="sh">'</span><span class="s">2024-01-01</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">2024-01-31</span><span class="sh">'</span><span class="p">)</span>
+</code></pre></div></div>
+
+<hr />
+
+<p>BigQuery API를 활용하면 프로그래밍 방식으로 복잡한 데이터 처리 워크플로우를 구축하고 자동화할 수 있습니다. 각 언어별 클라이언트 라이브러리와 REST API를 적절히 조합하여 효율적인 데이터 파이프라인을 만들어보세요.</p>
+
+
+  
+</section>
+
+
+  <div class="chapter-pager">
+
+    
+      
+      <a
+        href="/bigquery-workbook/chapters/090-migration/000-index.html"
+        class="chapter-next "
+        aria-label="Next page: Migration"
+        data-level="1.1"
+        data-path="/bigquery-workbook/chapters/090-migration/000-index.html">
+        <div class="pager-arrow">
+          <i class="fa fa-arrow-right"></i>
+        </div>
+        <div class="pager-labels">
+          <div class="part">
+            Next:
+            
+              Part 9.
+            
+          </div>
+          <div class="chapter-label">
+            Migration
+          </div>
+        </div>
+      </a>
+    
+
+    
+      
+      <a
+        href="/bigquery-workbook/chapters/080-workflow/020-dataform-ui.html"
+        class="chapter-prev "
+        aria-label="Previous page: 데이터폼 UI"
+        data-level="1.1"
+        data-path="/bigquery-workbook/chapters/080-workflow/020-dataform-ui.html">
+        <div class="pager-arrow">
+          <i class="fa fa-arrow-left"></i>
+        </div>
+        <div class="pager-labels">
+          <div class="part">
+            Previous:
+            
+              
+                Workflow
+                &#8250;
+              
+              Chapter 27.
+            
+          </div>
+          <div class="chapter-label">
+            데이터폼 UI
+          </div>
+        </div>
+      </a>
+    
+
+    <div style="clear: both;"></div>
+  </div>
+  <!-- .chapter-pager -->
+
+
+
+              
+
+            </div>
+            <!-- .page-inner -->
+          </div>
+          <!-- .page-wrapper -->
+        </div>
+        <!-- .body-inner -->
+        <div class="page-footer">
+          <div class="google-colors">
+  <span class="blue"></span>
+  <span class="red"></span>
+  <span class="yellow"></span>
+  <span class="green"></span>
+</div>
+
+
+          <div class="bottom-nav">
+            <a href="/bigquery-workbook/index.html" class="book-title">BigQuery Workbook</a>
+            <span class="copyright">&copy; 2026 Seonghak Hong</span>
+          </div>
+
+          
+            <div class="copyright">
+              
+              
+              
+              &copy;
+              
+                
+                -
+              2026
+              Seonghak Hong
+              
+            </div>
+          
+
+        </div>
+        <!-- .chapter-footer -->
+
+      </div>
+      <!-- .book-body -->
+    </div>
+    <!-- .book --><!--
+<script src="/bigquery-workbook/assets/chapterbook/require.js"></script>
+<script src="/bigquery-workbook/assets/chapterbook/jquery-3.6.0.min.js"></script>
+-->
+
+<script src="/bigquery-workbook/assets/gitbook/gitbook.js"></script>
+<script src="/bigquery-workbook/assets/gitbook/theme.js"></script>
+
+<script src="/bigquery-workbook/assets/chapterbook/chapterbook.js"></script>
+
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+
+<!--
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-sharing/buttons.js"></script>
+-->
+
+<!-- <script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+<script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search.js"></script> -->
+
+<!-- // JG
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/jquery.mark.min.js"></script>
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/search.js"></script>
+-->
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.js"></script>
+
+<!--
+<script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+-->
+
+
+<script>
+      // var gitbook = gitbook || [];
+      gitbook.push(function() {
+        gitbook.page.hasChanged({
+  "page": {
+    "title": "Introduction",
+    "level": "1.1",
+    "depth": 1,
+    "dir": "ltr"
+  },
+
+  "config": {
+   "plugins": ["fontsettings"],
+    "styles": {
+      "ebook": "styles/ebook.css",
+      "epub": "styles/epub.css",
+      "mobi": "styles/mobi.css",
+      "pdf": "styles/pdf.css",
+      "print": "styles/print.css",
+      "website": "styles/website.css"
+    },
+    "pluginsConfig": {
+      "fontsettings": {
+        "family": "sans",
+        "size": 0,
+        "theme": "white"
+      },
+      "theme-default": {
+        "showLevel": false,
+        "styles": {
+          "ebook": "styles/ebook.css",
+          "epub": "styles/epub.css",
+          "mobi": "styles/mobi.css",
+          "pdf": "styles/pdf.css",
+          "print": "styles/print.css",
+          "website": "styles/website.css"
+        }
+      }
+    },
+    "theme": "default",
+    "author": "",
+    "pdf": {
+      "pageNumbers": true,
+      "fontSize": 12,
+      "fontFamily": "Arial",
+      "paperSize": "a4",
+      "chapterMark": "pagebreak",
+      "pageBreaksBefore": "/",
+      "margin": {
+        "right": 62,
+        "left": 62,
+        "top": 56,
+        "bottom": 56
+      }
+    },
+    "structure": {
+      "langs": "LANGS.md",
+      "readme": "README.md",
+    },
+    "variables": {},
+    "title": "BigQuery Workbook",
+    "language": "en",
+    "gitbook": "*"
+  },
+  "file": {
+    "path": "_chapters/080-workflow/030-api.md",
+    "mtime": "2026-01-21 20:14:15 +0900",
+    "type": "markdown"
+  },
+  "gitbook": {
+    "version": "",
+    "time": "2026-01-21 20:14:15 +0900"
+  },
+  "basePath": "/bigquery-workbook",
+  "book": {
+    "language": ""
+  }
+}
+);
+      });
+    </script>
+  </body>
+</html>

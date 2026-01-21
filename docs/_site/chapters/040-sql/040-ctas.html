@@ -1,0 +1,4596 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    
+<!-- 웹폰트 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google Sans (영문용) + Noto Sans KR (한글용) + Noto Serif (Serif 영문용) - Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<!-- 리디바탕 (Serif용) - 눈누 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/RIDIBatang/RIDIBatang.css" type="text/css"/>
+<!-- Cascadia Code (코드용) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@4.2.1/index.css" type="text/css"/>
+
+
+<meta charset="UTF-8">
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"><title>빅쿼리 CTAS · BigQuery Workbook</title><meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="description" content="BigQuery 기능에 대한 종합 문서 및 실습 예제">
+
+<meta name="generator" content="Jekyll (using jekyll-chapterbook theme)"><meta name="author" content="Seonghak Hong"><link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/style.css">
+<link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-fontsettings/website.css"><!--
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/search.css">
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.css">
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/rouge/colorful.css">
+  --><link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/custom.css">
+<link rel="stylesheet" href="/bigquery-workbook/assets/chapterbook/chapterbook.css">
+
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<!--
+<link
+  rel="apple-touch-icon-precomposed"
+  sizes="152x152"
+  href="/bigquery-workbook/assets/gitbook/images/apple-touch-icon-precomposed-152.png">
+-->
+
+
+
+
+
+
+<script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']]
+    },
+    svg: {
+      fontCache: 'global'
+    }
+  };
+</script>
+
+    
+      
+        <link rel="prev" href="/bigquery-workbook/chapters/040-sql/030-geospatial.html" />
+      
+
+      
+        <link rel="next" href="/bigquery-workbook/chapters/050-ml/000-index.html" />
+      
+    
+
+  </head>
+  <body>
+    <div class="book">
+      
+  <div class="book-summary">
+    <nav role="navigation">
+      <div class="google-colors">
+        <span class="blue"></span>
+        <span class="red"></span>
+        <span class="yellow"></span>
+        <span class="green"></span>
+      </div>
+      <ul class="summary chapter-summary">
+
+        
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="/bigquery-workbook/index.html" class="">Home</a>
+            </li>
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="https://github.com/mz-seonghak/bigquery-workbook" class="">GitHub</a>
+            </li>
+          
+          <li class="divider"></li>
+        
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/contents.html">
+              
+              목차
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/010-core/000-index.html">
+              
+              Part 1: Core
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/010-slot.html">
+              
+                1.
+              
+              빅쿼리 슬롯
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/020-partition.html">
+              
+                2.
+              
+              빅쿼리 파티션
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/025-partition-timezone.html">
+              
+                3.
+              
+              빅쿼리 파티션 타임존
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/030-cluster.html">
+              
+                4.
+              
+              빅쿼리 클러스터
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/040-view.html">
+              
+                5.
+              
+              빅쿼리 뷰
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/050-materialized-view.html">
+              
+                6.
+              
+              빅쿼리 Materialized View
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/055-materialized-view-history.html">
+              
+                7.
+              
+              Materialized View 히스토리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/020-performance/000-index.html">
+              
+              Part 2: Performance
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/010-advanced-optimization.html">
+              
+                8.
+              
+              성능 최적화 고급
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/020-scan-cost-optimization.html">
+              
+                9.
+              
+              스캔 비용 최적화
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/030-scan-cost-caution.html">
+              
+                10.
+              
+              스캔 비용 주의사항
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/030-data/000-index.html">
+              
+              Part 3: Data
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/010-streaming.html">
+              
+                11.
+              
+              빅쿼리 스트리밍
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/020-external-table.html">
+              
+                12.
+              
+              빅쿼리 익스터널 테이블
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/030-json.html">
+              
+                13.
+              
+              빅쿼리 JSON 처리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/040-array-struct.html">
+              
+                14.
+              
+              빅쿼리 배열과 구조체
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/040-sql/000-index.html">
+              
+              Part 4: Sql
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/010-cte.html">
+              
+                15.
+              
+              빅쿼리 CTE
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/020-window-function.html">
+              
+                16.
+              
+              빅쿼리 윈도우 함수
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/030-geospatial.html">
+              
+                17.
+              
+              빅쿼리 지리공간 함수
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter active">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/040-ctas.html">
+              
+                18.
+              
+              빅쿼리 CTAS
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+              
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/050-ml/000-index.html">
+              
+              Part 5: Ml
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/050-ml/010-bigquery-ml.html">
+              
+                19.
+              
+              빅쿼리 ML
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/060-governance/000-index.html">
+              
+              Part 6: Governance
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/060-governance/010-data-governance.html">
+              
+                20.
+              
+              데이터 거버넌스
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/060-governance/020-security.html">
+              
+                21.
+              
+              보안 관리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/070-operations/000-index.html">
+              
+              Part 7: Operations
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/010-slot-pricing.html">
+              
+                22.
+              
+              슬롯 요금제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/020-slot-autoscaling.html">
+              
+                23.
+              
+              슬롯 자동 스케일링
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/030-monitoring.html">
+              
+                24.
+              
+              빅쿼리 모니터링
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/040-scheduled-query.html">
+              
+                25.
+              
+              스케줄된 쿼리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/080-workflow/000-index.html">
+              
+              Part 8: Workflow
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/010-dataform.html">
+              
+                26.
+              
+              빅쿼리 데이터폼
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/020-dataform-ui.html">
+              
+                27.
+              
+              데이터폼 UI
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/030-api.html">
+              
+                28.
+              
+              API 활용
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/090-migration/000-index.html">
+              
+              Part 9: Migration
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/010-oracle-procedure.html">
+              
+                29.
+              
+              Oracle 스토어드 프로시저 이관
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/020-oracle-function.html">
+              
+                30.
+              
+              Oracle Function 이관
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/030-duckdb.html">
+              
+                31.
+              
+              DuckDB 연동
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/100-examples/000-index.html">
+              
+              Part 10: Examples
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/100-examples/010-slot-examples.html">
+              
+                32.
+              
+              슬롯 관리 예제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/100-examples/020-partition-examples.html">
+              
+                33.
+              
+              파티션 활용 예제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+        
+          <li class="divider"></li>
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="https://cloud.google.com/bigquery/docs" class="">BigQuery 공식 문서</a>
+            </li>
+          
+        
+
+      </ul>
+    </nav>
+  </div>
+  
+
+      <div class="book-body">
+        <div class="book-header" role="navigation">
+          
+            <a
+              href="https://github.com/mz-seonghak/bigquery-workbook/edit/main/docs/_chapters/040-sql/040-ctas.md"
+              target="_blank"
+              title="Edit on GitHub"
+              class="github-edit-link">
+              <i class="fa fa-github"></i>
+            </a>
+          
+          <h1>
+            <a href="/bigquery-workbook/index.html">BigQuery Workbook</a>
+          </h1>
+        </div>
+        <!-- .book-header -->
+
+        <div class="body-inner">
+          <div
+            class="page-wrapper"
+            tabindex="-1"
+            role="main">
+            <div class="page-inner ">
+
+              
+
+              
+
+
+
+
+  <nav aria-label="Breadcrumb" class="breadcrumb markdown-section">
+    <ul>
+      
+        
+          <li>
+              
+              <a href="/bigquery-workbook/contents.html">
+            
+              
+              Book
+            
+              </a>
+            
+          </li>
+      
+
+      
+        
+        <li >
+          
+            <a href="/bigquery-workbook/contents.html">
+          
+            Contents
+          
+            </a>
+          
+        </li>
+      
+
+      
+
+      
+        
+
+          
+            
+              <li class="breadcrumb-part">
+                
+                  <a href="/bigquery-workbook/chapters/040-sql/000-index.html">
+                
+                Part 4: Sql
+                
+                  </a>
+                
+              </li>
+            
+          
+
+          
+            <li class="no-arrow">
+              Chapter 18.
+            </li>
+          
+
+        
+      
+    </ul>
+  </nav>
+
+  
+    <h1
+      id="ctas"
+      data-level="1.1"
+      class="heading-chapter-title no_toc">빅쿼리 CTAS</h1>
+  
+
+
+<section class="normal markdown-section">
+
+  
+    <div class="chapter-abstract color-callout-dark">
+      CREATE TABLE AS SELECT
+    </div>
+  
+
+  
+
+  <p>BigQuery에서 CREATE TABLE AS SELECT (CTAS) 구문을 활용한 테이블 생성, 데이터 변환, 성능 최적화를 위한 종합 가이드입니다.</p>
+
+<hr />
+
+<h2 id="목차">목차</h2>
+
+<ol>
+  <li><a href="#1-ctas의-개념과-정의">CTAS의 개념과 정의</a></li>
+  <li><a href="#2-기본-문법과-구조">기본 문법과 구조</a></li>
+  <li><a href="#3-테이블-옵션과-설정">테이블 옵션과 설정</a></li>
+  <li><a href="#4-파티셔닝과-클러스터링">파티셔닝과 클러스터링</a></li>
+  <li><a href="#5-데이터-변환과-처리">데이터 변환과 처리</a></li>
+  <li><a href="#6-성능-최적화-전략">성능 최적화 전략</a></li>
+  <li><a href="#7-실제-활용-사례">실제 활용 사례</a></li>
+  <li><a href="#8-ctas-vs-기타-방법들">CTAS vs 기타 방법들</a></li>
+  <li><a href="#9-모범-사례와-주의점">모범 사례와 주의점</a></li>
+</ol>
+
+<hr />
+
+<h2 id="1-ctas의-개념과-정의">1. CTAS의 개념과 정의</h2>
+
+<h3 id="11-ctas란">1.1 CTAS란?</h3>
+
+<p><strong>CREATE TABLE AS SELECT (CTAS)</strong>는 SELECT 쿼리의 결과를 바탕으로 새로운 테이블을 생성하는 BigQuery의 핵심 기능입니다.</p>
+
+<ul>
+  <li><strong>테이블 생성과 데이터 삽입을 동시에</strong>: 스키마 정의와 데이터 로딩을 한 번에 처리</li>
+  <li><strong>자동 스키마 추론</strong>: SELECT 결과에서 컬럼 타입을 자동 결정</li>
+  <li><strong>효율적인 데이터 변환</strong>: ETL 파이프라인에서 핵심 역할</li>
+</ul>
+
+<h3 id="12-ctas의-주요-장점">1.2 CTAS의 주요 장점</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 기존 방식: 별도 테이블 생성 후 데이터 삽입</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> <span class="n">dataset</span><span class="p">.</span><span class="n">new_table</span> <span class="p">(</span>
+  <span class="n">id</span> <span class="n">INT64</span><span class="p">,</span>
+  <span class="n">name</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">created_date</span> <span class="nb">DATE</span>
+<span class="p">);</span>
+
+<span class="k">INSERT</span> <span class="k">INTO</span> <span class="n">dataset</span><span class="p">.</span><span class="n">new_table</span>
+<span class="k">SELECT</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="k">CURRENT_DATE</span><span class="p">()</span>
+<span class="k">FROM</span> <span class="n">dataset</span><span class="p">.</span><span class="n">source_table</span><span class="p">;</span>
+
+<span class="c1">-- CTAS 방식: 한 번에 처리</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> <span class="n">dataset</span><span class="p">.</span><span class="n">new_table</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">id</span><span class="p">,</span>
+  <span class="n">name</span><span class="p">,</span>
+  <span class="k">CURRENT_DATE</span><span class="p">()</span> <span class="k">as</span> <span class="n">created_date</span>
+<span class="k">FROM</span> <span class="n">dataset</span><span class="p">.</span><span class="n">source_table</span><span class="p">;</span>
+</code></pre></div></div>
+
+<p><strong>장점:</strong></p>
+<ul>
+  <li><strong>간단한 문법</strong>: 복잡한 스키마 정의 불필요</li>
+  <li><strong>높은 성능</strong>: 내부 최적화된 데이터 복사</li>
+  <li><strong>원자성</strong>: 테이블 생성과 데이터 로딩이 단일 트랜잭션</li>
+  <li><strong>유연성</strong>: 복잡한 변환 로직 적용 가능</li>
+</ul>
+
+<hr />
+
+<h2 id="2-기본-문법과-구조">2. 기본 문법과 구조</h2>
+
+<h3 id="21-기본-구문">2.1 기본 구문</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">CREATE</span> <span class="p">[</span><span class="k">OR</span> <span class="k">REPLACE</span><span class="p">]</span> <span class="k">TABLE</span> <span class="p">[</span><span class="n">IF</span> <span class="k">NOT</span> <span class="k">EXISTS</span><span class="p">]</span> <span class="n">dataset_name</span><span class="p">.</span><span class="k">table_name</span>
+<span class="p">[</span><span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">partition_expression</span><span class="p">]</span>
+<span class="p">[</span><span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">cluster_column_list</span><span class="p">]</span>
+<span class="p">[</span><span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="n">description</span> <span class="o">=</span> <span class="nv">"테이블 설명"</span><span class="p">,</span>
+  <span class="n">expiration_timestamp</span> <span class="o">=</span> <span class="nb">TIMESTAMP</span><span class="p">(</span><span class="nv">"2024-12-31 00:00:00"</span><span class="p">),</span>
+  <span class="n">labels</span> <span class="o">=</span> <span class="p">[(</span><span class="nv">"env"</span><span class="p">,</span> <span class="nv">"prod"</span><span class="p">),</span> <span class="p">(</span><span class="nv">"team"</span><span class="p">,</span> <span class="nv">"analytics"</span><span class="p">)]</span>
+<span class="p">)]</span>
+<span class="k">AS</span> 
+<span class="n">SELECT_STATEMENT</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="22-구문-요소-설명">2.2 구문 요소 설명</h3>
+
+<h4 id="or-replace">OR REPLACE</h4>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 기존 테이블이 존재하면 대체</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">sales_summary</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">order_date</span><span class="p">)</span> <span class="k">as</span> <span class="n">sale_date</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_orders</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_revenue</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">orders</span>
+<span class="k">WHERE</span> <span class="n">order_date</span> <span class="o">&gt;=</span> <span class="s1">'2024-01-01'</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">order_date</span><span class="p">);</span>
+</code></pre></div></div>
+
+<h4 id="if-not-exists">IF NOT EXISTS</h4>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 테이블이 없을 때만 생성 (멱등성 보장)</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> <span class="n">IF</span> <span class="k">NOT</span> <span class="k">EXISTS</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">customer_segments</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="k">CASE</span> 
+    <span class="k">WHEN</span> <span class="n">total_spent</span> <span class="o">&gt;=</span> <span class="mi">10000</span> <span class="k">THEN</span> <span class="s1">'VIP'</span>
+    <span class="k">WHEN</span> <span class="n">total_spent</span> <span class="o">&gt;=</span> <span class="mi">5000</span> <span class="k">THEN</span> <span class="s1">'PREMIUM'</span>
+    <span class="k">ELSE</span> <span class="s1">'STANDARD'</span>
+  <span class="k">END</span> <span class="k">as</span> <span class="n">segment</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">customer_summary</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="23-데이터-타입-추론">2.3 데이터 타입 추론</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 자동 타입 추론 예시</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">type_inference</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="mi">123</span> <span class="k">as</span> <span class="n">integer_column</span><span class="p">,</span>           <span class="c1">-- INT64</span>
+  <span class="mi">123</span><span class="p">.</span><span class="mi">45</span> <span class="k">as</span> <span class="n">float_column</span><span class="p">,</span>          <span class="c1">-- FLOAT64</span>
+  <span class="s1">'Hello World'</span> <span class="k">as</span> <span class="n">string_column</span><span class="p">,</span>  <span class="c1">-- STRING</span>
+  <span class="k">TRUE</span> <span class="k">as</span> <span class="n">boolean_column</span><span class="p">,</span>          <span class="c1">-- BOOL</span>
+  <span class="k">CURRENT_DATE</span><span class="p">()</span> <span class="k">as</span> <span class="n">date_column</span><span class="p">,</span>   <span class="c1">-- DATE</span>
+  <span class="k">CURRENT_TIMESTAMP</span><span class="p">()</span> <span class="k">as</span> <span class="n">ts_column</span> <span class="c1">-- TIMESTAMP</span>
+<span class="p">;</span>
+
+<span class="c1">-- 명시적 타입 캐스팅</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">explicit_types</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="k">CAST</span><span class="p">(</span><span class="n">user_id</span> <span class="k">AS</span> <span class="n">STRING</span><span class="p">)</span> <span class="k">as</span> <span class="n">user_id_str</span><span class="p">,</span>
+  <span class="n">SAFE_CAST</span><span class="p">(</span><span class="n">age</span> <span class="k">AS</span> <span class="n">INT64</span><span class="p">)</span> <span class="k">as</span> <span class="n">age_int</span><span class="p">,</span>
+  <span class="n">PARSE_DATE</span><span class="p">(</span><span class="s1">'%Y-%m-%d'</span><span class="p">,</span> <span class="n">date_str</span><span class="p">)</span> <span class="k">as</span> <span class="n">parsed_date</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">raw_data</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="3-테이블-옵션과-설정">3. 테이블 옵션과 설정</h2>
+
+<h3 id="31-기본-테이블-옵션">3.1 기본 테이블 옵션</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">sales_analytics</span>
+<span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="n">description</span> <span class="o">=</span> <span class="nv">"일별 매출 분석 테이블"</span><span class="p">,</span>
+  <span class="n">expiration_timestamp</span> <span class="o">=</span> <span class="n">TIMESTAMP_ADD</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">90</span> <span class="k">DAY</span><span class="p">),</span>
+  <span class="n">labels</span> <span class="o">=</span> <span class="p">[(</span><span class="nv">"department"</span><span class="p">,</span> <span class="nv">"sales"</span><span class="p">),</span> <span class="p">(</span><span class="nv">"frequency"</span><span class="p">,</span> <span class="nv">"daily"</span><span class="p">)],</span>
+  <span class="n">friendly_name</span> <span class="o">=</span> <span class="nv">"Sales Analytics Daily"</span>
+<span class="p">)</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_date</span><span class="p">,</span>
+  <span class="n">product_category</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_count</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">order_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_revenue</span><span class="p">,</span>
+  <span class="k">AVG</span><span class="p">(</span><span class="n">order_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_order_value</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">orders</span>
+<span class="k">WHERE</span> <span class="n">order_timestamp</span> <span class="o">&gt;=</span> <span class="n">TIMESTAMP_SUB</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">30</span> <span class="k">DAY</span><span class="p">)</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">),</span> <span class="n">product_category</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="32-암호화-설정">3.2 암호화 설정</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 고객 관리 키(CMEK) 사용</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">sensitive_data</span>
+<span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="n">kms_key_name</span> <span class="o">=</span> <span class="nv">"projects/my-project/locations/us/keyRings/my-ring/cryptoKeys/my-key"</span>
+<span class="p">)</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">encrypted_email</span><span class="p">,</span>
+  <span class="n">masked_phone</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">customer_pii</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="33-테이블-복제본-설정">3.3 테이블 복제본 설정</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 다중 지역 복제본 테이블</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">global_sales</span>
+<span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="n">max_staleness</span> <span class="o">=</span> <span class="n">INTERVAL</span> <span class="mi">15</span> <span class="k">MINUTE</span>
+<span class="p">)</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">region</span><span class="p">,</span>
+  <span class="n">sale_date</span><span class="p">,</span>
+  <span class="n">product_id</span><span class="p">,</span>
+  <span class="n">quantity</span><span class="p">,</span>
+  <span class="n">revenue</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">regional_sales</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="4-파티셔닝과-클러스터링">4. 파티셔닝과 클러스터링</h2>
+
+<h3 id="41-날짜-파티셔닝">4.1 날짜 파티셔닝</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 날짜 컬럼으로 파티셔닝</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">daily_events</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">event_date</span>
+<span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">user_id</span><span class="p">,</span> <span class="n">event_type</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">user_id</span><span class="p">,</span>
+  <span class="n">event_type</span><span class="p">,</span>
+  <span class="n">event_data</span><span class="p">,</span>
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">event_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">event_date</span><span class="p">,</span>
+  <span class="n">event_timestamp</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">raw_events</span>
+<span class="k">WHERE</span> <span class="n">event_timestamp</span> <span class="o">&gt;=</span> <span class="s1">'2024-01-01'</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="42-타임스탬프-파티셔닝">4.2 타임스탬프 파티셔닝</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 시간별 파티셔닝</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">hourly_metrics</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">DATETIME_TRUNC</span><span class="p">(</span><span class="n">metric_time</span><span class="p">,</span> <span class="n">HOUR</span><span class="p">)</span>
+<span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">metric_name</span><span class="p">,</span> <span class="n">source_system</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">metric_name</span><span class="p">,</span>
+  <span class="n">metric_value</span><span class="p">,</span>
+  <span class="n">source_system</span><span class="p">,</span>
+  <span class="nb">DATETIME</span><span class="p">(</span><span class="n">metric_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">metric_time</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">raw_metrics</span>
+<span class="k">WHERE</span> <span class="n">metric_timestamp</span> <span class="o">&gt;=</span> <span class="n">TIMESTAMP_SUB</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">7</span> <span class="k">DAY</span><span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="43-정수-범위-파티셔닝">4.3 정수 범위 파티셔닝</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 사용자 ID로 범위 파티셔닝</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">user_activities</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">RANGE_BUCKET</span><span class="p">(</span><span class="n">user_id</span><span class="p">,</span> <span class="n">GENERATE_ARRAY</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1000000</span><span class="p">,</span> <span class="mi">10000</span><span class="p">))</span>
+<span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">activity_type</span><span class="p">,</span> <span class="n">activity_date</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">user_id</span><span class="p">,</span>
+  <span class="n">activity_type</span><span class="p">,</span>
+  <span class="n">activity_data</span><span class="p">,</span>
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">activity_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">activity_date</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">user_events</span>
+<span class="k">WHERE</span> <span class="n">user_id</span> <span class="k">BETWEEN</span> <span class="mi">0</span> <span class="k">AND</span> <span class="mi">1000000</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="44-복합-파티셔닝과-클러스터링">4.4 복합 파티셔닝과 클러스터링</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 날짜 파티셔닝 + 다중 클러스터링</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">ecommerce_orders</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">order_date</span>
+<span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">customer_segment</span><span class="p">,</span> <span class="n">product_category</span><span class="p">,</span> <span class="n">payment_method</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">order_id</span><span class="p">,</span>
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">customer_segment</span><span class="p">,</span>
+  <span class="n">product_category</span><span class="p">,</span>
+  <span class="n">payment_method</span><span class="p">,</span>
+  <span class="n">order_amount</span><span class="p">,</span>
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_date</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">raw_orders</span> <span class="n">o</span>
+<span class="k">JOIN</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">customers</span> <span class="k">c</span> <span class="k">ON</span> <span class="n">o</span><span class="p">.</span><span class="n">customer_id</span> <span class="o">=</span> <span class="k">c</span><span class="p">.</span><span class="n">customer_id</span>
+<span class="k">WHERE</span> <span class="n">order_timestamp</span> <span class="o">&gt;=</span> <span class="s1">'2024-01-01'</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="5-데이터-변환과-처리">5. 데이터 변환과 처리</h2>
+
+<h3 id="51-집계와-요약">5.1 집계와 요약</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 월별 매출 요약 테이블</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">monthly_sales_summary</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">sales_month</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">DATE_TRUNC</span><span class="p">(</span><span class="n">order_date</span><span class="p">,</span> <span class="k">MONTH</span><span class="p">)</span> <span class="k">as</span> <span class="n">sales_month</span><span class="p">,</span>
+  <span class="n">product_category</span><span class="p">,</span>
+  <span class="n">region</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_count</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">customer_id</span><span class="p">)</span> <span class="k">as</span> <span class="n">unique_customers</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">order_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_revenue</span><span class="p">,</span>
+  <span class="k">AVG</span><span class="p">(</span><span class="n">order_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_order_value</span><span class="p">,</span>
+  <span class="n">STDDEV</span><span class="p">(</span><span class="n">order_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">revenue_stddev</span><span class="p">,</span>
+  <span class="k">MIN</span><span class="p">(</span><span class="n">order_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">min_order</span><span class="p">,</span>
+  <span class="k">MAX</span><span class="p">(</span><span class="n">order_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">max_order</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">orders</span>
+<span class="k">WHERE</span> <span class="n">order_date</span> <span class="o">&gt;=</span> <span class="s1">'2023-01-01'</span>
+<span class="k">GROUP</span> <span class="k">BY</span> 
+  <span class="n">DATE_TRUNC</span><span class="p">(</span><span class="n">order_date</span><span class="p">,</span> <span class="k">MONTH</span><span class="p">),</span>
+  <span class="n">product_category</span><span class="p">,</span>
+  <span class="n">region</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="52-데이터-정제와-표준화">5.2 데이터 정제와 표준화</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 고객 데이터 정제 테이블</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">cleaned_customers</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="c1">-- 이름 정규화</span>
+  <span class="k">TRIM</span><span class="p">(</span><span class="k">UPPER</span><span class="p">(</span><span class="n">REGEXP_REPLACE</span><span class="p">(</span><span class="n">customer_name</span><span class="p">,</span> <span class="n">r</span><span class="s1">'[^a-zA-Z</span><span class="se">\s</span><span class="s1">]'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)))</span> <span class="k">as</span> <span class="n">clean_name</span><span class="p">,</span>
+  <span class="c1">-- 이메일 검증 및 정제</span>
+  <span class="k">CASE</span> 
+    <span class="k">WHEN</span> <span class="n">REGEXP_CONTAINS</span><span class="p">(</span><span class="n">email</span><span class="p">,</span> <span class="n">r</span><span class="s1">'^[^@]+@[^@]+</span><span class="se">\.</span><span class="s1">[^@]+$'</span><span class="p">)</span> 
+    <span class="k">THEN</span> <span class="k">LOWER</span><span class="p">(</span><span class="k">TRIM</span><span class="p">(</span><span class="n">email</span><span class="p">))</span>
+    <span class="k">ELSE</span> <span class="k">NULL</span> 
+  <span class="k">END</span> <span class="k">as</span> <span class="n">valid_email</span><span class="p">,</span>
+  <span class="c1">-- 전화번호 정규화</span>
+  <span class="n">REGEXP_REPLACE</span><span class="p">(</span><span class="n">phone</span><span class="p">,</span> <span class="n">r</span><span class="s1">'[^0-9]'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span> <span class="k">as</span> <span class="n">clean_phone</span><span class="p">,</span>
+  <span class="c1">-- 주소 표준화</span>
+  <span class="k">TRIM</span><span class="p">(</span><span class="n">REGEXP_REPLACE</span><span class="p">(</span>
+    <span class="k">REPLACE</span><span class="p">(</span><span class="k">REPLACE</span><span class="p">(</span><span class="n">address</span><span class="p">,</span> <span class="s1">'  '</span><span class="p">,</span> <span class="s1">' '</span><span class="p">),</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="s1">' '</span><span class="p">),</span> 
+    <span class="n">r</span><span class="s1">'</span><span class="se">\s</span><span class="s1">+'</span><span class="p">,</span> <span class="s1">' '</span>
+  <span class="p">))</span> <span class="k">as</span> <span class="n">normalized_address</span><span class="p">,</span>
+  <span class="c1">-- 나이 그룹 분류</span>
+  <span class="k">CASE</span> 
+    <span class="k">WHEN</span> <span class="n">age</span> <span class="k">BETWEEN</span> <span class="mi">18</span> <span class="k">AND</span> <span class="mi">24</span> <span class="k">THEN</span> <span class="s1">'18-24'</span>
+    <span class="k">WHEN</span> <span class="n">age</span> <span class="k">BETWEEN</span> <span class="mi">25</span> <span class="k">AND</span> <span class="mi">34</span> <span class="k">THEN</span> <span class="s1">'25-34'</span>
+    <span class="k">WHEN</span> <span class="n">age</span> <span class="k">BETWEEN</span> <span class="mi">35</span> <span class="k">AND</span> <span class="mi">44</span> <span class="k">THEN</span> <span class="s1">'35-44'</span>
+    <span class="k">WHEN</span> <span class="n">age</span> <span class="k">BETWEEN</span> <span class="mi">45</span> <span class="k">AND</span> <span class="mi">54</span> <span class="k">THEN</span> <span class="s1">'45-54'</span>
+    <span class="k">WHEN</span> <span class="n">age</span> <span class="k">BETWEEN</span> <span class="mi">55</span> <span class="k">AND</span> <span class="mi">64</span> <span class="k">THEN</span> <span class="s1">'55-64'</span>
+    <span class="k">WHEN</span> <span class="n">age</span> <span class="o">&gt;=</span> <span class="mi">65</span> <span class="k">THEN</span> <span class="s1">'65+'</span>
+    <span class="k">ELSE</span> <span class="s1">'Unknown'</span>
+  <span class="k">END</span> <span class="k">as</span> <span class="n">age_group</span><span class="p">,</span>
+  <span class="n">created_date</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">raw_customers</span>
+<span class="k">WHERE</span> <span class="n">customer_id</span> <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="53-복잡한-윈도우-함수-활용">5.3 복잡한 윈도우 함수 활용</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 고객별 RFM 분석 테이블</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">customer_rfm_analysis</span> <span class="k">AS</span>
+<span class="k">WITH</span> <span class="n">customer_metrics</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">customer_id</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">frequency</span><span class="p">,</span>
+    <span class="k">SUM</span><span class="p">(</span><span class="n">order_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">monetary</span><span class="p">,</span>
+    <span class="n">DATE_DIFF</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="k">MAX</span><span class="p">(</span><span class="n">order_date</span><span class="p">),</span> <span class="k">DAY</span><span class="p">)</span> <span class="k">as</span> <span class="n">recency</span><span class="p">,</span>
+    <span class="k">AVG</span><span class="p">(</span><span class="n">order_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_order_value</span><span class="p">,</span>
+    <span class="n">STDDEV</span><span class="p">(</span><span class="n">order_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_value_std</span>
+  <span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">orders</span>
+  <span class="k">WHERE</span> <span class="n">order_date</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">365</span> <span class="k">DAY</span><span class="p">)</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="n">customer_id</span>
+<span class="p">),</span>
+<span class="n">rfm_scores</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">customer_id</span><span class="p">,</span>
+    <span class="n">frequency</span><span class="p">,</span>
+    <span class="n">monetary</span><span class="p">,</span>
+    <span class="n">recency</span><span class="p">,</span>
+    <span class="n">avg_order_value</span><span class="p">,</span>
+    <span class="c1">-- RFM 점수 계산 (1-5 스케일)</span>
+    <span class="n">NTILE</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span> <span class="n">OVER</span> <span class="p">(</span><span class="k">ORDER</span> <span class="k">BY</span> <span class="n">recency</span> <span class="k">DESC</span><span class="p">)</span> <span class="k">as</span> <span class="n">recency_score</span><span class="p">,</span>
+    <span class="n">NTILE</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span> <span class="n">OVER</span> <span class="p">(</span><span class="k">ORDER</span> <span class="k">BY</span> <span class="n">frequency</span><span class="p">)</span> <span class="k">as</span> <span class="n">frequency_score</span><span class="p">,</span>
+    <span class="n">NTILE</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span> <span class="n">OVER</span> <span class="p">(</span><span class="k">ORDER</span> <span class="k">BY</span> <span class="n">monetary</span><span class="p">)</span> <span class="k">as</span> <span class="n">monetary_score</span>
+  <span class="k">FROM</span> <span class="n">customer_metrics</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">frequency</span><span class="p">,</span>
+  <span class="n">monetary</span><span class="p">,</span>
+  <span class="n">recency</span><span class="p">,</span>
+  <span class="n">avg_order_value</span><span class="p">,</span>
+  <span class="n">recency_score</span><span class="p">,</span>
+  <span class="n">frequency_score</span><span class="p">,</span>
+  <span class="n">monetary_score</span><span class="p">,</span>
+  <span class="c1">-- 통합 RFM 점수</span>
+  <span class="p">(</span><span class="n">recency_score</span> <span class="o">+</span> <span class="n">frequency_score</span> <span class="o">+</span> <span class="n">monetary_score</span><span class="p">)</span> <span class="o">/</span> <span class="mi">3</span> <span class="k">as</span> <span class="n">rfm_score</span><span class="p">,</span>
+  <span class="c1">-- 고객 세그먼트 분류</span>
+  <span class="k">CASE</span> 
+    <span class="k">WHEN</span> <span class="n">recency_score</span> <span class="o">&gt;=</span> <span class="mi">4</span> <span class="k">AND</span> <span class="n">frequency_score</span> <span class="o">&gt;=</span> <span class="mi">4</span> <span class="k">AND</span> <span class="n">monetary_score</span> <span class="o">&gt;=</span> <span class="mi">4</span> <span class="k">THEN</span> <span class="s1">'Champions'</span>
+    <span class="k">WHEN</span> <span class="n">recency_score</span> <span class="o">&gt;=</span> <span class="mi">3</span> <span class="k">AND</span> <span class="n">frequency_score</span> <span class="o">&gt;=</span> <span class="mi">3</span> <span class="k">AND</span> <span class="n">monetary_score</span> <span class="o">&gt;=</span> <span class="mi">3</span> <span class="k">THEN</span> <span class="s1">'Loyal Customers'</span>
+    <span class="k">WHEN</span> <span class="n">recency_score</span> <span class="o">&gt;=</span> <span class="mi">4</span> <span class="k">AND</span> <span class="n">frequency_score</span> <span class="o">&lt;=</span> <span class="mi">2</span> <span class="k">THEN</span> <span class="s1">'New Customers'</span>
+    <span class="k">WHEN</span> <span class="n">recency_score</span> <span class="o">&lt;=</span> <span class="mi">2</span> <span class="k">AND</span> <span class="n">frequency_score</span> <span class="o">&gt;=</span> <span class="mi">3</span> <span class="k">THEN</span> <span class="s1">'At Risk'</span>
+    <span class="k">WHEN</span> <span class="n">recency_score</span> <span class="o">&lt;=</span> <span class="mi">2</span> <span class="k">AND</span> <span class="n">frequency_score</span> <span class="o">&lt;=</span> <span class="mi">2</span> <span class="k">THEN</span> <span class="s1">'Lost Customers'</span>
+    <span class="k">ELSE</span> <span class="s1">'Potential Loyalists'</span>
+  <span class="k">END</span> <span class="k">as</span> <span class="n">customer_segment</span>
+<span class="k">FROM</span> <span class="n">rfm_scores</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="6-성능-최적화-전략">6. 성능 최적화 전략</h2>
+
+<h3 id="61-효율적인-join-처리">6.1 효율적인 JOIN 처리</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 대용량 테이블 JOIN 최적화</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">order_details_optimized</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">order_date</span>
+<span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">customer_id</span><span class="p">,</span> <span class="n">product_id</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">o</span><span class="p">.</span><span class="n">order_id</span><span class="p">,</span>
+  <span class="n">o</span><span class="p">.</span><span class="n">customer_id</span><span class="p">,</span>
+  <span class="k">c</span><span class="p">.</span><span class="n">customer_name</span><span class="p">,</span>
+  <span class="k">c</span><span class="p">.</span><span class="n">customer_segment</span><span class="p">,</span>
+  <span class="n">p</span><span class="p">.</span><span class="n">product_id</span><span class="p">,</span>
+  <span class="n">p</span><span class="p">.</span><span class="n">product_name</span><span class="p">,</span>
+  <span class="n">p</span><span class="p">.</span><span class="n">category</span><span class="p">,</span>
+  <span class="n">o</span><span class="p">.</span><span class="n">quantity</span><span class="p">,</span>
+  <span class="n">o</span><span class="p">.</span><span class="n">unit_price</span><span class="p">,</span>
+  <span class="n">o</span><span class="p">.</span><span class="n">quantity</span> <span class="o">*</span> <span class="n">o</span><span class="p">.</span><span class="n">unit_price</span> <span class="k">as</span> <span class="n">total_amount</span><span class="p">,</span>
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">o</span><span class="p">.</span><span class="n">order_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_date</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">orders</span> <span class="n">o</span>
+<span class="k">JOIN</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">customers</span> <span class="k">c</span> <span class="k">ON</span> <span class="n">o</span><span class="p">.</span><span class="n">customer_id</span> <span class="o">=</span> <span class="k">c</span><span class="p">.</span><span class="n">customer_id</span>
+<span class="k">JOIN</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">products</span> <span class="n">p</span> <span class="k">ON</span> <span class="n">o</span><span class="p">.</span><span class="n">product_id</span> <span class="o">=</span> <span class="n">p</span><span class="p">.</span><span class="n">product_id</span>
+<span class="k">WHERE</span> <span class="n">o</span><span class="p">.</span><span class="n">order_timestamp</span> <span class="o">&gt;=</span> <span class="n">TIMESTAMP_SUB</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">90</span> <span class="k">DAY</span><span class="p">)</span>
+  <span class="k">AND</span> <span class="k">c</span><span class="p">.</span><span class="n">status</span> <span class="o">=</span> <span class="s1">'active'</span>
+  <span class="k">AND</span> <span class="n">p</span><span class="p">.</span><span class="n">is_available</span> <span class="o">=</span> <span class="k">TRUE</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="62-데이터-스큐-최적화">6.2 데이터 스큐 최적화</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 데이터 스큐 방지를 위한 균등 분산</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">balanced_user_events</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">event_date</span>
+<span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">user_bucket</span><span class="p">,</span> <span class="n">event_type</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">user_id</span><span class="p">,</span>
+  <span class="n">event_type</span><span class="p">,</span>
+  <span class="n">event_data</span><span class="p">,</span>
+  <span class="c1">-- 사용자를 균등하게 100개 버킷으로 분산</span>
+  <span class="k">MOD</span><span class="p">(</span><span class="k">ABS</span><span class="p">(</span><span class="n">FARM_FINGERPRINT</span><span class="p">(</span><span class="k">CAST</span><span class="p">(</span><span class="n">user_id</span> <span class="k">AS</span> <span class="n">STRING</span><span class="p">))),</span> <span class="mi">100</span><span class="p">)</span> <span class="k">as</span> <span class="n">user_bucket</span><span class="p">,</span>
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">event_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">event_date</span><span class="p">,</span>
+  <span class="n">event_timestamp</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">user_events</span>
+<span class="k">WHERE</span> <span class="n">event_timestamp</span> <span class="o">&gt;=</span> <span class="n">TIMESTAMP_SUB</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">30</span> <span class="k">DAY</span><span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="63-중복-제거-최적화">6.3 중복 제거 최적화</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 효율적인 중복 제거</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">deduplicated_transactions</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">transaction_date</span>
+<span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">account_id</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">transaction_id</span><span class="p">,</span>
+  <span class="n">account_id</span><span class="p">,</span>
+  <span class="n">transaction_amount</span><span class="p">,</span>
+  <span class="n">transaction_type</span><span class="p">,</span>
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">transaction_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">transaction_date</span><span class="p">,</span>
+  <span class="n">transaction_timestamp</span>
+<span class="k">FROM</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">ROW_NUMBER</span><span class="p">()</span> <span class="n">OVER</span> <span class="p">(</span>
+      <span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">transaction_id</span> 
+      <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">_file_time</span> <span class="k">DESC</span><span class="p">,</span> <span class="n">transaction_timestamp</span> <span class="k">DESC</span>
+    <span class="p">)</span> <span class="k">as</span> <span class="n">rn</span>
+  <span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">raw_transactions</span>
+  <span class="k">WHERE</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">transaction_timestamp</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">30</span> <span class="k">DAY</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="k">WHERE</span> <span class="n">rn</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="7-실제-활용-사례">7. 실제 활용 사례</h2>
+
+<h3 id="71-데이터-웨어하우스-구축">7.1 데이터 웨어하우스 구축</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 팩트 테이블 생성</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="n">datawarehouse</span><span class="p">.</span><span class="n">fact_sales</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">sale_date</span>
+<span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">customer_key</span><span class="p">,</span> <span class="n">product_key</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="c1">-- 대리 키 생성</span>
+  <span class="n">GENERATE_UUID</span><span class="p">()</span> <span class="k">as</span> <span class="n">sale_key</span><span class="p">,</span>
+  <span class="n">dc</span><span class="p">.</span><span class="n">customer_key</span><span class="p">,</span>
+  <span class="n">dp</span><span class="p">.</span><span class="n">product_key</span><span class="p">,</span>
+  <span class="n">dd</span><span class="p">.</span><span class="n">date_key</span><span class="p">,</span>
+  <span class="c1">-- 측정값</span>
+  <span class="n">s</span><span class="p">.</span><span class="n">quantity</span><span class="p">,</span>
+  <span class="n">s</span><span class="p">.</span><span class="n">unit_price</span><span class="p">,</span>
+  <span class="n">s</span><span class="p">.</span><span class="n">total_amount</span><span class="p">,</span>
+  <span class="n">s</span><span class="p">.</span><span class="n">discount_amount</span><span class="p">,</span>
+  <span class="n">s</span><span class="p">.</span><span class="n">tax_amount</span><span class="p">,</span>
+  <span class="c1">-- 계산된 측정값</span>
+  <span class="n">s</span><span class="p">.</span><span class="n">total_amount</span> <span class="o">-</span> <span class="n">s</span><span class="p">.</span><span class="n">discount_amount</span> <span class="o">-</span> <span class="n">s</span><span class="p">.</span><span class="n">tax_amount</span> <span class="k">as</span> <span class="n">net_amount</span><span class="p">,</span>
+  <span class="n">s</span><span class="p">.</span><span class="n">unit_price</span> <span class="o">*</span> <span class="n">s</span><span class="p">.</span><span class="n">quantity</span> <span class="k">as</span> <span class="n">gross_amount</span><span class="p">,</span>
+  <span class="c1">-- 날짜 차원</span>
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">sale_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">sale_date</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">sales</span> <span class="n">s</span>
+<span class="k">JOIN</span> <span class="n">datawarehouse</span><span class="p">.</span><span class="n">dim_customers</span> <span class="n">dc</span> <span class="k">ON</span> <span class="n">s</span><span class="p">.</span><span class="n">customer_id</span> <span class="o">=</span> <span class="n">dc</span><span class="p">.</span><span class="n">customer_id</span>
+<span class="k">JOIN</span> <span class="n">datawarehouse</span><span class="p">.</span><span class="n">dim_products</span> <span class="n">dp</span> <span class="k">ON</span> <span class="n">s</span><span class="p">.</span><span class="n">product_id</span> <span class="o">=</span> <span class="n">dp</span><span class="p">.</span><span class="n">product_id</span>
+<span class="k">JOIN</span> <span class="n">datawarehouse</span><span class="p">.</span><span class="n">dim_dates</span> <span class="n">dd</span> <span class="k">ON</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">sale_timestamp</span><span class="p">)</span> <span class="o">=</span> <span class="n">dd</span><span class="p">.</span><span class="n">date_value</span>
+<span class="k">WHERE</span> <span class="n">s</span><span class="p">.</span><span class="n">sale_timestamp</span> <span class="o">&gt;=</span> <span class="n">TIMESTAMP_SUB</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">2</span> <span class="nb">YEAR</span><span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="72-실시간-대시보드용-집계-테이블">7.2 실시간 대시보드용 집계 테이블</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 실시간 KPI 대시보드용 테이블</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="n">analytics</span><span class="p">.</span><span class="n">realtime_kpis</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">kpi_date</span>
+<span class="k">AS</span>
+<span class="k">WITH</span> <span class="n">hourly_metrics</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">DATETIME_TRUNC</span><span class="p">(</span><span class="n">event_timestamp</span><span class="p">,</span> <span class="n">HOUR</span><span class="p">)</span> <span class="k">as</span> <span class="n">hour_dt</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_events</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">user_id</span><span class="p">)</span> <span class="k">as</span> <span class="n">active_users</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">session_id</span><span class="p">)</span> <span class="k">as</span> <span class="n">active_sessions</span><span class="p">,</span>
+    <span class="n">COUNTIF</span><span class="p">(</span><span class="n">event_type</span> <span class="o">=</span> <span class="s1">'purchase'</span><span class="p">)</span> <span class="k">as</span> <span class="n">purchases</span><span class="p">,</span>
+    <span class="k">SUM</span><span class="p">(</span><span class="k">CASE</span> <span class="k">WHEN</span> <span class="n">event_type</span> <span class="o">=</span> <span class="s1">'purchase'</span> <span class="k">THEN</span> <span class="n">revenue</span> <span class="k">ELSE</span> <span class="mi">0</span> <span class="k">END</span><span class="p">)</span> <span class="k">as</span> <span class="n">revenue</span>
+  <span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">events</span>
+  <span class="k">WHERE</span> <span class="n">event_timestamp</span> <span class="o">&gt;=</span> <span class="n">TIMESTAMP_SUB</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">7</span> <span class="k">DAY</span><span class="p">)</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="n">DATETIME_TRUNC</span><span class="p">(</span><span class="n">event_timestamp</span><span class="p">,</span> <span class="n">HOUR</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">hour_dt</span><span class="p">)</span> <span class="k">as</span> <span class="n">kpi_date</span><span class="p">,</span>
+  <span class="k">EXTRACT</span><span class="p">(</span><span class="n">HOUR</span> <span class="k">FROM</span> <span class="n">hour_dt</span><span class="p">)</span> <span class="k">as</span> <span class="n">hour_of_day</span><span class="p">,</span>
+  <span class="n">total_events</span><span class="p">,</span>
+  <span class="n">active_users</span><span class="p">,</span>
+  <span class="n">active_sessions</span><span class="p">,</span>
+  <span class="n">purchases</span><span class="p">,</span>
+  <span class="n">revenue</span><span class="p">,</span>
+  <span class="c1">-- 전환율 계산</span>
+  <span class="n">SAFE_DIVIDE</span><span class="p">(</span><span class="n">purchases</span><span class="p">,</span> <span class="n">active_users</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span> <span class="k">as</span> <span class="n">conversion_rate</span><span class="p">,</span>
+  <span class="c1">-- ARPU 계산</span>
+  <span class="n">SAFE_DIVIDE</span><span class="p">(</span><span class="n">revenue</span><span class="p">,</span> <span class="n">active_users</span><span class="p">)</span> <span class="k">as</span> <span class="n">arpu</span><span class="p">,</span>
+  <span class="c1">-- 세션당 이벤트 수</span>
+  <span class="n">SAFE_DIVIDE</span><span class="p">(</span><span class="n">total_events</span><span class="p">,</span> <span class="n">active_sessions</span><span class="p">)</span> <span class="k">as</span> <span class="n">events_per_session</span>
+<span class="k">FROM</span> <span class="n">hourly_metrics</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="73-머신러닝용-피처-테이블">7.3 머신러닝용 피처 테이블</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ML 모델용 피처 엔지니어링</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="n">ml_features</span><span class="p">.</span><span class="n">customer_churn_features</span>
+<span class="k">AS</span>
+<span class="k">WITH</span> <span class="n">customer_activity</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">customer_id</span><span class="p">,</span>
+    <span class="c1">-- 기본 통계</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_orders</span><span class="p">,</span>
+    <span class="k">SUM</span><span class="p">(</span><span class="n">order_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_spent</span><span class="p">,</span>
+    <span class="k">AVG</span><span class="p">(</span><span class="n">order_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_order_value</span><span class="p">,</span>
+    <span class="n">STDDEV</span><span class="p">(</span><span class="n">order_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_value_std</span><span class="p">,</span>
+    <span class="c1">-- 시간 기반 피처</span>
+    <span class="n">DATE_DIFF</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="k">MAX</span><span class="p">(</span><span class="n">order_date</span><span class="p">),</span> <span class="k">DAY</span><span class="p">)</span> <span class="k">as</span> <span class="n">days_since_last_order</span><span class="p">,</span>
+    <span class="n">DATE_DIFF</span><span class="p">(</span><span class="k">MAX</span><span class="p">(</span><span class="n">order_date</span><span class="p">),</span> <span class="k">MIN</span><span class="p">(</span><span class="n">order_date</span><span class="p">),</span> <span class="k">DAY</span><span class="p">)</span> <span class="k">as</span> <span class="n">customer_lifetime_days</span><span class="p">,</span>
+    <span class="c1">-- 행동 패턴</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">product_category</span><span class="p">)</span> <span class="k">as</span> <span class="n">category_diversity</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">DATE_TRUNC</span><span class="p">(</span><span class="n">order_date</span><span class="p">,</span> <span class="k">MONTH</span><span class="p">))</span> <span class="k">as</span> <span class="n">active_months</span><span class="p">,</span>
+    <span class="c1">-- 최근 3개월 vs 이전 3개월 비교</span>
+    <span class="n">COUNTIF</span><span class="p">(</span><span class="n">order_date</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">3</span> <span class="k">MONTH</span><span class="p">))</span> <span class="k">as</span> <span class="n">recent_orders</span><span class="p">,</span>
+    <span class="n">COUNTIF</span><span class="p">(</span><span class="n">order_date</span> <span class="k">BETWEEN</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">6</span> <span class="k">MONTH</span><span class="p">)</span> 
+            <span class="k">AND</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">3</span> <span class="k">MONTH</span><span class="p">))</span> <span class="k">as</span> <span class="n">previous_orders</span>
+  <span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">orders</span>
+  <span class="k">WHERE</span> <span class="n">order_date</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">12</span> <span class="k">MONTH</span><span class="p">)</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="n">customer_id</span>
+<span class="p">),</span>
+<span class="n">customer_features</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">ca</span><span class="p">.</span><span class="o">*</span><span class="p">,</span>
+    <span class="k">c</span><span class="p">.</span><span class="n">registration_date</span><span class="p">,</span>
+    <span class="k">c</span><span class="p">.</span><span class="n">age</span><span class="p">,</span>
+    <span class="k">c</span><span class="p">.</span><span class="n">gender</span><span class="p">,</span>
+    <span class="k">c</span><span class="p">.</span><span class="n">city</span><span class="p">,</span>
+    <span class="k">c</span><span class="p">.</span><span class="n">customer_segment</span><span class="p">,</span>
+    <span class="c1">-- 파생 피처</span>
+    <span class="n">SAFE_DIVIDE</span><span class="p">(</span><span class="n">ca</span><span class="p">.</span><span class="n">total_spent</span><span class="p">,</span> <span class="n">ca</span><span class="p">.</span><span class="n">customer_lifetime_days</span><span class="p">)</span> <span class="k">as</span> <span class="n">daily_spend_rate</span><span class="p">,</span>
+    <span class="n">SAFE_DIVIDE</span><span class="p">(</span><span class="n">ca</span><span class="p">.</span><span class="n">recent_orders</span><span class="p">,</span> <span class="n">ca</span><span class="p">.</span><span class="n">previous_orders</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_trend_ratio</span><span class="p">,</span>
+    <span class="c1">-- 이탈 위험 라벨 (90일 이상 비활성)</span>
+    <span class="k">CASE</span> <span class="k">WHEN</span> <span class="n">ca</span><span class="p">.</span><span class="n">days_since_last_order</span> <span class="o">&gt;=</span> <span class="mi">90</span> <span class="k">THEN</span> <span class="mi">1</span> <span class="k">ELSE</span> <span class="mi">0</span> <span class="k">END</span> <span class="k">as</span> <span class="n">churn_label</span>
+  <span class="k">FROM</span> <span class="n">customer_activity</span> <span class="n">ca</span>
+  <span class="k">JOIN</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">customers</span> <span class="k">c</span> <span class="k">ON</span> <span class="n">ca</span><span class="p">.</span><span class="n">customer_id</span> <span class="o">=</span> <span class="k">c</span><span class="p">.</span><span class="n">customer_id</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="c1">-- 정규화된 수치 피처</span>
+  <span class="p">(</span><span class="n">total_orders</span> <span class="o">-</span> <span class="k">AVG</span><span class="p">(</span><span class="n">total_orders</span><span class="p">)</span> <span class="n">OVER</span><span class="p">())</span> <span class="o">/</span> <span class="n">STDDEV</span><span class="p">(</span><span class="n">total_orders</span><span class="p">)</span> <span class="n">OVER</span><span class="p">()</span> <span class="k">as</span> <span class="n">total_orders_norm</span><span class="p">,</span>
+  <span class="p">(</span><span class="n">total_spent</span> <span class="o">-</span> <span class="k">AVG</span><span class="p">(</span><span class="n">total_spent</span><span class="p">)</span> <span class="n">OVER</span><span class="p">())</span> <span class="o">/</span> <span class="n">STDDEV</span><span class="p">(</span><span class="n">total_spent</span><span class="p">)</span> <span class="n">OVER</span><span class="p">()</span> <span class="k">as</span> <span class="n">total_spent_norm</span><span class="p">,</span>
+  <span class="p">(</span><span class="n">avg_order_value</span> <span class="o">-</span> <span class="k">AVG</span><span class="p">(</span><span class="n">avg_order_value</span><span class="p">)</span> <span class="n">OVER</span><span class="p">())</span> <span class="o">/</span> <span class="n">STDDEV</span><span class="p">(</span><span class="n">avg_order_value</span><span class="p">)</span> <span class="n">OVER</span><span class="p">()</span> <span class="k">as</span> <span class="n">avg_order_norm</span><span class="p">,</span>
+  <span class="c1">-- 카테고리 피처</span>
+  <span class="n">age</span><span class="p">,</span>
+  <span class="n">gender</span><span class="p">,</span>
+  <span class="n">city</span><span class="p">,</span>
+  <span class="n">customer_segment</span><span class="p">,</span>
+  <span class="c1">-- 원시 피처</span>
+  <span class="n">days_since_last_order</span><span class="p">,</span>
+  <span class="n">category_diversity</span><span class="p">,</span>
+  <span class="n">order_trend_ratio</span><span class="p">,</span>
+  <span class="n">daily_spend_rate</span><span class="p">,</span>
+  <span class="n">churn_label</span>
+<span class="k">FROM</span> <span class="n">customer_features</span>
+<span class="k">WHERE</span> <span class="n">customer_lifetime_days</span> <span class="o">&gt;=</span> <span class="mi">30</span><span class="p">;</span> <span class="c1">-- 충분한 활동 이력이 있는 고객만</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="8-ctas-vs-기타-방법들">8. CTAS vs 기타 방법들</h2>
+
+<h3 id="81-ctas-vs-insert-select">8.1 CTAS vs INSERT SELECT</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ❌ 기존 방식: 별도 테이블 생성 후 삽입</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">customer_summary</span> <span class="p">(</span>
+  <span class="n">customer_id</span> <span class="n">INT64</span><span class="p">,</span>
+  <span class="n">total_orders</span> <span class="n">INT64</span><span class="p">,</span>
+  <span class="n">total_spent</span> <span class="n">FLOAT64</span><span class="p">,</span>
+  <span class="n">last_order_date</span> <span class="nb">DATE</span>
+<span class="p">);</span>
+
+<span class="k">INSERT</span> <span class="k">INTO</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">customer_summary</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_orders</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">order_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_spent</span><span class="p">,</span>
+  <span class="k">MAX</span><span class="p">(</span><span class="n">order_date</span><span class="p">)</span> <span class="k">as</span> <span class="n">last_order_date</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">orders</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">customer_id</span><span class="p">;</span>
+
+<span class="c1">-- ✅ CTAS 방식: 한 번에 처리</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">customer_summary</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_orders</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">order_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_spent</span><span class="p">,</span>
+  <span class="k">MAX</span><span class="p">(</span><span class="n">order_date</span><span class="p">)</span> <span class="k">as</span> <span class="n">last_order_date</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">orders</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">customer_id</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="82-ctas-vs-뷰-view">8.2 CTAS vs 뷰 (View)</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 뷰: 실시간 계산 (매번 쿼리 실행)</span>
+<span class="k">CREATE</span> <span class="k">VIEW</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">sales_summary_view</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">product_category</span><span class="p">,</span>
+  <span class="n">DATE_TRUNC</span><span class="p">(</span><span class="n">order_date</span><span class="p">,</span> <span class="k">MONTH</span><span class="p">)</span> <span class="k">as</span> <span class="k">month</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">order_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">monthly_revenue</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">orders</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">product_category</span><span class="p">,</span> <span class="n">DATE_TRUNC</span><span class="p">(</span><span class="n">order_date</span><span class="p">,</span> <span class="k">MONTH</span><span class="p">);</span>
+
+<span class="c1">-- CTAS: 물리적 테이블 (스냅샷)</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">sales_summary_table</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">product_category</span><span class="p">,</span>
+  <span class="n">DATE_TRUNC</span><span class="p">(</span><span class="n">order_date</span><span class="p">,</span> <span class="k">MONTH</span><span class="p">)</span> <span class="k">as</span> <span class="k">month</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">order_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">monthly_revenue</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">orders</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">product_category</span><span class="p">,</span> <span class="n">DATE_TRUNC</span><span class="p">(</span><span class="n">order_date</span><span class="p">,</span> <span class="k">MONTH</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p><strong>사용 기준:</strong></p>
+<ul>
+  <li><strong>뷰 사용</strong>: 실시간 데이터 필요, 저장 공간 절약, 간단한 변환</li>
+  <li><strong>CTAS 사용</strong>: 복잡한 집계, 높은 성능 필요, 스냅샷 데이터</li>
+</ul>
+
+<h3 id="83-ctas-vs-머터리얼라이즈드-뷰">8.3 CTAS vs 머터리얼라이즈드 뷰</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 머터리얼라이즈드 뷰: 자동 갱신</span>
+<span class="k">CREATE</span> <span class="n">MATERIALIZED</span> <span class="k">VIEW</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">product_sales_mv</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">sale_date</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">product_id</span><span class="p">,</span>
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">sale_date</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">quantity</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_quantity</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">order_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_revenue</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">orders</span>
+<span class="k">WHERE</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">30</span> <span class="k">DAY</span><span class="p">)</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">product_id</span><span class="p">,</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">);</span>
+
+<span class="c1">-- CTAS: 수동 갱신</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">product_sales_table</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">sale_date</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">product_id</span><span class="p">,</span>
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">sale_date</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">quantity</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_quantity</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">order_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_revenue</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">orders</span>
+<span class="k">WHERE</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">30</span> <span class="k">DAY</span><span class="p">)</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">product_id</span><span class="p">,</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">);</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="9-모범-사례와-주의점">9. 모범 사례와 주의점</h2>
+
+<h3 id="91-명명-규칙과-구조화">9.1 명명 규칙과 구조화</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ✅ 좋은 예: 명확한 네이밍과 구조</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="n">analytics</span><span class="p">.</span><span class="n">dim_customers_enhanced</span>
+<span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="n">description</span> <span class="o">=</span> <span class="nv">"고객 차원 테이블 - 세그먼트와 RFM 점수 포함"</span><span class="p">,</span>
+  <span class="n">labels</span> <span class="o">=</span> <span class="p">[(</span><span class="nv">"layer"</span><span class="p">,</span> <span class="nv">"dimension"</span><span class="p">),</span> <span class="p">(</span><span class="nv">"source"</span><span class="p">,</span> <span class="nv">"crm"</span><span class="p">),</span> <span class="p">(</span><span class="nv">"frequency"</span><span class="p">,</span> <span class="nv">"daily"</span><span class="p">)]</span>
+<span class="p">)</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="c1">-- 기본 키</span>
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="c1">-- 기본 정보</span>
+  <span class="n">customer_name</span><span class="p">,</span>
+  <span class="n">email</span><span class="p">,</span>
+  <span class="n">phone</span><span class="p">,</span>
+  <span class="c1">-- 주소 정보</span>
+  <span class="n">address</span><span class="p">,</span>
+  <span class="n">city</span><span class="p">,</span>
+  <span class="k">state</span><span class="p">,</span>
+  <span class="n">country</span><span class="p">,</span>
+  <span class="n">postal_code</span><span class="p">,</span>
+  <span class="c1">-- 계산된 속성</span>
+  <span class="n">customer_segment</span><span class="p">,</span>
+  <span class="n">rfm_score</span><span class="p">,</span>
+  <span class="n">lifetime_value</span><span class="p">,</span>
+  <span class="c1">-- 메타데이터</span>
+  <span class="n">created_date</span><span class="p">,</span>
+  <span class="n">last_updated_date</span><span class="p">,</span>
+  <span class="k">CURRENT_TIMESTAMP</span><span class="p">()</span> <span class="k">as</span> <span class="n">dbt_updated_at</span>
+<span class="k">FROM</span> <span class="n">source_data</span><span class="p">.</span><span class="n">customers</span><span class="p">;</span>
+
+<span class="c1">-- ❌ 나쁜 예: 모호한 네이밍</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> <span class="n">dataset1</span><span class="p">.</span><span class="n">table1</span> <span class="k">AS</span>
+<span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">dataset2</span><span class="p">.</span><span class="n">table2</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="92-스키마-설계-모범-사례">9.2 스키마 설계 모범 사례</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ✅ 명시적 타입 캐스팅과 NULL 처리</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">clean_orders</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="c1">-- 필수 필드 검증</span>
+  <span class="k">CAST</span><span class="p">(</span><span class="n">order_id</span> <span class="k">AS</span> <span class="n">STRING</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_id</span><span class="p">,</span>
+  <span class="k">CAST</span><span class="p">(</span><span class="n">customer_id</span> <span class="k">AS</span> <span class="n">STRING</span><span class="p">)</span> <span class="k">as</span> <span class="n">customer_id</span><span class="p">,</span>
+  
+  <span class="c1">-- NULL 값 처리</span>
+  <span class="n">COALESCE</span><span class="p">(</span><span class="n">product_name</span><span class="p">,</span> <span class="s1">'Unknown Product'</span><span class="p">)</span> <span class="k">as</span> <span class="n">product_name</span><span class="p">,</span>
+  <span class="n">COALESCE</span><span class="p">(</span><span class="n">quantity</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="k">as</span> <span class="n">quantity</span><span class="p">,</span>
+  <span class="n">COALESCE</span><span class="p">(</span><span class="n">unit_price</span><span class="p">,</span> <span class="mi">0</span><span class="p">.</span><span class="mi">0</span><span class="p">)</span> <span class="k">as</span> <span class="n">unit_price</span><span class="p">,</span>
+  
+  <span class="c1">-- 데이터 검증</span>
+  <span class="k">CASE</span> 
+    <span class="k">WHEN</span> <span class="n">order_amount</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">THEN</span> <span class="mi">0</span>
+    <span class="k">WHEN</span> <span class="n">order_amount</span> <span class="k">IS</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="mi">0</span>
+    <span class="k">ELSE</span> <span class="n">order_amount</span> 
+  <span class="k">END</span> <span class="k">as</span> <span class="n">order_amount</span><span class="p">,</span>
+  
+  <span class="c1">-- 날짜 표준화</span>
+  <span class="n">PARSE_TIMESTAMP</span><span class="p">(</span><span class="s1">'%Y-%m-%d %H:%M:%S'</span><span class="p">,</span> <span class="n">order_timestamp_str</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_timestamp</span><span class="p">,</span>
+  
+  <span class="c1">-- 데이터 품질 플래그</span>
+  <span class="k">CASE</span> 
+    <span class="k">WHEN</span> <span class="n">customer_id</span> <span class="k">IS</span> <span class="k">NULL</span> <span class="k">OR</span> <span class="n">order_amount</span> <span class="k">IS</span> <span class="k">NULL</span> <span class="k">THEN</span> <span class="k">FALSE</span>
+    <span class="k">ELSE</span> <span class="k">TRUE</span> 
+  <span class="k">END</span> <span class="k">as</span> <span class="n">is_valid_record</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">raw_orders</span>
+<span class="k">WHERE</span> <span class="n">order_id</span> <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="93-성능-최적화-체크리스트">9.3 성능 최적화 체크리스트</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ✅ 최적화된 CTAS 예시</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="n">analytics</span><span class="p">.</span><span class="n">fact_sales_optimized</span>
+<span class="c1">-- 쿼리 필터에 맞춰 파티셔닝</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">sale_date</span>  
+<span class="c1">-- 조인과 필터에 사용되는 컬럼으로 클러스터링</span>
+<span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">customer_id</span><span class="p">,</span> <span class="n">product_category</span><span class="p">,</span> <span class="n">store_id</span>  
+<span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="n">description</span> <span class="o">=</span> <span class="nv">"최적화된 매출 팩트 테이블"</span><span class="p">,</span>
+  <span class="c1">-- 90일 후 자동 삭제</span>
+  <span class="n">expiration_timestamp</span> <span class="o">=</span> <span class="n">TIMESTAMP_ADD</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">90</span> <span class="k">DAY</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">s</span><span class="p">.</span><span class="n">sale_id</span><span class="p">,</span>
+  <span class="n">s</span><span class="p">.</span><span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">s</span><span class="p">.</span><span class="n">product_id</span><span class="p">,</span>
+  <span class="n">p</span><span class="p">.</span><span class="n">product_category</span><span class="p">,</span>  <span class="c1">-- 자주 사용되는 조인 결과 저장</span>
+  <span class="n">s</span><span class="p">.</span><span class="n">store_id</span><span class="p">,</span>
+  <span class="n">s</span><span class="p">.</span><span class="n">quantity</span><span class="p">,</span>
+  <span class="n">s</span><span class="p">.</span><span class="n">unit_price</span><span class="p">,</span>
+  <span class="n">s</span><span class="p">.</span><span class="n">total_amount</span><span class="p">,</span>
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">sale_timestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">sale_date</span><span class="p">,</span>
+  <span class="n">s</span><span class="p">.</span><span class="n">sale_timestamp</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">sales</span> <span class="n">s</span>
+<span class="k">JOIN</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">products</span> <span class="n">p</span> <span class="k">ON</span> <span class="n">s</span><span class="p">.</span><span class="n">product_id</span> <span class="o">=</span> <span class="n">p</span><span class="p">.</span><span class="n">product_id</span>
+<span class="k">WHERE</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">sale_timestamp</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">365</span> <span class="k">DAY</span><span class="p">)</span>
+  <span class="k">AND</span> <span class="n">s</span><span class="p">.</span><span class="n">total_amount</span> <span class="o">&gt;</span> <span class="mi">0</span>  <span class="c1">-- 유효한 거래만</span>
+  <span class="k">AND</span> <span class="n">s</span><span class="p">.</span><span class="n">customer_id</span> <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span><span class="p">;</span>  <span class="c1">-- 필수 필드 확인</span>
+</code></pre></div></div>
+
+<h3 id="94-주의사항과-제한사항">9.4 주의사항과 제한사항</h3>
+
+<h4 id="941-스키마-진화-제한">9.4.1 스키마 진화 제한</h4>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ❌ 주의: CTAS는 기존 테이블 스키마를 완전히 대체</span>
+<span class="c1">-- 컬럼 추가/제거 시 데이터 손실 가능성</span>
+
+<span class="c1">-- ✅ 안전한 방법: 단계적 스키마 변경</span>
+<span class="c1">-- 1단계: 새 컬럼 추가</span>
+<span class="k">ALTER</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">customers</span> 
+<span class="k">ADD</span> <span class="k">COLUMN</span> <span class="n">new_segment</span> <span class="n">STRING</span><span class="p">;</span>
+
+<span class="c1">-- 2단계: 데이터 업데이트  </span>
+<span class="k">UPDATE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">customers</span> 
+<span class="k">SET</span> <span class="n">new_segment</span> <span class="o">=</span> <span class="s1">'Premium'</span>
+<span class="k">WHERE</span> <span class="n">total_spent</span> <span class="o">&gt;</span> <span class="mi">10000</span><span class="p">;</span>
+
+<span class="c1">-- 3단계: 필요시 CTAS로 정리</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">customers_v2</span> <span class="k">AS</span>
+<span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">customers</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h4 id="942-비용-관리">9.4.2 비용 관리</h4>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ✅ 비용 효율적인 CTAS</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">monthly_summary</span>
+<span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">summary_month</span>
+<span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">DATE_TRUNC</span><span class="p">(</span><span class="n">order_date</span><span class="p">,</span> <span class="k">MONTH</span><span class="p">)</span> <span class="k">as</span> <span class="n">summary_month</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">order_count</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">order_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_revenue</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">orders</span>
+<span class="k">WHERE</span> 
+  <span class="c1">-- 필요한 데이터만 스캔</span>
+  <span class="n">order_date</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">24</span> <span class="k">MONTH</span><span class="p">)</span>
+  <span class="k">AND</span> <span class="n">order_amount</span> <span class="o">&gt;</span> <span class="mi">0</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">DATE_TRUNC</span><span class="p">(</span><span class="n">order_date</span><span class="p">,</span> <span class="k">MONTH</span><span class="p">);</span>
+
+<span class="c1">-- ❌ 비용 비효율: 전체 테이블 스캔</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">all_orders_copy</span> <span class="k">AS</span>
+<span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">orders</span><span class="p">;</span>  <span class="c1">-- 수 TB 데이터 전체 복사</span>
+</code></pre></div></div>
+
+<h4 id="943-동시성-고려사항">9.4.3 동시성 고려사항</h4>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- ✅ 원자성이 중요한 경우</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">daily_report_20241201</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="nb">DATE</span><span class="p">(</span><span class="s1">'2024-12-01'</span><span class="p">)</span> <span class="k">as</span> <span class="n">report_date</span><span class="p">,</span>
+  <span class="n">product_category</span><span class="p">,</span>
+  <span class="k">SUM</span><span class="p">(</span><span class="n">order_amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">daily_revenue</span>
+<span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">orders</span>
+<span class="k">WHERE</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">order_timestamp</span><span class="p">)</span> <span class="o">=</span> <span class="s1">'2024-12-01'</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">product_category</span><span class="p">;</span>
+
+<span class="c1">-- ✅ 점진적 업데이트가 필요한 경우</span>
+<span class="c1">-- 새 데이터만 추가하는 방식 고려</span>
+<span class="k">INSERT</span> <span class="k">INTO</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">incremental_table</span>
+<span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="n">mydataset</span><span class="p">.</span><span class="n">new_data</span>
+<span class="k">WHERE</span> <span class="n">load_date</span> <span class="o">=</span> <span class="k">CURRENT_DATE</span><span class="p">();</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="결론">결론</h2>
+
+<p>BigQuery CTAS는 데이터 변환, 분석, 웨어하우징에서 핵심적인 역할을 하는 강력한 도구입니다.</p>
+
+<p><strong>핵심 포인트:</strong></p>
+
+<ul>
+  <li><strong>효율성</strong>: 테이블 생성과 데이터 로딩을 단일 작업으로 처리</li>
+  <li><strong>유연성</strong>: 복잡한 변환 로직과 집계를 동시에 수행</li>
+  <li><strong>성능</strong>: 파티셔닝과 클러스터링을 통한 최적화 가능</li>
+  <li><strong>확장성</strong>: 대용량 데이터 처리에 최적화된 구조</li>
+</ul>
+
+<p>적절한 파티셔닝 전략, 클러스터링 설정, 그리고 비용 효율적인 쿼리 작성을 통해 CTAS의 진정한 가치를 실현할 수 있습니다.</p>
+
+
+  
+</section>
+
+
+  <div class="chapter-pager">
+
+    
+      
+      <a
+        href="/bigquery-workbook/chapters/050-ml/000-index.html"
+        class="chapter-next "
+        aria-label="Next page: Ml"
+        data-level="1.1"
+        data-path="/bigquery-workbook/chapters/050-ml/000-index.html">
+        <div class="pager-arrow">
+          <i class="fa fa-arrow-right"></i>
+        </div>
+        <div class="pager-labels">
+          <div class="part">
+            Next:
+            
+              Part 5.
+            
+          </div>
+          <div class="chapter-label">
+            Ml
+          </div>
+        </div>
+      </a>
+    
+
+    
+      
+      <a
+        href="/bigquery-workbook/chapters/040-sql/030-geospatial.html"
+        class="chapter-prev "
+        aria-label="Previous page: 빅쿼리 지리공간 함수"
+        data-level="1.1"
+        data-path="/bigquery-workbook/chapters/040-sql/030-geospatial.html">
+        <div class="pager-arrow">
+          <i class="fa fa-arrow-left"></i>
+        </div>
+        <div class="pager-labels">
+          <div class="part">
+            Previous:
+            
+              
+                Sql
+                &#8250;
+              
+              Chapter 17.
+            
+          </div>
+          <div class="chapter-label">
+            빅쿼리 지리공간 함수
+          </div>
+        </div>
+      </a>
+    
+
+    <div style="clear: both;"></div>
+  </div>
+  <!-- .chapter-pager -->
+
+
+
+              
+
+            </div>
+            <!-- .page-inner -->
+          </div>
+          <!-- .page-wrapper -->
+        </div>
+        <!-- .body-inner -->
+        <div class="page-footer">
+          <div class="google-colors">
+  <span class="blue"></span>
+  <span class="red"></span>
+  <span class="yellow"></span>
+  <span class="green"></span>
+</div>
+
+
+          <div class="bottom-nav">
+            <a href="/bigquery-workbook/index.html" class="book-title">BigQuery Workbook</a>
+            <span class="copyright">&copy; 2026 Seonghak Hong</span>
+          </div>
+
+          
+            <div class="copyright">
+              
+              
+              
+              &copy;
+              
+                
+                -
+              2026
+              Seonghak Hong
+              
+            </div>
+          
+
+        </div>
+        <!-- .chapter-footer -->
+
+      </div>
+      <!-- .book-body -->
+    </div>
+    <!-- .book --><!--
+<script src="/bigquery-workbook/assets/chapterbook/require.js"></script>
+<script src="/bigquery-workbook/assets/chapterbook/jquery-3.6.0.min.js"></script>
+-->
+
+<script src="/bigquery-workbook/assets/gitbook/gitbook.js"></script>
+<script src="/bigquery-workbook/assets/gitbook/theme.js"></script>
+
+<script src="/bigquery-workbook/assets/chapterbook/chapterbook.js"></script>
+
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+
+<!--
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-sharing/buttons.js"></script>
+-->
+
+<!-- <script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+<script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search.js"></script> -->
+
+<!-- // JG
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/jquery.mark.min.js"></script>
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/search.js"></script>
+-->
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.js"></script>
+
+<!--
+<script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+-->
+
+
+<script>
+      // var gitbook = gitbook || [];
+      gitbook.push(function() {
+        gitbook.page.hasChanged({
+  "page": {
+    "title": "Introduction",
+    "level": "1.1",
+    "depth": 1,
+    "dir": "ltr"
+  },
+
+  "config": {
+   "plugins": ["fontsettings"],
+    "styles": {
+      "ebook": "styles/ebook.css",
+      "epub": "styles/epub.css",
+      "mobi": "styles/mobi.css",
+      "pdf": "styles/pdf.css",
+      "print": "styles/print.css",
+      "website": "styles/website.css"
+    },
+    "pluginsConfig": {
+      "fontsettings": {
+        "family": "sans",
+        "size": 0,
+        "theme": "white"
+      },
+      "theme-default": {
+        "showLevel": false,
+        "styles": {
+          "ebook": "styles/ebook.css",
+          "epub": "styles/epub.css",
+          "mobi": "styles/mobi.css",
+          "pdf": "styles/pdf.css",
+          "print": "styles/print.css",
+          "website": "styles/website.css"
+        }
+      }
+    },
+    "theme": "default",
+    "author": "",
+    "pdf": {
+      "pageNumbers": true,
+      "fontSize": 12,
+      "fontFamily": "Arial",
+      "paperSize": "a4",
+      "chapterMark": "pagebreak",
+      "pageBreaksBefore": "/",
+      "margin": {
+        "right": 62,
+        "left": 62,
+        "top": 56,
+        "bottom": 56
+      }
+    },
+    "structure": {
+      "langs": "LANGS.md",
+      "readme": "README.md",
+    },
+    "variables": {},
+    "title": "BigQuery Workbook",
+    "language": "en",
+    "gitbook": "*"
+  },
+  "file": {
+    "path": "_chapters/040-sql/040-ctas.md",
+    "mtime": "2026-01-21 20:14:15 +0900",
+    "type": "markdown"
+  },
+  "gitbook": {
+    "version": "",
+    "time": "2026-01-21 20:14:15 +0900"
+  },
+  "basePath": "/bigquery-workbook",
+  "book": {
+    "language": ""
+  }
+}
+);
+      });
+    </script>
+  </body>
+</html>

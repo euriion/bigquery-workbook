@@ -1,0 +1,4360 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    
+<!-- 웹폰트 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google Sans (영문용) + Noto Sans KR (한글용) + Noto Serif (Serif 영문용) - Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<!-- 리디바탕 (Serif용) - 눈누 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/RIDIBatang/RIDIBatang.css" type="text/css"/>
+<!-- Cascadia Code (코드용) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@4.2.1/index.css" type="text/css"/>
+
+
+<meta charset="UTF-8">
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"><title>슬롯 자동 스케일링 · BigQuery Workbook</title><meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="description" content="BigQuery 기능에 대한 종합 문서 및 실습 예제">
+
+<meta name="generator" content="Jekyll (using jekyll-chapterbook theme)"><meta name="author" content="Seonghak Hong"><link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/style.css">
+<link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-fontsettings/website.css"><!--
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/search.css">
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.css">
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/rouge/colorful.css">
+  --><link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/custom.css">
+<link rel="stylesheet" href="/bigquery-workbook/assets/chapterbook/chapterbook.css">
+
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<!--
+<link
+  rel="apple-touch-icon-precomposed"
+  sizes="152x152"
+  href="/bigquery-workbook/assets/gitbook/images/apple-touch-icon-precomposed-152.png">
+-->
+
+
+
+
+
+
+<script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']]
+    },
+    svg: {
+      fontCache: 'global'
+    }
+  };
+</script>
+
+    
+      
+        <link rel="prev" href="/bigquery-workbook/chapters/070-operations/010-slot-pricing.html" />
+      
+
+      
+        <link rel="next" href="/bigquery-workbook/chapters/070-operations/030-monitoring.html" />
+      
+    
+
+  </head>
+  <body>
+    <div class="book">
+      
+  <div class="book-summary">
+    <nav role="navigation">
+      <div class="google-colors">
+        <span class="blue"></span>
+        <span class="red"></span>
+        <span class="yellow"></span>
+        <span class="green"></span>
+      </div>
+      <ul class="summary chapter-summary">
+
+        
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="/bigquery-workbook/index.html" class="">Home</a>
+            </li>
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="https://github.com/mz-seonghak/bigquery-workbook" class="">GitHub</a>
+            </li>
+          
+          <li class="divider"></li>
+        
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/contents.html">
+              
+              목차
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/010-core/000-index.html">
+              
+              Part 1: Core
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/010-slot.html">
+              
+                1.
+              
+              빅쿼리 슬롯
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/020-partition.html">
+              
+                2.
+              
+              빅쿼리 파티션
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/025-partition-timezone.html">
+              
+                3.
+              
+              빅쿼리 파티션 타임존
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/030-cluster.html">
+              
+                4.
+              
+              빅쿼리 클러스터
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/040-view.html">
+              
+                5.
+              
+              빅쿼리 뷰
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/050-materialized-view.html">
+              
+                6.
+              
+              빅쿼리 Materialized View
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/055-materialized-view-history.html">
+              
+                7.
+              
+              Materialized View 히스토리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/020-performance/000-index.html">
+              
+              Part 2: Performance
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/010-advanced-optimization.html">
+              
+                8.
+              
+              성능 최적화 고급
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/020-scan-cost-optimization.html">
+              
+                9.
+              
+              스캔 비용 최적화
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/030-scan-cost-caution.html">
+              
+                10.
+              
+              스캔 비용 주의사항
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/030-data/000-index.html">
+              
+              Part 3: Data
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/010-streaming.html">
+              
+                11.
+              
+              빅쿼리 스트리밍
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/020-external-table.html">
+              
+                12.
+              
+              빅쿼리 익스터널 테이블
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/030-json.html">
+              
+                13.
+              
+              빅쿼리 JSON 처리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/040-array-struct.html">
+              
+                14.
+              
+              빅쿼리 배열과 구조체
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/040-sql/000-index.html">
+              
+              Part 4: Sql
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/010-cte.html">
+              
+                15.
+              
+              빅쿼리 CTE
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/020-window-function.html">
+              
+                16.
+              
+              빅쿼리 윈도우 함수
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/030-geospatial.html">
+              
+                17.
+              
+              빅쿼리 지리공간 함수
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/040-ctas.html">
+              
+                18.
+              
+              빅쿼리 CTAS
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/050-ml/000-index.html">
+              
+              Part 5: Ml
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/050-ml/010-bigquery-ml.html">
+              
+                19.
+              
+              빅쿼리 ML
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/060-governance/000-index.html">
+              
+              Part 6: Governance
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/060-governance/010-data-governance.html">
+              
+                20.
+              
+              데이터 거버넌스
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/060-governance/020-security.html">
+              
+                21.
+              
+              보안 관리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/070-operations/000-index.html">
+              
+              Part 7: Operations
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/010-slot-pricing.html">
+              
+                22.
+              
+              슬롯 요금제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter active">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/020-slot-autoscaling.html">
+              
+                23.
+              
+              슬롯 자동 스케일링
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+              
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/030-monitoring.html">
+              
+                24.
+              
+              빅쿼리 모니터링
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/040-scheduled-query.html">
+              
+                25.
+              
+              스케줄된 쿼리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/080-workflow/000-index.html">
+              
+              Part 8: Workflow
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/010-dataform.html">
+              
+                26.
+              
+              빅쿼리 데이터폼
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/020-dataform-ui.html">
+              
+                27.
+              
+              데이터폼 UI
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/030-api.html">
+              
+                28.
+              
+              API 활용
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/090-migration/000-index.html">
+              
+              Part 9: Migration
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/010-oracle-procedure.html">
+              
+                29.
+              
+              Oracle 스토어드 프로시저 이관
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/020-oracle-function.html">
+              
+                30.
+              
+              Oracle Function 이관
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/030-duckdb.html">
+              
+                31.
+              
+              DuckDB 연동
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/100-examples/000-index.html">
+              
+              Part 10: Examples
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/100-examples/010-slot-examples.html">
+              
+                32.
+              
+              슬롯 관리 예제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/100-examples/020-partition-examples.html">
+              
+                33.
+              
+              파티션 활용 예제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+        
+          <li class="divider"></li>
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="https://cloud.google.com/bigquery/docs" class="">BigQuery 공식 문서</a>
+            </li>
+          
+        
+
+      </ul>
+    </nav>
+  </div>
+  
+
+      <div class="book-body">
+        <div class="book-header" role="navigation">
+          
+            <a
+              href="https://github.com/mz-seonghak/bigquery-workbook/edit/main/docs/_chapters/070-operations/020-slot-autoscaling.md"
+              target="_blank"
+              title="Edit on GitHub"
+              class="github-edit-link">
+              <i class="fa fa-github"></i>
+            </a>
+          
+          <h1>
+            <a href="/bigquery-workbook/index.html">BigQuery Workbook</a>
+          </h1>
+        </div>
+        <!-- .book-header -->
+
+        <div class="body-inner">
+          <div
+            class="page-wrapper"
+            tabindex="-1"
+            role="main">
+            <div class="page-inner ">
+
+              
+
+              
+
+
+
+
+  <nav aria-label="Breadcrumb" class="breadcrumb markdown-section">
+    <ul>
+      
+        
+          <li>
+              
+              <a href="/bigquery-workbook/contents.html">
+            
+              
+              Book
+            
+              </a>
+            
+          </li>
+      
+
+      
+        
+        <li >
+          
+            <a href="/bigquery-workbook/contents.html">
+          
+            Contents
+          
+            </a>
+          
+        </li>
+      
+
+      
+
+      
+        
+
+          
+            
+              <li class="breadcrumb-part">
+                
+                  <a href="/bigquery-workbook/chapters/070-operations/000-index.html">
+                
+                Part 7: Operations
+                
+                  </a>
+                
+              </li>
+            
+          
+
+          
+            <li class="no-arrow">
+              Chapter 23.
+            </li>
+          
+
+        
+      
+    </ul>
+  </nav>
+
+  
+    <h1
+      id="slot-autoscaling"
+      data-level="1.1"
+      class="heading-chapter-title no_toc">슬롯 자동 스케일링</h1>
+  
+
+
+<section class="normal markdown-section">
+
+  
+    <div class="chapter-abstract color-callout-dark">
+      자동 스케일링 설정
+    </div>
+  
+
+  
+
+  <p>BigQuery의 자동 스케일링, 예약 시스템, 그리고 특정 쿼리별 적용 방법에 대한 종합 가이드입니다.</p>
+
+<hr />
+
+<h2 id="목차">목차</h2>
+
+<ol>
+  <li><a href="#자동-스케일링-방법">자동 스케일링 방법</a></li>
+  <li><a href="#bigquery-editions">BigQuery Editions</a></li>
+  <li><a href="#reservation-및-assignment">Reservation 및 Assignment</a></li>
+  <li><a href="#특정-쿼리에-assignment-적용">특정 쿼리에 Assignment 적용</a></li>
+</ol>
+
+<hr />
+
+<h2 id="자동-스케일링-방법">자동 스케일링 방법</h2>
+
+<h3 id="1-flex-slots-사용">1. Flex Slots 사용</h3>
+
+<p>Flex Slots는 가장 유연한 자동 스케일링 옵션입니다:</p>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 예약 생성 시 자동 스케일링 설정</span>
+<span class="k">CREATE</span> <span class="n">RESERVATION</span> <span class="n">my_reservation</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">slot_capacity</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span>
+  <span class="n">autoscale_max_slots</span> <span class="o">=</span> <span class="mi">500</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="2-google-cloud-console에서-설정">2. Google Cloud Console에서 설정</h3>
+
+<ol>
+  <li>BigQuery → 용량 관리 → 예약으로 이동</li>
+  <li>“예약 만들기” 클릭</li>
+  <li>자동 스케일링 옵션 활성화:
+    <ul>
+      <li><strong>기준 슬롯</strong>: 최소 보장 슬롯 수</li>
+      <li><strong>최대 슬롯</strong>: 자동 스케일링 최대값</li>
+    </ul>
+  </li>
+</ol>
+
+<h3 id="3-gcloud-cli로-설정">3. gcloud CLI로 설정</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 자동 스케일링이 활성화된 예약 생성</span>
+gcloud beta bigquery reservations create <span class="se">\</span>
+  <span class="nt">--location</span><span class="o">=</span>US <span class="se">\</span>
+  <span class="nt">--reservation</span><span class="o">=</span>my-reservation <span class="se">\</span>
+  <span class="nt">--slots</span><span class="o">=</span>100 <span class="se">\</span>
+  <span class="nt">--max-slots</span><span class="o">=</span>500 <span class="se">\</span>
+  <span class="nt">--autoscale-max-slots</span><span class="o">=</span>500
+</code></pre></div></div>
+
+<h3 id="4-terraform으로-구성">4. Terraform으로 구성</h3>
+
+<div class="language-hcl highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">resource</span> <span class="s2">"google_bigquery_reservation"</span> <span class="s2">"reservation"</span> <span class="p">{</span>
+  <span class="nx">name</span>     <span class="o">=</span> <span class="s2">"my-reservation"</span>
+  <span class="nx">location</span> <span class="o">=</span> <span class="s2">"US"</span>
+  
+  <span class="nx">slot_capacity</span> <span class="o">=</span> <span class="mi">100</span>
+  
+  <span class="nx">autoscale</span> <span class="p">{</span>
+    <span class="nx">max_slots</span> <span class="o">=</span> <span class="mi">500</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="5-모니터링-및-최적화">5. 모니터링 및 최적화</h3>
+
+<p>자동 스케일링 효과를 모니터링하려면:</p>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 슬롯 사용량 모니터링</span>
+<span class="k">SELECT</span>
+  <span class="n">project_id</span><span class="p">,</span>
+  <span class="n">job_id</span><span class="p">,</span>
+  <span class="n">total_slot_ms</span><span class="p">,</span>
+  <span class="n">creation_time</span>
+<span class="k">FROM</span>
+  <span class="nv">`region-us`</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">JOBS_BY_PROJECT</span>
+<span class="k">WHERE</span>
+  <span class="n">creation_time</span> <span class="o">&gt;=</span> <span class="n">TIMESTAMP_SUB</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">1</span> <span class="n">HOUR</span><span class="p">)</span>
+<span class="k">ORDER</span> <span class="k">BY</span>
+  <span class="n">total_slot_ms</span> <span class="k">DESC</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="주요-고려사항">주요 고려사항</h3>
+
+<p><strong>비용 관리</strong></p>
+<ul>
+  <li>최대 슬롯 제한 설정으로 비용 통제</li>
+  <li>사용량 기반 과금 모니터링</li>
+</ul>
+
+<p><strong>성능 최적화</strong></p>
+<ul>
+  <li>피크 시간대 분석</li>
+  <li>적절한 기준/최대 슬롯 비율 설정</li>
+</ul>
+
+<p><strong>워크로드 패턴</strong></p>
+<ul>
+  <li>예측 가능한 패턴: 스케줄 기반 조정</li>
+  <li>예측 불가능한 패턴: 자동 스케일링 활용</li>
+</ul>
+
+<hr />
+
+<h2 id="bigquery-editions">BigQuery Editions</h2>
+
+<p>BigQuery Editions는 Google이 2023년에 도입한 새로운 가격 책정 및 기능 모델입니다. 기존의 온디맨드/Flat-rate 모델을 대체하는 더 유연한 옵션을 제공합니다.</p>
+
+<h3 id="1-edition-종류">1. Edition 종류</h3>
+
+<p><strong>Standard Edition</strong></p>
+
+<ul>
+  <li>가장 기본적인 에디션</li>
+  <li>일반적인 분석 워크로드에 적합</li>
+  <li>자동 스케일링 지원</li>
+  <li>비용 효율적</li>
+</ul>
+
+<p><strong>Enterprise Edition</strong></p>
+
+<ul>
+  <li>고급 기능 포함</li>
+  <li>더 높은 성능과 보안 기능</li>
+  <li>멀티 리전 재해 복구</li>
+  <li>예약된 슬롯 할인 제공</li>
+</ul>
+
+<p><strong>Enterprise Plus Edition</strong></p>
+
+<ul>
+  <li>최고 수준의 기능과 성능</li>
+  <li>미션 크리티컬 워크로드용</li>
+  <li>최대 가용성 보장</li>
+  <li>CMEK, VPC-SC 등 고급 보안</li>
+</ul>
+
+<h3 id="2-주요-특징">2. 주요 특징</h3>
+
+<p><strong>자동 스케일링 (Autoscaling)</strong></p>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 자동 스케일링 예약 생성 예시</span>
+<span class="k">CREATE</span> <span class="n">RESERVATION</span> <span class="n">my_autoscale_reservation</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">edition</span> <span class="o">=</span> <span class="s1">'ENTERPRISE'</span><span class="p">,</span>
+  <span class="n">autoscale_max_slots</span> <span class="o">=</span> <span class="mi">1000</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<p><strong>유연한 슬롯 관리</strong></p>
+
+<ul>
+  <li>기본 슬롯과 자동 스케일링 슬롯 분리</li>
+  <li>워크로드에 따른 동적 조정</li>
+  <li>비용 예측 가능성 향상</li>
+</ul>
+
+<h3 id="3-edition별-기능-비교">3. Edition별 기능 비교</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>기능</th>
+      <th>Standard</th>
+      <th>Enterprise</th>
+      <th>Enterprise Plus</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>자동 스케일링</td>
+      <td>✓</td>
+      <td>✓</td>
+      <td>✓</td>
+    </tr>
+    <tr>
+      <td>압축 슬롯</td>
+      <td>✗</td>
+      <td>✓</td>
+      <td>✓</td>
+    </tr>
+    <tr>
+      <td>멀티 리전 재해 복구</td>
+      <td>✗</td>
+      <td>✓</td>
+      <td>✓</td>
+    </tr>
+    <tr>
+      <td>3년 약정 할인</td>
+      <td>✗</td>
+      <td>✓</td>
+      <td>✓</td>
+    </tr>
+    <tr>
+      <td>CMEK</td>
+      <td>✗</td>
+      <td>✗</td>
+      <td>✓</td>
+    </tr>
+    <tr>
+      <td>VPC Service Controls</td>
+      <td>✗</td>
+      <td>✗</td>
+      <td>✓</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="4-가격-책정-방식">4. 가격 책정 방식</h3>
+
+<p><strong>용량 기반 가격</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 예약 생성 시 edition 지정</span>
+gcloud bigquery reservations create <span class="se">\</span>
+  <span class="nt">--project</span><span class="o">=</span>my-project <span class="se">\</span>
+  <span class="nt">--location</span><span class="o">=</span>US <span class="se">\</span>
+  <span class="nt">--reservation</span><span class="o">=</span>my-reservation <span class="se">\</span>
+  <span class="nt">--edition</span><span class="o">=</span>ENTERPRISE <span class="se">\</span>
+  <span class="nt">--slots</span><span class="o">=</span>500
+</code></pre></div></div>
+
+<p><strong>약정 할인</strong></p>
+
+<ul>
+  <li>1년 약정: ~20% 할인</li>
+  <li>3년 약정: ~40% 할인 (Enterprise 이상)</li>
+</ul>
+
+<h3 id="5-마이그레이션-전략">5. 마이그레이션 전략</h3>
+
+<p>기존 Flat-rate에서 전환:</p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 기존 슬롯 사용량 분석</span>
+<span class="k">SELECT</span>
+  <span class="n">project_id</span><span class="p">,</span>
+  <span class="k">AVG</span><span class="p">(</span><span class="n">total_slot_ms</span><span class="p">)</span> <span class="o">/</span> <span class="mi">1000</span> <span class="k">as</span> <span class="n">avg_slot_seconds</span><span class="p">,</span>
+  <span class="k">MAX</span><span class="p">(</span><span class="n">total_slot_ms</span><span class="p">)</span> <span class="o">/</span> <span class="mi">1000</span> <span class="k">as</span> <span class="n">max_slot_seconds</span>
+<span class="k">FROM</span>
+  <span class="nv">`region-us`</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">JOBS_BY_PROJECT</span>
+<span class="k">WHERE</span>
+  <span class="n">creation_time</span> <span class="o">&gt;=</span> <span class="n">TIMESTAMP_SUB</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">30</span> <span class="k">DAY</span><span class="p">)</span>
+<span class="k">GROUP</span> <span class="k">BY</span>
+  <span class="n">project_id</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="6-edition-선택-기준">6. Edition 선택 기준</h3>
+
+<p><strong>Standard Edition</strong></p>
+
+<ul>
+  <li>예측 가능한 워크로드</li>
+  <li>비용 최적화가 주요 목표</li>
+  <li>기본 보안 요구사항</li>
+</ul>
+
+<p><strong>Enterprise Edition</strong></p>
+
+<ul>
+  <li>변동성 있는 워크로드</li>
+  <li>성능 최적화 필요</li>
+  <li>재해 복구 요구사항</li>
+</ul>
+
+<p><strong>Enterprise Plus Edition</strong></p>
+
+<ul>
+  <li>규제 준수 요구사항</li>
+  <li>최고 수준 보안 필요</li>
+  <li>미션 크리티컬 애플리케이션</li>
+</ul>
+
+<h3 id="7-모니터링-및-최적화">7. 모니터링 및 최적화</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- Edition별 슬롯 사용량 모니터링</span>
+<span class="k">SELECT</span>
+  <span class="n">reservation_name</span><span class="p">,</span>
+  <span class="n">project_id</span><span class="p">,</span>
+  <span class="n">job_id</span><span class="p">,</span>
+  <span class="n">total_slot_ms</span><span class="p">,</span>
+  <span class="n">total_bytes_billed</span>
+<span class="k">FROM</span>
+  <span class="nv">`region-us`</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">JOBS_BY_PROJECT</span>
+<span class="k">WHERE</span>
+  <span class="n">reservation_name</span> <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+  <span class="k">AND</span> <span class="n">creation_time</span> <span class="o">&gt;=</span> <span class="n">TIMESTAMP_SUB</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">1</span> <span class="k">DAY</span><span class="p">)</span>
+<span class="k">ORDER</span> <span class="k">BY</span>
+  <span class="n">total_slot_ms</span> <span class="k">DESC</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="reservation-및-assignment">Reservation 및 Assignment</h2>
+
+<p><strong>중요</strong>: CREATE RESERVATION만으로는 모든 쿼리가 자동으로 적용받지 않습니다. 예약을 생성한 후 반드시 Assignment(할당)를 해야 합니다.</p>
+
+<h3 id="1-reservation-생성--assignment-필요">1. Reservation 생성 → Assignment 필요</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 1단계: Reservation 생성</span>
+<span class="k">CREATE</span> <span class="n">RESERVATION</span> <span class="n">my_reservation</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">edition</span> <span class="o">=</span> <span class="s1">'ENTERPRISE'</span><span class="p">,</span>
+  <span class="n">slot_capacity</span> <span class="o">=</span> <span class="mi">500</span>
+<span class="p">);</span>
+
+<span class="c1">-- 2단계: Assignment 생성 (이 단계가 필수!)</span>
+<span class="k">CREATE</span> <span class="k">ASSIGNMENT</span> <span class="n">my_assignment</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">reservation_name</span> <span class="o">=</span> <span class="s1">'my_reservation'</span><span class="p">,</span>
+  <span class="n">assignee</span> <span class="o">=</span> <span class="s1">'projects/my-project-id'</span>  <span class="c1">-- 프로젝트 할당</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="2-assignment-레벨-옵션">2. Assignment 레벨 옵션</h3>
+
+<p><strong>프로젝트 레벨 할당</strong></p>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 전체 프로젝트에 예약 할당</span>
+<span class="k">CREATE</span> <span class="k">ASSIGNMENT</span> <span class="n">project_assignment</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">reservation_name</span> <span class="o">=</span> <span class="s1">'my_reservation'</span><span class="p">,</span>
+  <span class="n">assignee</span> <span class="o">=</span> <span class="s1">'projects/my-project-id'</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<p><strong>폴더 레벨 할당</strong></p>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 조직 내 폴더 전체에 할당</span>
+<span class="k">CREATE</span> <span class="k">ASSIGNMENT</span> <span class="n">folder_assignment</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">reservation_name</span> <span class="o">=</span> <span class="s1">'my_reservation'</span><span class="p">,</span>
+  <span class="n">assignee</span> <span class="o">=</span> <span class="s1">'folders/123456789'</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<p><strong>조직 레벨 할당</strong></p>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 조직 전체에 할당</span>
+<span class="k">CREATE</span> <span class="k">ASSIGNMENT</span> <span class="n">org_assignment</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">reservation_name</span> <span class="o">=</span> <span class="s1">'my_reservation'</span><span class="p">,</span>
+  <span class="n">assignee</span> <span class="o">=</span> <span class="s1">'organizations/my-org-id'</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="3-assignment-우선순위">3. Assignment 우선순위</h3>
+
+<p>더 구체적인 할당이 우선순위를 가집니다:</p>
+
+<p><strong>프로젝트 할당 &gt; 폴더 할당 &gt; 조직 할당</strong></p>
+
+<h3 id="4-assignment-없이-실행되는-쿼리">4. Assignment 없이 실행되는 쿼리</h3>
+<p>Assignment가 없으면:</p>
+<ul>
+  <li>On-demand 과금으로 자동 전환</li>
+  <li>Reservation의 슬롯을 사용하지 않음</li>
+  <li>예약의 이점을 받지 못함</li>
+</ul>
+
+<h3 id="5-assignment-확인-방법">5. Assignment 확인 방법</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 현재 Assignment 확인</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="nv">`region-us`</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">ASSIGNMENTS</span>
+<span class="k">WHERE</span> <span class="n">reservation_name</span> <span class="o">=</span> <span class="s1">'my_reservation'</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="6-실시간-적용-확인">6. 실시간 적용 확인</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 쿼리가 어떤 reservation을 사용했는지 확인</span>
+<span class="k">SELECT</span>
+  <span class="n">job_id</span><span class="p">,</span>
+  <span class="n">project_id</span><span class="p">,</span>
+  <span class="n">reservation_id</span><span class="p">,</span>
+  <span class="n">total_slot_ms</span><span class="p">,</span>
+  <span class="n">creation_time</span>
+<span class="k">FROM</span>
+  <span class="nv">`region-us`</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">JOBS_BY_PROJECT</span>
+<span class="k">WHERE</span>
+  <span class="n">creation_time</span> <span class="o">&gt;=</span> <span class="n">TIMESTAMP_SUB</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">1</span> <span class="n">HOUR</span><span class="p">)</span>
+  <span class="k">AND</span> <span class="n">reservation_id</span> <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="7-gcloud를-사용한-전체-프로세스">7. gcloud를 사용한 전체 프로세스</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 1. Reservation 생성</span>
+gcloud bigquery reservations create <span class="se">\</span>
+  <span class="nt">--location</span><span class="o">=</span>US <span class="se">\</span>
+  <span class="nt">--reservation</span><span class="o">=</span>prod-reservation <span class="se">\</span>
+  <span class="nt">--edition</span><span class="o">=</span>ENTERPRISE <span class="se">\</span>
+  <span class="nt">--slots</span><span class="o">=</span>1000
+
+<span class="c"># 2. Assignment 생성 (이 단계를 빼먹으면 안됨!)</span>
+gcloud bigquery reservations assignments create <span class="se">\</span>
+  <span class="nt">--location</span><span class="o">=</span>US <span class="se">\</span>
+  <span class="nt">--reservation</span><span class="o">=</span>prod-reservation <span class="se">\</span>
+  <span class="nt">--assignee_type</span><span class="o">=</span>PROJECT <span class="se">\</span>
+  <span class="nt">--assignee_id</span><span class="o">=</span>my-project-id
+</code></pre></div></div>
+
+<h3 id="8-주의사항">8. 주의사항</h3>
+
+<p><strong>Assignment 누락 시</strong></p>
+<ul>
+  <li>Reservation 비용은 발생하지만 사용하지 못함</li>
+  <li>쿼리는 on-demand로 실행되어 추가 비용 발생</li>
+</ul>
+
+<p><strong>Multiple Assignments</strong></p>
+<ul>
+  <li>하나의 예약에 여러 프로젝트 할당 가능</li>
+  <li>슬롯은 할당된 프로젝트들이 공유</li>
+</ul>
+
+<p><strong>즉시 적용</strong></p>
+<ul>
+  <li>Assignment 생성 즉시 새로운 쿼리부터 적용</li>
+  <li>실행 중인 쿼리는 영향받지 않음</li>
+</ul>
+
+<hr />
+
+<h2 id="특정-쿼리에-assignment-적용">특정 쿼리에 Assignment 적용</h2>
+
+<p>BigQuery에서 특정 쿼리에만 reservation을 적용하는 방법을 소개합니다.</p>
+
+<h3 id="1-job-level-reservation-지정">1. Job-level Reservation 지정</h3>
+
+<p>가장 직접적인 방법은 쿼리 실행 시 reservation을 명시하는 것입니다:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Python 클라이언트 예시
+</span><span class="kn">from</span> <span class="n">google.cloud</span> <span class="kn">import</span> <span class="n">bigquery</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">bigquery</span><span class="p">.</span><span class="nc">Client</span><span class="p">()</span>
+
+<span class="c1"># Job 설정에서 reservation 지정
+</span><span class="n">job_config</span> <span class="o">=</span> <span class="n">bigquery</span><span class="p">.</span><span class="nc">QueryJobConfig</span><span class="p">(</span>
+    <span class="n">use_legacy_sql</span><span class="o">=</span><span class="bp">False</span><span class="p">,</span>
+    <span class="c1"># 특정 reservation 지정
+</span>    <span class="n">reservation_usage</span><span class="o">=</span><span class="n">bigquery</span><span class="p">.</span><span class="nc">ReservationUsage</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="sh">"</span><span class="s">projects/my-project/locations/US/reservations/my-reservation</span><span class="sh">"</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+
+<span class="n">query</span> <span class="o">=</span> <span class="sh">"""</span><span class="s">
+SELECT * FROM `my-dataset.my-table`
+WHERE date = CURRENT_DATE()
+</span><span class="sh">"""</span>
+
+<span class="c1"># 이 쿼리만 지정된 reservation 사용
+</span><span class="n">query_job</span> <span class="o">=</span> <span class="n">client</span><span class="p">.</span><span class="nf">query</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">job_config</span><span class="o">=</span><span class="n">job_config</span><span class="p">)</span>
+</code></pre></div></div>
+
+<h3 id="2-cli에서-reservation-지정">2. CLI에서 Reservation 지정</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># bq 명령어로 특정 reservation 사용</span>
+bq query <span class="se">\</span>
+  <span class="nt">--use_legacy_sql</span><span class="o">=</span><span class="nb">false</span> <span class="se">\</span>
+  <span class="nt">--reservation_id</span><span class="o">=</span><span class="s2">"projects/my-project/locations/US/reservations/my-reservation"</span> <span class="se">\</span>
+  <span class="s2">"SELECT * FROM my-dataset.my-table"</span>
+</code></pre></div></div>
+
+<h3 id="3-sql-스크립트에서-set-문-사용">3. SQL 스크립트에서 SET 문 사용</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- BigQuery 콘솔이나 스크립트에서</span>
+<span class="k">SET</span> <span class="o">@@</span><span class="n">query_reservation</span> <span class="o">=</span> <span class="s1">'projects/my-project/locations/US/reservations/my-reservation'</span><span class="p">;</span>
+
+<span class="c1">-- 이후 실행되는 쿼리들이 해당 reservation 사용</span>
+<span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="nv">`my-dataset.my-table`</span><span class="p">;</span>
+<span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="nv">`my-dataset.another-table`</span><span class="p">;</span>
+
+<span class="c1">-- None으로 설정하면 기본 assignment 사용</span>
+<span class="k">SET</span> <span class="o">@@</span><span class="n">query_reservation</span> <span class="o">=</span> <span class="k">NULL</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="4-별도-프로젝트-전략">4. 별도 프로젝트 전략</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 특정 워크로드용 프로젝트 생성</span>
+<span class="c1">-- analytics-project: 일반 쿼리용 (on-demand)</span>
+<span class="c1">-- etl-project: ETL 작업용 (reservation 할당)</span>
+
+<span class="c1">-- ETL 프로젝트에만 reservation assignment</span>
+<span class="k">CREATE</span> <span class="k">ASSIGNMENT</span> <span class="n">etl_assignment</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">reservation_name</span> <span class="o">=</span> <span class="s1">'etl_reservation'</span><span class="p">,</span>
+  <span class="n">assignee</span> <span class="o">=</span> <span class="s1">'projects/etl-project'</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="5-쿼리-라벨과-모니터링">5. 쿼리 라벨과 모니터링</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># 쿼리 라벨로 분류하여 추적
+</span><span class="n">job_config</span> <span class="o">=</span> <span class="n">bigquery</span><span class="p">.</span><span class="nc">QueryJobConfig</span><span class="p">(</span>
+    <span class="n">labels</span><span class="o">=</span><span class="p">{</span>
+        <span class="sh">"</span><span class="s">workload_type</span><span class="sh">"</span><span class="p">:</span> <span class="sh">"</span><span class="s">etl</span><span class="sh">"</span><span class="p">,</span>
+        <span class="sh">"</span><span class="s">priority</span><span class="sh">"</span><span class="p">:</span> <span class="sh">"</span><span class="s">high</span><span class="sh">"</span><span class="p">,</span>
+        <span class="sh">"</span><span class="s">team</span><span class="sh">"</span><span class="p">:</span> <span class="sh">"</span><span class="s">data-engineering</span><span class="sh">"</span>
+    <span class="p">},</span>
+    <span class="n">reservation_usage</span><span class="o">=</span><span class="n">bigquery</span><span class="p">.</span><span class="nc">ReservationUsage</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="sh">"</span><span class="s">projects/my-project/locations/US/reservations/etl-reservation</span><span class="sh">"</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+
+<span class="c1"># 라벨별 슬롯 사용량 모니터링
+</span><span class="n">monitoring_query</span> <span class="o">=</span> <span class="sh">"""</span><span class="s">
+SELECT
+  labels.workload_type,
+  COUNT(*) as query_count,
+  SUM(total_slot_ms) / 1000 as total_slot_seconds,
+  reservation_id
+FROM
+  `region-us`.INFORMATION_SCHEMA.JOBS_BY_PROJECT
+WHERE
+  creation_time &gt;= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 DAY)
+GROUP BY
+  labels.workload_type,
+  reservation_id
+</span><span class="sh">"""</span>
+</code></pre></div></div>
+
+<h3 id="6-workload-management-활용">6. Workload Management 활용</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 워크로드별로 다른 reservation 사용</span>
+<span class="c1">-- 1. 실시간 대시보드용 reservation</span>
+<span class="k">CREATE</span> <span class="n">RESERVATION</span> <span class="n">dashboard_reservation</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">edition</span> <span class="o">=</span> <span class="s1">'STANDARD'</span><span class="p">,</span>
+  <span class="n">slot_capacity</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="p">);</span>
+
+<span class="c1">-- 2. 배치 처리용 reservation</span>
+<span class="k">CREATE</span> <span class="n">RESERVATION</span> <span class="n">batch_reservation</span>
+<span class="k">OPTIONS</span><span class="p">(</span>
+  <span class="n">edition</span> <span class="o">=</span> <span class="s1">'ENTERPRISE'</span><span class="p">,</span>
+  <span class="n">slot_capacity</span> <span class="o">=</span> <span class="mi">500</span><span class="p">,</span>
+  <span class="n">autoscale_max_slots</span> <span class="o">=</span> <span class="mi">2000</span>
+<span class="p">);</span>
+
+<span class="c1">-- 3. 애드혹 분석용 (on-demand 사용)</span>
+<span class="c1">-- Assignment 없이 유지</span>
+</code></pre></div></div>
+
+<h3 id="7-실용적인-구현-예시">7. 실용적인 구현 예시</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">BigQueryReservationManager</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">project_id</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">bigquery</span><span class="p">.</span><span class="nc">Client</span><span class="p">(</span><span class="n">project</span><span class="o">=</span><span class="n">project_id</span><span class="p">)</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">reservations</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="sh">'</span><span class="s">etl</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">projects/{}/locations/US/reservations/etl-reservation</span><span class="sh">'</span><span class="p">,</span>
+            <span class="sh">'</span><span class="s">analytics</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">projects/{}/locations/US/reservations/analytics-reservation</span><span class="sh">'</span><span class="p">,</span>
+            <span class="sh">'</span><span class="s">ml_training</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">projects/{}/locations/US/reservations/ml-reservation</span><span class="sh">'</span>
+        <span class="p">}</span>
+    
+    <span class="k">def</span> <span class="nf">run_query_with_reservation</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">query</span><span class="p">,</span> <span class="n">workload_type</span><span class="o">=</span><span class="sh">'</span><span class="s">default</span><span class="sh">'</span><span class="p">):</span>
+        <span class="n">job_config</span> <span class="o">=</span> <span class="n">bigquery</span><span class="p">.</span><span class="nc">QueryJobConfig</span><span class="p">()</span>
+        
+        <span class="c1"># 워크로드 타입에 따라 reservation 선택
+</span>        <span class="k">if</span> <span class="n">workload_type</span> <span class="ow">in</span> <span class="n">self</span><span class="p">.</span><span class="n">reservations</span><span class="p">:</span>
+            <span class="n">reservation_name</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="n">reservations</span><span class="p">[</span><span class="n">workload_type</span><span class="p">].</span><span class="nf">format</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">client</span><span class="p">.</span><span class="n">project</span><span class="p">)</span>
+            <span class="n">job_config</span><span class="p">.</span><span class="n">reservation_usage</span> <span class="o">=</span> <span class="n">bigquery</span><span class="p">.</span><span class="nc">ReservationUsage</span><span class="p">(</span>
+                <span class="n">name</span><span class="o">=</span><span class="n">reservation_name</span>
+            <span class="p">)</span>
+        
+        <span class="c1"># 라벨 추가
+</span>        <span class="n">job_config</span><span class="p">.</span><span class="n">labels</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="sh">'</span><span class="s">workload_type</span><span class="sh">'</span><span class="p">:</span> <span class="n">workload_type</span><span class="p">,</span>
+            <span class="sh">'</span><span class="s">timestamp</span><span class="sh">'</span><span class="p">:</span> <span class="nf">str</span><span class="p">(</span><span class="nf">int</span><span class="p">(</span><span class="n">time</span><span class="p">.</span><span class="nf">time</span><span class="p">()))</span>
+        <span class="p">}</span>
+        
+        <span class="k">return</span> <span class="n">self</span><span class="p">.</span><span class="n">client</span><span class="p">.</span><span class="nf">query</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">job_config</span><span class="o">=</span><span class="n">job_config</span><span class="p">)</span>
+
+<span class="c1"># 사용 예시
+</span><span class="n">manager</span> <span class="o">=</span> <span class="nc">BigQueryReservationManager</span><span class="p">(</span><span class="sh">'</span><span class="s">my-project</span><span class="sh">'</span><span class="p">)</span>
+
+<span class="c1"># ETL 작업은 ETL reservation 사용
+</span><span class="n">etl_job</span> <span class="o">=</span> <span class="n">manager</span><span class="p">.</span><span class="nf">run_query_with_reservation</span><span class="p">(</span>
+    <span class="sh">"</span><span class="s">INSERT INTO cleaned_data SELECT ...</span><span class="sh">"</span><span class="p">,</span>
+    <span class="n">workload_type</span><span class="o">=</span><span class="sh">'</span><span class="s">etl</span><span class="sh">'</span>
+<span class="p">)</span>
+
+<span class="c1"># 분석 쿼리는 analytics reservation 사용
+</span><span class="n">analytics_job</span> <span class="o">=</span> <span class="n">manager</span><span class="p">.</span><span class="nf">run_query_with_reservation</span><span class="p">(</span>
+    <span class="sh">"</span><span class="s">SELECT * FROM analytics_view</span><span class="sh">"</span><span class="p">,</span>
+    <span class="n">workload_type</span><span class="o">=</span><span class="sh">'</span><span class="s">analytics</span><span class="sh">'</span>
+<span class="p">)</span>
+</code></pre></div></div>
+
+<h3 id="8-best-practices">8. Best Practices</h3>
+
+<p><strong>워크로드 분류</strong></p>
+
+<ul>
+  <li>ETL vs 애드혹 분석 vs 실시간 대시보드</li>
+  <li>각 워크로드별 적절한 reservation 크기 설정</li>
+</ul>
+
+<p><strong>비용 최적화</strong></p>
+
+<ul>
+  <li>예측 가능한 워크로드: reservation</li>
+  <li>간헐적 워크로드: on-demand</li>
+</ul>
+
+<p><strong>모니터링</strong></p>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- Reservation별 사용률 확인</span>
+<span class="k">SELECT</span>
+  <span class="n">reservation_id</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">job_count</span><span class="p">,</span>
+  <span class="k">AVG</span><span class="p">(</span><span class="n">total_slot_ms</span> <span class="o">/</span> <span class="n">elapsed_ms</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_slots_used</span>
+<span class="k">FROM</span>
+  <span class="nv">`region-us`</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">JOBS_BY_PROJECT</span>
+<span class="k">WHERE</span>
+  <span class="n">creation_time</span> <span class="o">&gt;=</span> <span class="n">TIMESTAMP_SUB</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">1</span> <span class="n">HOUR</span><span class="p">)</span>
+<span class="k">GROUP</span> <span class="k">BY</span>
+  <span class="n">reservation_id</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<p><em>최종 업데이트: 2025년 1월</em></p>
+
+
+  
+</section>
+
+
+  <div class="chapter-pager">
+
+    
+      
+      <a
+        href="/bigquery-workbook/chapters/070-operations/030-monitoring.html"
+        class="chapter-next "
+        aria-label="Next page: 빅쿼리 모니터링"
+        data-level="1.1"
+        data-path="/bigquery-workbook/chapters/070-operations/030-monitoring.html">
+        <div class="pager-arrow">
+          <i class="fa fa-arrow-right"></i>
+        </div>
+        <div class="pager-labels">
+          <div class="part">
+            Next:
+            
+              
+                Operations
+                 &#8250;
+              
+              Chapter 24.
+            
+          </div>
+          <div class="chapter-label">
+            빅쿼리 모니터링
+          </div>
+        </div>
+      </a>
+    
+
+    
+      
+      <a
+        href="/bigquery-workbook/chapters/070-operations/010-slot-pricing.html"
+        class="chapter-prev "
+        aria-label="Previous page: 슬롯 요금제"
+        data-level="1.1"
+        data-path="/bigquery-workbook/chapters/070-operations/010-slot-pricing.html">
+        <div class="pager-arrow">
+          <i class="fa fa-arrow-left"></i>
+        </div>
+        <div class="pager-labels">
+          <div class="part">
+            Previous:
+            
+              
+                Operations
+                &#8250;
+              
+              Chapter 22.
+            
+          </div>
+          <div class="chapter-label">
+            슬롯 요금제
+          </div>
+        </div>
+      </a>
+    
+
+    <div style="clear: both;"></div>
+  </div>
+  <!-- .chapter-pager -->
+
+
+
+              
+
+            </div>
+            <!-- .page-inner -->
+          </div>
+          <!-- .page-wrapper -->
+        </div>
+        <!-- .body-inner -->
+        <div class="page-footer">
+          <div class="google-colors">
+  <span class="blue"></span>
+  <span class="red"></span>
+  <span class="yellow"></span>
+  <span class="green"></span>
+</div>
+
+
+          <div class="bottom-nav">
+            <a href="/bigquery-workbook/index.html" class="book-title">BigQuery Workbook</a>
+            <span class="copyright">&copy; 2026 Seonghak Hong</span>
+          </div>
+
+          
+            <div class="copyright">
+              
+              
+              
+              &copy;
+              
+                
+                -
+              2026
+              Seonghak Hong
+              
+            </div>
+          
+
+        </div>
+        <!-- .chapter-footer -->
+
+      </div>
+      <!-- .book-body -->
+    </div>
+    <!-- .book --><!--
+<script src="/bigquery-workbook/assets/chapterbook/require.js"></script>
+<script src="/bigquery-workbook/assets/chapterbook/jquery-3.6.0.min.js"></script>
+-->
+
+<script src="/bigquery-workbook/assets/gitbook/gitbook.js"></script>
+<script src="/bigquery-workbook/assets/gitbook/theme.js"></script>
+
+<script src="/bigquery-workbook/assets/chapterbook/chapterbook.js"></script>
+
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+
+<!--
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-sharing/buttons.js"></script>
+-->
+
+<!-- <script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+<script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search.js"></script> -->
+
+<!-- // JG
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/jquery.mark.min.js"></script>
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/search.js"></script>
+-->
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.js"></script>
+
+<!--
+<script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+-->
+
+
+<script>
+      // var gitbook = gitbook || [];
+      gitbook.push(function() {
+        gitbook.page.hasChanged({
+  "page": {
+    "title": "Introduction",
+    "level": "1.1",
+    "depth": 1,
+    "dir": "ltr"
+  },
+
+  "config": {
+   "plugins": ["fontsettings"],
+    "styles": {
+      "ebook": "styles/ebook.css",
+      "epub": "styles/epub.css",
+      "mobi": "styles/mobi.css",
+      "pdf": "styles/pdf.css",
+      "print": "styles/print.css",
+      "website": "styles/website.css"
+    },
+    "pluginsConfig": {
+      "fontsettings": {
+        "family": "sans",
+        "size": 0,
+        "theme": "white"
+      },
+      "theme-default": {
+        "showLevel": false,
+        "styles": {
+          "ebook": "styles/ebook.css",
+          "epub": "styles/epub.css",
+          "mobi": "styles/mobi.css",
+          "pdf": "styles/pdf.css",
+          "print": "styles/print.css",
+          "website": "styles/website.css"
+        }
+      }
+    },
+    "theme": "default",
+    "author": "",
+    "pdf": {
+      "pageNumbers": true,
+      "fontSize": 12,
+      "fontFamily": "Arial",
+      "paperSize": "a4",
+      "chapterMark": "pagebreak",
+      "pageBreaksBefore": "/",
+      "margin": {
+        "right": 62,
+        "left": 62,
+        "top": 56,
+        "bottom": 56
+      }
+    },
+    "structure": {
+      "langs": "LANGS.md",
+      "readme": "README.md",
+    },
+    "variables": {},
+    "title": "BigQuery Workbook",
+    "language": "en",
+    "gitbook": "*"
+  },
+  "file": {
+    "path": "_chapters/070-operations/020-slot-autoscaling.md",
+    "mtime": "2026-01-21 20:14:15 +0900",
+    "type": "markdown"
+  },
+  "gitbook": {
+    "version": "",
+    "time": "2026-01-21 20:14:15 +0900"
+  },
+  "basePath": "/bigquery-workbook",
+  "book": {
+    "language": ""
+  }
+}
+);
+      });
+    </script>
+  </body>
+</html>

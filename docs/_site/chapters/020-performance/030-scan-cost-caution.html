@@ -1,0 +1,4185 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    
+<!-- 웹폰트 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google Sans (영문용) + Noto Sans KR (한글용) + Noto Serif (Serif 영문용) - Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<!-- 리디바탕 (Serif용) - 눈누 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/RIDIBatang/RIDIBatang.css" type="text/css"/>
+<!-- Cascadia Code (코드용) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@4.2.1/index.css" type="text/css"/>
+
+
+<meta charset="UTF-8">
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"><title>스캔 비용 주의사항 · BigQuery Workbook</title><meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="description" content="BigQuery 기능에 대한 종합 문서 및 실습 예제">
+
+<meta name="generator" content="Jekyll (using jekyll-chapterbook theme)"><meta name="author" content="Seonghak Hong"><link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/style.css">
+<link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-fontsettings/website.css"><!--
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/search.css">
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.css">
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/rouge/colorful.css">
+  --><link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/custom.css">
+<link rel="stylesheet" href="/bigquery-workbook/assets/chapterbook/chapterbook.css">
+
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<!--
+<link
+  rel="apple-touch-icon-precomposed"
+  sizes="152x152"
+  href="/bigquery-workbook/assets/gitbook/images/apple-touch-icon-precomposed-152.png">
+-->
+
+
+
+
+
+
+<script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']]
+    },
+    svg: {
+      fontCache: 'global'
+    }
+  };
+</script>
+
+    
+      
+        <link rel="prev" href="/bigquery-workbook/chapters/020-performance/020-scan-cost-optimization.html" />
+      
+
+      
+        <link rel="next" href="/bigquery-workbook/chapters/030-data/000-index.html" />
+      
+    
+
+  </head>
+  <body>
+    <div class="book">
+      
+  <div class="book-summary">
+    <nav role="navigation">
+      <div class="google-colors">
+        <span class="blue"></span>
+        <span class="red"></span>
+        <span class="yellow"></span>
+        <span class="green"></span>
+      </div>
+      <ul class="summary chapter-summary">
+
+        
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="/bigquery-workbook/index.html" class="">Home</a>
+            </li>
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="https://github.com/mz-seonghak/bigquery-workbook" class="">GitHub</a>
+            </li>
+          
+          <li class="divider"></li>
+        
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/contents.html">
+              
+              목차
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/010-core/000-index.html">
+              
+              Part 1: Core
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/010-slot.html">
+              
+                1.
+              
+              빅쿼리 슬롯
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/020-partition.html">
+              
+                2.
+              
+              빅쿼리 파티션
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/025-partition-timezone.html">
+              
+                3.
+              
+              빅쿼리 파티션 타임존
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/030-cluster.html">
+              
+                4.
+              
+              빅쿼리 클러스터
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/040-view.html">
+              
+                5.
+              
+              빅쿼리 뷰
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/050-materialized-view.html">
+              
+                6.
+              
+              빅쿼리 Materialized View
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/055-materialized-view-history.html">
+              
+                7.
+              
+              Materialized View 히스토리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/020-performance/000-index.html">
+              
+              Part 2: Performance
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/010-advanced-optimization.html">
+              
+                8.
+              
+              성능 최적화 고급
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/020-scan-cost-optimization.html">
+              
+                9.
+              
+              스캔 비용 최적화
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter active">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/030-scan-cost-caution.html">
+              
+                10.
+              
+              스캔 비용 주의사항
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+              
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/030-data/000-index.html">
+              
+              Part 3: Data
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/010-streaming.html">
+              
+                11.
+              
+              빅쿼리 스트리밍
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/020-external-table.html">
+              
+                12.
+              
+              빅쿼리 익스터널 테이블
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/030-json.html">
+              
+                13.
+              
+              빅쿼리 JSON 처리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/040-array-struct.html">
+              
+                14.
+              
+              빅쿼리 배열과 구조체
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/040-sql/000-index.html">
+              
+              Part 4: Sql
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/010-cte.html">
+              
+                15.
+              
+              빅쿼리 CTE
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/020-window-function.html">
+              
+                16.
+              
+              빅쿼리 윈도우 함수
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/030-geospatial.html">
+              
+                17.
+              
+              빅쿼리 지리공간 함수
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/040-ctas.html">
+              
+                18.
+              
+              빅쿼리 CTAS
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/050-ml/000-index.html">
+              
+              Part 5: Ml
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/050-ml/010-bigquery-ml.html">
+              
+                19.
+              
+              빅쿼리 ML
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/060-governance/000-index.html">
+              
+              Part 6: Governance
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/060-governance/010-data-governance.html">
+              
+                20.
+              
+              데이터 거버넌스
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/060-governance/020-security.html">
+              
+                21.
+              
+              보안 관리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/070-operations/000-index.html">
+              
+              Part 7: Operations
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/010-slot-pricing.html">
+              
+                22.
+              
+              슬롯 요금제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/020-slot-autoscaling.html">
+              
+                23.
+              
+              슬롯 자동 스케일링
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/030-monitoring.html">
+              
+                24.
+              
+              빅쿼리 모니터링
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/040-scheduled-query.html">
+              
+                25.
+              
+              스케줄된 쿼리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/080-workflow/000-index.html">
+              
+              Part 8: Workflow
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/010-dataform.html">
+              
+                26.
+              
+              빅쿼리 데이터폼
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/020-dataform-ui.html">
+              
+                27.
+              
+              데이터폼 UI
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/030-api.html">
+              
+                28.
+              
+              API 활용
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/090-migration/000-index.html">
+              
+              Part 9: Migration
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/010-oracle-procedure.html">
+              
+                29.
+              
+              Oracle 스토어드 프로시저 이관
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/020-oracle-function.html">
+              
+                30.
+              
+              Oracle Function 이관
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/030-duckdb.html">
+              
+                31.
+              
+              DuckDB 연동
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/100-examples/000-index.html">
+              
+              Part 10: Examples
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/100-examples/010-slot-examples.html">
+              
+                32.
+              
+              슬롯 관리 예제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/100-examples/020-partition-examples.html">
+              
+                33.
+              
+              파티션 활용 예제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+        
+          <li class="divider"></li>
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="https://cloud.google.com/bigquery/docs" class="">BigQuery 공식 문서</a>
+            </li>
+          
+        
+
+      </ul>
+    </nav>
+  </div>
+  
+
+      <div class="book-body">
+        <div class="book-header" role="navigation">
+          
+            <a
+              href="https://github.com/mz-seonghak/bigquery-workbook/edit/main/docs/_chapters/020-performance/030-scan-cost-caution.md"
+              target="_blank"
+              title="Edit on GitHub"
+              class="github-edit-link">
+              <i class="fa fa-github"></i>
+            </a>
+          
+          <h1>
+            <a href="/bigquery-workbook/index.html">BigQuery Workbook</a>
+          </h1>
+        </div>
+        <!-- .book-header -->
+
+        <div class="body-inner">
+          <div
+            class="page-wrapper"
+            tabindex="-1"
+            role="main">
+            <div class="page-inner ">
+
+              
+
+              
+
+
+
+
+  <nav aria-label="Breadcrumb" class="breadcrumb markdown-section">
+    <ul>
+      
+        
+          <li>
+              
+              <a href="/bigquery-workbook/contents.html">
+            
+              
+              Book
+            
+              </a>
+            
+          </li>
+      
+
+      
+        
+        <li >
+          
+            <a href="/bigquery-workbook/contents.html">
+          
+            Contents
+          
+            </a>
+          
+        </li>
+      
+
+      
+
+      
+        
+
+          
+            
+              <li class="breadcrumb-part">
+                
+                  <a href="/bigquery-workbook/chapters/020-performance/000-index.html">
+                
+                Part 2: Performance
+                
+                  </a>
+                
+              </li>
+            
+          
+
+          
+            <li class="no-arrow">
+              Chapter 10.
+            </li>
+          
+
+        
+      
+    </ul>
+  </nav>
+
+  
+    <h1
+      id="scan-cost-caution"
+      data-level="1.1"
+      class="heading-chapter-title no_toc">스캔 비용 주의사항</h1>
+  
+
+
+<section class="normal markdown-section">
+
+  
+    <div class="chapter-abstract color-callout-dark">
+      비용 함정 피하기
+    </div>
+  
+
+  
+
+  <h2 id="개요">개요</h2>
+
+<p>BigQuery에서 스캔 비용은 예상보다 훨씬 높게 나올 수 있으며, 이는 쿼리 작성 방식과 데이터 구조에 크게 의존합니다. 이 문서는 실제 운영 환경에서 자주 발생하는 스캔 비용 관련 문제점들과 주의사항을 다룹니다.</p>
+
+<h2 id="1-가장-흔한-비용-증가-원인들">1. 가장 흔한 비용 증가 원인들</h2>
+
+<h3 id="11-select--남용">1.1 SELECT * 남용</h3>
+
+<p><strong>❌ 위험한 예:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 1TB 테이블에서 필요한 것은 1개 컬럼인데 모든 컬럼을 스캔</span>
+<span class="k">SELECT</span> <span class="o">*</span> 
+<span class="k">FROM</span> <span class="nv">`project.dataset.large_table`</span>
+<span class="k">WHERE</span> <span class="n">user_id</span> <span class="o">=</span> <span class="s1">'specific_user'</span><span class="p">;</span>
+
+<span class="c1">-- 결과: 1TB 전체 스캔 → $5 비용 발생</span>
+</code></pre></div></div>
+
+<p><strong>✅ 올바른 예:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 필요한 컬럼만 선택</span>
+<span class="k">SELECT</span> <span class="n">user_id</span><span class="p">,</span> <span class="n">amount</span><span class="p">,</span> <span class="n">transaction_date</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.large_table`</span>
+<span class="k">WHERE</span> <span class="n">user_id</span> <span class="o">=</span> <span class="s1">'specific_user'</span><span class="p">;</span>
+
+<span class="c1">-- 결과: 필요한 컬럼만 스캔 → $0.1 비용 발생</span>
+</code></pre></div></div>
+
+<h3 id="12-중복-테이블-스캔">1.2 중복 테이블 스캔</h3>
+
+<p><strong>❌ 위험한 예:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 동일한 테이블을 여러 번 독립적으로 스캔</span>
+<span class="k">SELECT</span> 
+    <span class="p">(</span><span class="k">SELECT</span> <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">FROM</span> <span class="nv">`project.dataset.events`</span> <span class="k">WHERE</span> <span class="n">event_type</span> <span class="o">=</span> <span class="s1">'click'</span><span class="p">)</span> <span class="k">as</span> <span class="n">clicks</span><span class="p">,</span>
+    <span class="p">(</span><span class="k">SELECT</span> <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">FROM</span> <span class="nv">`project.dataset.events`</span> <span class="k">WHERE</span> <span class="n">event_type</span> <span class="o">=</span> <span class="s1">'view'</span><span class="p">)</span> <span class="k">as</span> <span class="n">views</span><span class="p">,</span>
+    <span class="p">(</span><span class="k">SELECT</span> <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">FROM</span> <span class="nv">`project.dataset.events`</span> <span class="k">WHERE</span> <span class="n">event_type</span> <span class="o">=</span> <span class="s1">'purchase'</span><span class="p">)</span> <span class="k">as</span> <span class="n">purchases</span><span class="p">;</span>
+
+<span class="c1">-- 결과: 동일 테이블을 3번 스캔 → 3배 비용</span>
+</code></pre></div></div>
+
+<p><strong>✅ 올바른 예:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 한 번만 스캔해서 조건부 집계</span>
+<span class="k">SELECT</span> 
+    <span class="n">COUNTIF</span><span class="p">(</span><span class="n">event_type</span> <span class="o">=</span> <span class="s1">'click'</span><span class="p">)</span> <span class="k">as</span> <span class="n">clicks</span><span class="p">,</span>
+    <span class="n">COUNTIF</span><span class="p">(</span><span class="n">event_type</span> <span class="o">=</span> <span class="s1">'view'</span><span class="p">)</span> <span class="k">as</span> <span class="n">views</span><span class="p">,</span>
+    <span class="n">COUNTIF</span><span class="p">(</span><span class="n">event_type</span> <span class="o">=</span> <span class="s1">'purchase'</span><span class="p">)</span> <span class="k">as</span> <span class="n">purchases</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.events`</span><span class="p">;</span>
+
+<span class="c1">-- 결과: 테이블을 1번만 스캔 → 1/3 비용</span>
+</code></pre></div></div>
+
+<h3 id="13-파티션-프루닝-실패">1.3 파티션 프루닝 실패</h3>
+
+<p><strong>❌ 위험한 예:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 파티션 컬럼에 함수 적용으로 프루닝 실패</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.sales`</span>
+<span class="k">WHERE</span> <span class="k">EXTRACT</span><span class="p">(</span><span class="nb">YEAR</span> <span class="k">FROM</span> <span class="n">sales_date</span><span class="p">)</span> <span class="o">=</span> <span class="mi">2024</span><span class="p">;</span>
+
+<span class="c1">-- 결과: 모든 파티션 스캔 → 전체 테이블 비용</span>
+</code></pre></div></div>
+
+<p><strong>⚠️ 더 위험한 예:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 타임존 함수로 인한 파티션 프루닝 실패</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.events`</span>
+<span class="k">WHERE</span> <span class="nb">DATE</span><span class="p">(</span><span class="nb">DATETIME</span><span class="p">(</span><span class="n">event_timestamp</span><span class="p">,</span> <span class="nv">"Asia/Seoul"</span><span class="p">))</span> <span class="o">=</span> <span class="s1">'2024-01-01'</span><span class="p">;</span>
+
+<span class="c1">-- 결과: 타임존 변환으로 인해 모든 파티션 스캔</span>
+</code></pre></div></div>
+
+<p><strong>✅ 올바른 예:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 파티션 컬럼을 직접 필터링</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.sales`</span>
+<span class="k">WHERE</span> <span class="n">sales_date</span> <span class="o">&gt;=</span> <span class="s1">'2024-01-01'</span> 
+  <span class="k">AND</span> <span class="n">sales_date</span> <span class="o">&lt;</span> <span class="s1">'2025-01-01'</span><span class="p">;</span>
+
+<span class="c1">-- 결과: 2024년 파티션만 스캔 → 대폭 비용 절약</span>
+</code></pre></div></div>
+
+<h2 id="2-예상치-못한-전체-테이블-스캔">2. 예상치 못한 전체 테이블 스캔</h2>
+
+<h3 id="21-like-패턴의-함정">2.1 LIKE 패턴의 함정</h3>
+
+<p><strong>❌ 매우 위험:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 와일드카드가 앞에 있으면 인덱스/클러스터링 무효화</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.products`</span>
+<span class="k">WHERE</span> <span class="n">product_name</span> <span class="k">LIKE</span> <span class="s1">'%phone%'</span><span class="p">;</span>
+
+<span class="c1">-- 결과: 클러스터링이 되어 있어도 전체 테이블 스캔</span>
+</code></pre></div></div>
+
+<p><strong>⚠️ 부분적으로 위험:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 뒤쪽 와일드카드는 일부 최적화 가능하지만 여전히 위험</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.products`</span>
+<span class="k">WHERE</span> <span class="n">product_name</span> <span class="k">LIKE</span> <span class="s1">'iPhone%'</span><span class="p">;</span>
+
+<span class="c1">-- 결과: 일부 최적화되지만 여전히 큰 비용 가능</span>
+</code></pre></div></div>
+
+<h3 id="22-regex-함수의-비용">2.2 REGEX 함수의 비용</h3>
+
+<p><strong>❌ 매우 높은 비용:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 정규식은 항상 전체 스캔</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.logs`</span>
+<span class="k">WHERE</span> <span class="n">REGEXP_CONTAINS</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">r</span><span class="s1">'error|warning|critical'</span><span class="p">);</span>
+
+<span class="c1">-- 결과: 전체 테이블을 모두 스캔하여 정규식 검사</span>
+</code></pre></div></div>
+
+<h3 id="23-json-필드-검색">2.3 JSON 필드 검색</h3>
+
+<p><strong>❌ 예상보다 높은 비용:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- JSON 필드 내부 검색은 비용이 많이 듦</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.events`</span>
+<span class="k">WHERE</span> <span class="n">JSON_EXTRACT_SCALAR</span><span class="p">(</span><span class="n">properties</span><span class="p">,</span> <span class="s1">'$.user_type'</span><span class="p">)</span> <span class="o">=</span> <span class="s1">'premium'</span><span class="p">;</span>
+
+<span class="c1">-- 결과: properties 컬럼 전체 스캔 + JSON 파싱 비용</span>
+</code></pre></div></div>
+
+<h2 id="3-조인으로-인한-비용-증가">3. 조인으로 인한 비용 증가</h2>
+
+<h3 id="31-카르테시안-곱-cross-join">3.1 카르테시안 곱 (CROSS JOIN)</h3>
+
+<p><strong>❌ 극도로 위험:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 실수로 조인 조건을 빠뜨린 경우</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.users`</span> <span class="n">u</span>
+<span class="k">CROSS</span> <span class="k">JOIN</span> <span class="nv">`project.dataset.events`</span> <span class="n">e</span>  <span class="c1">-- 조인 조건 없음</span>
+<span class="k">WHERE</span> <span class="n">u</span><span class="p">.</span><span class="n">user_id</span> <span class="o">=</span> <span class="s1">'specific_user'</span><span class="p">;</span>
+
+<span class="c1">-- 결과: users(1만) × events(1억) = 1조 행 생성 → 막대한 비용</span>
+</code></pre></div></div>
+
+<h3 id="32-비효율적인-조인-순서">3.2 비효율적인 조인 순서</h3>
+
+<p><strong>❌ 비효율적:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 큰 테이블을 먼저 조인</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.large_events`</span> <span class="n">e</span>  <span class="c1">-- 1억 행</span>
+<span class="k">JOIN</span> <span class="nv">`project.dataset.small_users`</span> <span class="n">u</span>   <span class="c1">-- 1만 행</span>
+  <span class="k">ON</span> <span class="n">e</span><span class="p">.</span><span class="n">user_id</span> <span class="o">=</span> <span class="n">u</span><span class="p">.</span><span class="n">user_id</span>
+<span class="k">WHERE</span> <span class="n">u</span><span class="p">.</span><span class="n">user_type</span> <span class="o">=</span> <span class="s1">'premium'</span><span class="p">;</span>         <span class="c1">-- 1000명</span>
+
+<span class="c1">-- 결과: 대용량 테이블부터 읽어서 불필요한 스캔 발생</span>
+</code></pre></div></div>
+
+<p><strong>✅ 더 효율적:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 작은 테이블부터 필터링 후 조인</span>
+<span class="k">WITH</span> <span class="n">premium_users</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> <span class="n">user_id</span>
+  <span class="k">FROM</span> <span class="nv">`project.dataset.small_users`</span>
+  <span class="k">WHERE</span> <span class="n">user_type</span> <span class="o">=</span> <span class="s1">'premium'</span>  <span class="c1">-- 1000명으로 먼저 축소</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="n">premium_users</span> <span class="n">u</span>
+<span class="k">JOIN</span> <span class="nv">`project.dataset.large_events`</span> <span class="n">e</span>
+  <span class="k">ON</span> <span class="n">e</span><span class="p">.</span><span class="n">user_id</span> <span class="o">=</span> <span class="n">u</span><span class="p">.</span><span class="n">user_id</span><span class="p">;</span>
+
+<span class="c1">-- 결과: 필터링된 작은 결과셋과 조인하여 스캔 최소화</span>
+</code></pre></div></div>
+
+<h2 id="4-cte와-서브쿼리의-함정">4. CTE와 서브쿼리의 함정</h2>
+
+<h3 id="41-중복-계산되는-cte">4.1 중복 계산되는 CTE</h3>
+
+<p><strong>❌ 비용 중복:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 같은 CTE를 여러 번 참조하면 각각 계산될 수 있음</span>
+<span class="k">WITH</span> <span class="n">expensive_calculation</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> <span class="n">user_id</span><span class="p">,</span> <span class="k">SUM</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="k">as</span> <span class="n">total</span>
+  <span class="k">FROM</span> <span class="nv">`project.dataset.large_transactions`</span>  <span class="c1">-- 1억 건</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="n">user_id</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">a</span><span class="p">.</span><span class="n">total</span><span class="p">,</span>
+  <span class="n">b</span><span class="p">.</span><span class="n">total</span> <span class="o">*</span> <span class="mi">0</span><span class="p">.</span><span class="mi">1</span> <span class="k">as</span> <span class="n">tax</span>
+<span class="k">FROM</span> <span class="n">expensive_calculation</span> <span class="n">a</span>
+<span class="k">CROSS</span> <span class="k">JOIN</span> <span class="n">expensive_calculation</span> <span class="n">b</span>  <span class="c1">-- CTE가 두 번 실행될 수 있음</span>
+<span class="k">WHERE</span> <span class="n">a</span><span class="p">.</span><span class="n">user_id</span> <span class="o">=</span> <span class="n">b</span><span class="p">.</span><span class="n">user_id</span><span class="p">;</span>
+
+<span class="c1">-- 결과: 1억 건 데이터를 두 번 스캔할 수 있음</span>
+</code></pre></div></div>
+
+<h3 id="42-상관-서브쿼리의-비용">4.2 상관 서브쿼리의 비용</h3>
+
+<p><strong>❌ 극도로 비싼 패턴:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 상관 서브쿼리로 인한 중첩 스캔</span>
+<span class="k">SELECT</span> 
+  <span class="n">user_id</span><span class="p">,</span>
+  <span class="p">(</span><span class="k">SELECT</span> <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> 
+   <span class="k">FROM</span> <span class="nv">`project.dataset.events`</span> <span class="n">e</span> 
+   <span class="k">WHERE</span> <span class="n">e</span><span class="p">.</span><span class="n">user_id</span> <span class="o">=</span> <span class="n">u</span><span class="p">.</span><span class="n">user_id</span>  <span class="c1">-- 각 사용자마다 events 테이블 스캔</span>
+   <span class="k">AND</span> <span class="n">e</span><span class="p">.</span><span class="n">event_date</span> <span class="o">&gt;=</span> <span class="s1">'2024-01-01'</span><span class="p">)</span> <span class="k">as</span> <span class="n">event_count</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.users`</span> <span class="n">u</span><span class="p">;</span>
+
+<span class="c1">-- 결과: users 수 × events 테이블 전체 스캔</span>
+<span class="c1">-- 사용자 1만 명이면 events 테이블을 1만 번 스캔</span>
+</code></pre></div></div>
+
+<p><strong>✅ 효율적인 대안:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 조인으로 변경하여 각 테이블을 한 번만 스캔</span>
+<span class="k">SELECT</span> 
+  <span class="n">u</span><span class="p">.</span><span class="n">user_id</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">user_id</span><span class="p">)</span> <span class="k">as</span> <span class="n">event_count</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.users`</span> <span class="n">u</span>
+<span class="k">LEFT</span> <span class="k">JOIN</span> <span class="nv">`project.dataset.events`</span> <span class="n">e</span>
+  <span class="k">ON</span> <span class="n">e</span><span class="p">.</span><span class="n">user_id</span> <span class="o">=</span> <span class="n">u</span><span class="p">.</span><span class="n">user_id</span>
+  <span class="k">AND</span> <span class="n">e</span><span class="p">.</span><span class="n">event_date</span> <span class="o">&gt;=</span> <span class="s1">'2024-01-01'</span>
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">u</span><span class="p">.</span><span class="n">user_id</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h2 id="5-집계-함수의-숨겨진-비용">5. 집계 함수의 숨겨진 비용</h2>
+
+<h3 id="51-distinct의-높은-비용">5.1 DISTINCT의 높은 비용</h3>
+
+<p><strong>⚠️ 예상보다 비싸:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- DISTINCT는 전체 데이터를 정렬/해시해야 함</span>
+<span class="k">SELECT</span> <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">user_id</span><span class="p">)</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.events`</span><span class="p">;</span>
+
+<span class="c1">-- 결과: 전체 테이블 스캔 + 중복 제거 연산 비용</span>
+</code></pre></div></div>
+
+<h3 id="52-윈도우-함수의-파티션-비용">5.2 윈도우 함수의 파티션 비용</h3>
+
+<p><strong>⚠️ 파티션 크기에 따라 비용 급증:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 파티션이 너무 크면 메모리 부족으로 디스크 사용</span>
+<span class="k">SELECT</span> 
+  <span class="n">user_id</span><span class="p">,</span>
+  <span class="n">event_timestamp</span><span class="p">,</span>
+  <span class="n">ROW_NUMBER</span><span class="p">()</span> <span class="n">OVER</span> <span class="p">(</span>
+    <span class="k">PARTITION</span> <span class="k">BY</span> <span class="n">user_id</span>  <span class="c1">-- 사용자당 이벤트가 매우 많다면?</span>
+    <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">event_timestamp</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">rn</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.events`</span><span class="p">;</span>
+
+<span class="c1">-- 결과: 일부 활성 사용자의 경우 수백만 행을 메모리에서 처리</span>
+</code></pre></div></div>
+
+<h2 id="6-파티션-관련-함정들">6. 파티션 관련 함정들</h2>
+
+<h3 id="61-파티션-경계-실수">6.1 파티션 경계 실수</h3>
+
+<p><strong>❌ 파티션 누락:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 파티션 경계를 잘못 설정하여 원하지 않는 파티션까지 스캔</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.events`</span>
+<span class="k">WHERE</span> <span class="n">_PARTITIONTIME</span> <span class="o">&gt;=</span> <span class="nb">TIMESTAMP</span><span class="p">(</span><span class="s1">'2024-01-01'</span><span class="p">)</span>
+  <span class="k">AND</span> <span class="n">_PARTITIONTIME</span> <span class="o">&lt;</span> <span class="nb">TIMESTAMP</span><span class="p">(</span><span class="s1">'2024-01-31'</span><span class="p">);</span>  <span class="c1">-- 1월 31일 제외됨</span>
+
+<span class="c1">-- 결과: 1월 31일 데이터 누락</span>
+</code></pre></div></div>
+
+<h3 id="62-null-파티션의-함정">6.2 NULL 파티션의 함정</h3>
+
+<p><strong>⚠️ 예상치 못한 스캔:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- NULL 값이 있는 경우 __NULL__ 파티션도 함께 스캔됨</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.events`</span>
+<span class="k">WHERE</span> <span class="n">event_date</span> <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span><span class="p">;</span>
+
+<span class="c1">-- 결과: 모든 날짜 파티션 + __NULL__ 파티션까지 스캔</span>
+</code></pre></div></div>
+
+<h3 id="63-타임존-혼동">6.3 타임존 혼동</h3>
+
+<p><strong>❌ 잘못된 타임존으로 인한 전체 스캔:</strong></p>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 파티션은 UTC로 되어 있는데 KST로 필터링</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.events`</span>  <span class="c1">-- UTC 기준 파티션</span>
+<span class="k">WHERE</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">event_timestamp</span><span class="p">,</span> <span class="s1">'Asia/Seoul'</span><span class="p">)</span> <span class="o">=</span> <span class="s1">'2024-01-01'</span><span class="p">;</span>
+
+<span class="c1">-- 결과: 타임존 변환으로 인해 파티션 프루닝 실패</span>
+</code></pre></div></div>
+
+<h2 id="7-클러스터링-관련-주의사항">7. 클러스터링 관련 주의사항</h2>
+
+<h3 id="71-클러스터링-순서의-중요성">7.1 클러스터링 순서의 중요성</h3>
+
+<p><strong>❌ 잘못된 클러스터링 순서:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 높은 카디널리티 컬럼을 먼저 클러스터링</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> <span class="nv">`project.dataset.events`</span>
+<span class="k">CLUSTER</span> <span class="k">BY</span> <span class="n">user_id</span><span class="p">,</span> <span class="n">country</span><span class="p">;</span>  <span class="c1">-- user_id(백만개), country(10개)</span>
+
+<span class="c1">-- 쿼리 시:</span>
+<span class="k">SELECT</span> <span class="o">*</span> <span class="k">FROM</span> <span class="nv">`project.dataset.events`</span>
+<span class="k">WHERE</span> <span class="n">country</span> <span class="o">=</span> <span class="s1">'Korea'</span><span class="p">;</span>
+
+<span class="c1">-- 결과: country 필터링 효과가 떨어짐 → 불필요한 스캔 증가</span>
+</code></pre></div></div>
+
+<h3 id="72-클러스터링-무효화">7.2 클러스터링 무효화</h3>
+
+<p><strong>⚠️ 클러스터링이 도움 되지 않는 경우:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 클러스터링 컬럼에 함수 적용</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.events`</span>  <span class="c1">-- region으로 클러스터링됨</span>
+<span class="k">WHERE</span> <span class="k">UPPER</span><span class="p">(</span><span class="n">region</span><span class="p">)</span> <span class="o">=</span> <span class="s1">'ASIA'</span><span class="p">;</span>
+
+<span class="c1">-- 결과: 함수로 인해 클러스터링 효과 상실</span>
+</code></pre></div></div>
+
+<h2 id="8-dml-작업의-숨겨진-비용">8. DML 작업의 숨겨진 비용</h2>
+
+<h3 id="81-update의-전체-테이블-재작성">8.1 UPDATE의 전체 테이블 재작성</h3>
+
+<p><strong>❌ 예상보다 훨씬 비싼 UPDATE:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 작은 범위만 업데이트하는 것 같지만...</span>
+<span class="k">UPDATE</span> <span class="nv">`project.dataset.large_table`</span>
+<span class="k">SET</span> <span class="n">status</span> <span class="o">=</span> <span class="s1">'processed'</span>
+<span class="k">WHERE</span> <span class="n">id</span> <span class="k">IN</span> <span class="p">(</span><span class="k">SELECT</span> <span class="n">id</span> <span class="k">FROM</span> <span class="n">temp_processed_ids</span><span class="p">);</span>
+
+<span class="c1">-- 결과: UPDATE 대상이 적어도 전체 테이블을 다시 쓸 수 있음</span>
+<span class="c1">-- 1TB 테이블이면 1TB 전체에 대한 쓰기 비용 발생</span>
+</code></pre></div></div>
+
+<h3 id="82-delete의-파티션-영향">8.2 DELETE의 파티션 영향</h3>
+
+<p><strong>⚠️ 파티션 전체 재작성:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 일부 행만 삭제하는 것 같지만...</span>
+<span class="k">DELETE</span> <span class="k">FROM</span> <span class="nv">`project.dataset.events`</span>
+<span class="k">WHERE</span> <span class="n">user_id</span> <span class="k">IN</span> <span class="p">(</span><span class="s1">'user1'</span><span class="p">,</span> <span class="s1">'user2'</span><span class="p">,</span> <span class="s1">'user3'</span><span class="p">)</span>
+  <span class="k">AND</span> <span class="n">event_date</span> <span class="o">=</span> <span class="s1">'2024-01-01'</span><span class="p">;</span>
+
+<span class="c1">-- 결과: 2024-01-01 파티션 전체가 재작성될 수 있음</span>
+</code></pre></div></div>
+
+<h2 id="9-스캔-비용-예측의-함정">9. 스캔 비용 예측의 함정</h2>
+
+<h3 id="91-dry-run과-실제-비용의-차이">9.1 DRY RUN과 실제 비용의 차이</h3>
+
+<p><strong>⚠️ DRY RUN으로 예측이 어려운 경우:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- DRY RUN에서는 정확한 예측이 어려운 쿼리들</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.clustered_table`</span>
+<span class="k">WHERE</span> <span class="n">complex_condition</span> <span class="o">=</span> <span class="s1">'value'</span>  <span class="c1">-- 클러스터링 효과 예측 어려움</span>
+  <span class="k">AND</span> <span class="n">REGEXP_CONTAINS</span><span class="p">(</span><span class="n">text_field</span><span class="p">,</span> <span class="n">r</span><span class="s1">'pattern'</span><span class="p">);</span>  <span class="c1">-- 정규식 비용 예측 불가</span>
+</code></pre></div></div>
+
+<h3 id="92-실행-계획과-실제-실행의-차이">9.2 실행 계획과 실제 실행의 차이</h3>
+
+<p><strong>⚠️ 옵티마이저 예측 실패:</strong></p>
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 옵티마이저가 잘못 예측할 수 있는 케이스</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.table1`</span> <span class="n">t1</span>
+<span class="k">JOIN</span> <span class="nv">`project.dataset.table2`</span> <span class="n">t2</span>
+  <span class="k">ON</span> <span class="n">t1</span><span class="p">.</span><span class="k">key</span> <span class="o">=</span> <span class="n">t2</span><span class="p">.</span><span class="k">key</span>
+<span class="k">WHERE</span> <span class="n">t1</span><span class="p">.</span><span class="n">filter_column</span> <span class="o">=</span> <span class="s1">'rare_value'</span><span class="p">;</span>  <span class="c1">-- 실제로는 매우 적은 행</span>
+
+<span class="c1">-- 예상: 작은 조인 비용</span>
+<span class="c1">-- 실제: 옵티마이저가 selectivity를 잘못 예측하여 큰 비용 발생</span>
+</code></pre></div></div>
+
+<h2 id="10-모니터링과-알람-설정">10. 모니터링과 알람 설정</h2>
+
+<h3 id="101-쿼리-비용-급증-감지">10.1 쿼리 비용 급증 감지</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 일일 쿼리 비용 모니터링</span>
+<span class="k">SELECT</span> 
+  <span class="nb">DATE</span><span class="p">(</span><span class="n">creation_time</span><span class="p">)</span> <span class="k">as</span> <span class="n">query_date</span><span class="p">,</span>
+  <span class="n">job_id</span><span class="p">,</span>
+  <span class="n">user_email</span><span class="p">,</span>
+  <span class="n">total_bytes_processed</span> <span class="o">/</span> <span class="n">POW</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span> <span class="k">as</span> <span class="n">tb_processed</span><span class="p">,</span>
+  <span class="n">total_bytes_processed</span> <span class="o">/</span> <span class="n">POW</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span> <span class="o">*</span> <span class="mi">5</span> <span class="k">as</span> <span class="n">estimated_cost_usd</span>
+<span class="k">FROM</span> <span class="nv">`region-us`</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">JOBS_BY_PROJECT</span>
+<span class="k">WHERE</span> <span class="n">creation_time</span> <span class="o">&gt;=</span> <span class="n">TIMESTAMP_SUB</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">7</span> <span class="k">DAY</span><span class="p">)</span>
+  <span class="k">AND</span> <span class="n">total_bytes_processed</span> <span class="o">&gt;</span> <span class="n">POW</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">)</span>  <span class="c1">-- 100GB 이상만</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">total_bytes_processed</span> <span class="k">DESC</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="102-예상치-못한-전체-테이블-스캔-감지">10.2 예상치 못한 전체 테이블 스캔 감지</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 파티션 프루닝 실패 감지</span>
+<span class="k">SELECT</span> 
+  <span class="n">job_id</span><span class="p">,</span>
+  <span class="n">query</span><span class="p">,</span>
+  <span class="n">total_bytes_processed</span> <span class="o">/</span> <span class="n">POW</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span> <span class="k">as</span> <span class="n">gb_processed</span><span class="p">,</span>
+  <span class="n">total_bytes_billed</span> <span class="o">/</span> <span class="n">POW</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span> <span class="k">as</span> <span class="n">gb_billed</span><span class="p">,</span>
+  <span class="n">creation_time</span>
+<span class="k">FROM</span> <span class="nv">`region-us`</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">JOBS_BY_PROJECT</span>
+<span class="k">WHERE</span> <span class="n">creation_time</span> <span class="o">&gt;=</span> <span class="n">TIMESTAMP_SUB</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">1</span> <span class="k">DAY</span><span class="p">)</span>
+  <span class="k">AND</span> <span class="n">query</span> <span class="k">LIKE</span> <span class="s1">'%WHERE%'</span>  <span class="c1">-- 필터가 있는 쿼리</span>
+  <span class="k">AND</span> <span class="n">total_bytes_processed</span> <span class="o">&gt;</span> <span class="n">POW</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>  <span class="c1">-- 그런데 10GB 이상 스캔</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">total_bytes_processed</span> <span class="k">DESC</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h2 id="11-비용-제한-설정">11. 비용 제한 설정</h2>
+
+<h3 id="111-프로젝트-수준-쿼리-비용-제한">11.1 프로젝트 수준 쿼리 비용 제한</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 프로젝트 전체에 일일 쿼리 비용 한도 설정 (100달러)</span>
+bq update <span class="nt">--transfer_config</span> <span class="se">\</span>
+    <span class="nt">--daily_query_cost_limit</span><span class="o">=</span>100 <span class="se">\</span>
+    <span class="nt">--project_id</span><span class="o">=</span>my-project
+</code></pre></div></div>
+
+<h3 id="112-쿼리별-비용-제한">11.2 쿼리별 비용 제한</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 개별 쿼리에 최대 스캔 바이트 제한 설정</span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.large_table`</span>
+<span class="k">WHERE</span> <span class="n">date_column</span> <span class="o">&gt;=</span> <span class="s1">'2024-01-01'</span><span class="p">;</span>
+
+<span class="c1">-- bq query --max_bytes_billed=1000000000 # 1GB 제한</span>
+</code></pre></div></div>
+
+<h2 id="12-응급-대응-방법">12. 응급 대응 방법</h2>
+
+<h3 id="121-실행-중인-비싼-쿼리-중단">12.1 실행 중인 비싼 쿼리 중단</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 실행 중인 작업 확인</span>
+bq <span class="nb">ls</span> <span class="nt">-j</span> <span class="nt">--max_results</span><span class="o">=</span>10
+
+<span class="c"># 특정 작업 취소</span>
+bq cancel <span class="o">[</span>JOB_ID]
+</code></pre></div></div>
+
+<h3 id="122-비용-급증-원인-분석">12.2 비용 급증 원인 분석</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 최근 비싼 쿼리들 분석</span>
+<span class="k">SELECT</span> 
+  <span class="n">job_id</span><span class="p">,</span>
+  <span class="n">user_email</span><span class="p">,</span>
+  <span class="n">query</span><span class="p">,</span>
+  <span class="n">total_bytes_processed</span> <span class="o">/</span> <span class="n">POW</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span> <span class="k">as</span> <span class="n">tb_processed</span><span class="p">,</span>
+  <span class="n">TIMESTAMP_DIFF</span><span class="p">(</span><span class="n">end_time</span><span class="p">,</span> <span class="n">start_time</span><span class="p">,</span> <span class="k">SECOND</span><span class="p">)</span> <span class="k">as</span> <span class="n">duration_seconds</span><span class="p">,</span>
+  <span class="n">creation_time</span>
+<span class="k">FROM</span> <span class="nv">`region-us`</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">JOBS_BY_PROJECT</span>
+<span class="k">WHERE</span> <span class="n">creation_time</span> <span class="o">&gt;=</span> <span class="n">TIMESTAMP_SUB</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">1</span> <span class="n">HOUR</span><span class="p">)</span>
+  <span class="k">AND</span> <span class="n">total_bytes_processed</span> <span class="o">&gt;</span> <span class="n">POW</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">)</span>  <span class="c1">-- 100GB 이상</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">creation_time</span> <span class="k">DESC</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h2 id="결론">결론</h2>
+
+<p>BigQuery의 스캔 비용은 쿼리 작성 방식에 따라 몇 배에서 수천 배까지 차이날 수 있습니다. 특히:</p>
+
+<ol>
+  <li><strong>SELECT *는 절대 금지</strong> - 필요한 컬럼만 선택</li>
+  <li><strong>파티션 필터링은 필수</strong> - 함수 적용 시 프루닝 실패 주의</li>
+  <li><strong>중복 스캔 방지</strong> - CTE와 조인 최적화</li>
+  <li><strong>정규식과 LIKE 패턴 신중 사용</strong> - 전체 테이블 스캔 위험</li>
+  <li><strong>DML 작업의 숨겨진 비용</strong> - UPDATE/DELETE는 파티션 전체 재작성 가능</li>
+  <li><strong>실시간 모니터링 필수</strong> - 비용 급증을 즉시 감지</li>
+</ol>
+
+<p>가장 중요한 것은 <strong>쿼리 실행 전 DRY RUN으로 비용을 미리 확인</strong>하고, <strong>실행 후 실제 스캔 바이트를 점검</strong>하는 습관입니다. 예상과 다른 결과가 나오면 즉시 원인을 분석하고 쿼리를 개선해야 합니다.</p>
+
+
+  
+</section>
+
+
+  <div class="chapter-pager">
+
+    
+      
+      <a
+        href="/bigquery-workbook/chapters/030-data/000-index.html"
+        class="chapter-next "
+        aria-label="Next page: Data"
+        data-level="1.1"
+        data-path="/bigquery-workbook/chapters/030-data/000-index.html">
+        <div class="pager-arrow">
+          <i class="fa fa-arrow-right"></i>
+        </div>
+        <div class="pager-labels">
+          <div class="part">
+            Next:
+            
+              Part 3.
+            
+          </div>
+          <div class="chapter-label">
+            Data
+          </div>
+        </div>
+      </a>
+    
+
+    
+      
+      <a
+        href="/bigquery-workbook/chapters/020-performance/020-scan-cost-optimization.html"
+        class="chapter-prev "
+        aria-label="Previous page: 스캔 비용 최적화"
+        data-level="1.1"
+        data-path="/bigquery-workbook/chapters/020-performance/020-scan-cost-optimization.html">
+        <div class="pager-arrow">
+          <i class="fa fa-arrow-left"></i>
+        </div>
+        <div class="pager-labels">
+          <div class="part">
+            Previous:
+            
+              
+                Performance
+                &#8250;
+              
+              Chapter 9.
+            
+          </div>
+          <div class="chapter-label">
+            스캔 비용 최적화
+          </div>
+        </div>
+      </a>
+    
+
+    <div style="clear: both;"></div>
+  </div>
+  <!-- .chapter-pager -->
+
+
+
+              
+
+            </div>
+            <!-- .page-inner -->
+          </div>
+          <!-- .page-wrapper -->
+        </div>
+        <!-- .body-inner -->
+        <div class="page-footer">
+          <div class="google-colors">
+  <span class="blue"></span>
+  <span class="red"></span>
+  <span class="yellow"></span>
+  <span class="green"></span>
+</div>
+
+
+          <div class="bottom-nav">
+            <a href="/bigquery-workbook/index.html" class="book-title">BigQuery Workbook</a>
+            <span class="copyright">&copy; 2026 Seonghak Hong</span>
+          </div>
+
+          
+            <div class="copyright">
+              
+              
+              
+              &copy;
+              
+                
+                -
+              2026
+              Seonghak Hong
+              
+            </div>
+          
+
+        </div>
+        <!-- .chapter-footer -->
+
+      </div>
+      <!-- .book-body -->
+    </div>
+    <!-- .book --><!--
+<script src="/bigquery-workbook/assets/chapterbook/require.js"></script>
+<script src="/bigquery-workbook/assets/chapterbook/jquery-3.6.0.min.js"></script>
+-->
+
+<script src="/bigquery-workbook/assets/gitbook/gitbook.js"></script>
+<script src="/bigquery-workbook/assets/gitbook/theme.js"></script>
+
+<script src="/bigquery-workbook/assets/chapterbook/chapterbook.js"></script>
+
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+
+<!--
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-sharing/buttons.js"></script>
+-->
+
+<!-- <script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+<script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search.js"></script> -->
+
+<!-- // JG
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/jquery.mark.min.js"></script>
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/search.js"></script>
+-->
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.js"></script>
+
+<!--
+<script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+-->
+
+
+<script>
+      // var gitbook = gitbook || [];
+      gitbook.push(function() {
+        gitbook.page.hasChanged({
+  "page": {
+    "title": "Introduction",
+    "level": "1.1",
+    "depth": 1,
+    "dir": "ltr"
+  },
+
+  "config": {
+   "plugins": ["fontsettings"],
+    "styles": {
+      "ebook": "styles/ebook.css",
+      "epub": "styles/epub.css",
+      "mobi": "styles/mobi.css",
+      "pdf": "styles/pdf.css",
+      "print": "styles/print.css",
+      "website": "styles/website.css"
+    },
+    "pluginsConfig": {
+      "fontsettings": {
+        "family": "sans",
+        "size": 0,
+        "theme": "white"
+      },
+      "theme-default": {
+        "showLevel": false,
+        "styles": {
+          "ebook": "styles/ebook.css",
+          "epub": "styles/epub.css",
+          "mobi": "styles/mobi.css",
+          "pdf": "styles/pdf.css",
+          "print": "styles/print.css",
+          "website": "styles/website.css"
+        }
+      }
+    },
+    "theme": "default",
+    "author": "",
+    "pdf": {
+      "pageNumbers": true,
+      "fontSize": 12,
+      "fontFamily": "Arial",
+      "paperSize": "a4",
+      "chapterMark": "pagebreak",
+      "pageBreaksBefore": "/",
+      "margin": {
+        "right": 62,
+        "left": 62,
+        "top": 56,
+        "bottom": 56
+      }
+    },
+    "structure": {
+      "langs": "LANGS.md",
+      "readme": "README.md",
+    },
+    "variables": {},
+    "title": "BigQuery Workbook",
+    "language": "en",
+    "gitbook": "*"
+  },
+  "file": {
+    "path": "_chapters/020-performance/030-scan-cost-caution.md",
+    "mtime": "2026-01-21 20:14:15 +0900",
+    "type": "markdown"
+  },
+  "gitbook": {
+    "version": "",
+    "time": "2026-01-21 20:14:15 +0900"
+  },
+  "basePath": "/bigquery-workbook",
+  "book": {
+    "language": ""
+  }
+}
+);
+      });
+    </script>
+  </body>
+</html>

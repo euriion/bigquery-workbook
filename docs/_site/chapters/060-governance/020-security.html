@@ -1,0 +1,4924 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    
+<!-- 웹폰트 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google Sans (영문용) + Noto Sans KR (한글용) + Noto Serif (Serif 영문용) - Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<!-- 리디바탕 (Serif용) - 눈누 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/RIDIBatang/RIDIBatang.css" type="text/css"/>
+<!-- Cascadia Code (코드용) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cascadia-code@4.2.1/index.css" type="text/css"/>
+
+
+<meta charset="UTF-8">
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"><title>보안 관리 · BigQuery Workbook</title><meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="description" content="BigQuery 기능에 대한 종합 문서 및 실습 예제">
+
+<meta name="generator" content="Jekyll (using jekyll-chapterbook theme)"><meta name="author" content="Seonghak Hong"><link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/style.css">
+<link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-fontsettings/website.css"><!--
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/search.css">
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.css">
+  <link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/rouge/colorful.css">
+  --><link rel="stylesheet" href="/bigquery-workbook/assets/gitbook/custom.css">
+<link rel="stylesheet" href="/bigquery-workbook/assets/chapterbook/chapterbook.css">
+
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<!--
+<link
+  rel="apple-touch-icon-precomposed"
+  sizes="152x152"
+  href="/bigquery-workbook/assets/gitbook/images/apple-touch-icon-precomposed-152.png">
+-->
+
+
+
+
+
+
+<script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']]
+    },
+    svg: {
+      fontCache: 'global'
+    }
+  };
+</script>
+
+    
+      
+        <link rel="prev" href="/bigquery-workbook/chapters/060-governance/010-data-governance.html" />
+      
+
+      
+        <link rel="next" href="/bigquery-workbook/chapters/070-operations/000-index.html" />
+      
+    
+
+  </head>
+  <body>
+    <div class="book">
+      
+  <div class="book-summary">
+    <nav role="navigation">
+      <div class="google-colors">
+        <span class="blue"></span>
+        <span class="red"></span>
+        <span class="yellow"></span>
+        <span class="green"></span>
+      </div>
+      <ul class="summary chapter-summary">
+
+        
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="/bigquery-workbook/index.html" class="">Home</a>
+            </li>
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="https://github.com/mz-seonghak/bigquery-workbook" class="">GitHub</a>
+            </li>
+          
+          <li class="divider"></li>
+        
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/contents.html">
+              
+              목차
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/010-core/000-index.html">
+              
+              Part 1: Core
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/010-slot.html">
+              
+                1.
+              
+              빅쿼리 슬롯
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/020-partition.html">
+              
+                2.
+              
+              빅쿼리 파티션
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/025-partition-timezone.html">
+              
+                3.
+              
+              빅쿼리 파티션 타임존
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/030-cluster.html">
+              
+                4.
+              
+              빅쿼리 클러스터
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/040-view.html">
+              
+                5.
+              
+              빅쿼리 뷰
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/050-materialized-view.html">
+              
+                6.
+              
+              빅쿼리 Materialized View
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/010-core/055-materialized-view-history.html">
+              
+                7.
+              
+              Materialized View 히스토리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/020-performance/000-index.html">
+              
+              Part 2: Performance
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/010-advanced-optimization.html">
+              
+                8.
+              
+              성능 최적화 고급
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/020-scan-cost-optimization.html">
+              
+                9.
+              
+              스캔 비용 최적화
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/020-performance/030-scan-cost-caution.html">
+              
+                10.
+              
+              스캔 비용 주의사항
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/030-data/000-index.html">
+              
+              Part 3: Data
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/010-streaming.html">
+              
+                11.
+              
+              빅쿼리 스트리밍
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/020-external-table.html">
+              
+                12.
+              
+              빅쿼리 익스터널 테이블
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/030-json.html">
+              
+                13.
+              
+              빅쿼리 JSON 처리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/030-data/040-array-struct.html">
+              
+                14.
+              
+              빅쿼리 배열과 구조체
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/040-sql/000-index.html">
+              
+              Part 4: Sql
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/010-cte.html">
+              
+                15.
+              
+              빅쿼리 CTE
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/020-window-function.html">
+              
+                16.
+              
+              빅쿼리 윈도우 함수
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/030-geospatial.html">
+              
+                17.
+              
+              빅쿼리 지리공간 함수
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/040-sql/040-ctas.html">
+              
+                18.
+              
+              빅쿼리 CTAS
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/050-ml/000-index.html">
+              
+              Part 5: Ml
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/050-ml/010-bigquery-ml.html">
+              
+                19.
+              
+              빅쿼리 ML
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/060-governance/000-index.html">
+              
+              Part 6: Governance
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/060-governance/010-data-governance.html">
+              
+                20.
+              
+              데이터 거버넌스
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter active">
+          
+
+            <a href="/bigquery-workbook/chapters/060-governance/020-security.html">
+              
+                21.
+              
+              보안 관리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+              
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/070-operations/000-index.html">
+              
+              Part 7: Operations
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/010-slot-pricing.html">
+              
+                22.
+              
+              슬롯 요금제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/020-slot-autoscaling.html">
+              
+                23.
+              
+              슬롯 자동 스케일링
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/030-monitoring.html">
+              
+                24.
+              
+              빅쿼리 모니터링
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/070-operations/040-scheduled-query.html">
+              
+                25.
+              
+              스케줄된 쿼리
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/080-workflow/000-index.html">
+              
+              Part 8: Workflow
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/010-dataform.html">
+              
+                26.
+              
+              빅쿼리 데이터폼
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/020-dataform-ui.html">
+              
+                27.
+              
+              데이터폼 UI
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/080-workflow/030-api.html">
+              
+                28.
+              
+              API 활용
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/090-migration/000-index.html">
+              
+              Part 9: Migration
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/010-oracle-procedure.html">
+              
+                29.
+              
+              Oracle 스토어드 프로시저 이관
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/020-oracle-function.html">
+              
+                30.
+              
+              Oracle Function 이관
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/090-migration/030-duckdb.html">
+              
+                31.
+              
+              DuckDB 연동
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+            <li class="header ">
+              
+                <a href="/bigquery-workbook/chapters/100-examples/000-index.html">
+              
+              Part 10: Examples
+              
+                </a>
+              
+            </li>
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/100-examples/010-slot-examples.html">
+              
+                32.
+              
+              슬롯 관리 예제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+
+          
+
+          
+
+          
+            <li class="chapter ">
+          
+
+            <a href="/bigquery-workbook/chapters/100-examples/020-partition-examples.html">
+              
+                33.
+              
+              파티션 활용 예제
+            </a>
+
+            
+          </li>
+
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+
+          
+          
+            
+          
+
+          
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+
+  
+
+
+
+
+
+            
+
+        
+          <li class="divider"></li>
+          
+            
+            
+            
+            <li class="chapter ">
+              <a href="https://cloud.google.com/bigquery/docs" class="">BigQuery 공식 문서</a>
+            </li>
+          
+        
+
+      </ul>
+    </nav>
+  </div>
+  
+
+      <div class="book-body">
+        <div class="book-header" role="navigation">
+          
+            <a
+              href="https://github.com/mz-seonghak/bigquery-workbook/edit/main/docs/_chapters/060-governance/020-security.md"
+              target="_blank"
+              title="Edit on GitHub"
+              class="github-edit-link">
+              <i class="fa fa-github"></i>
+            </a>
+          
+          <h1>
+            <a href="/bigquery-workbook/index.html">BigQuery Workbook</a>
+          </h1>
+        </div>
+        <!-- .book-header -->
+
+        <div class="body-inner">
+          <div
+            class="page-wrapper"
+            tabindex="-1"
+            role="main">
+            <div class="page-inner ">
+
+              
+
+              
+
+
+
+
+  <nav aria-label="Breadcrumb" class="breadcrumb markdown-section">
+    <ul>
+      
+        
+          <li>
+              
+              <a href="/bigquery-workbook/contents.html">
+            
+              
+              Book
+            
+              </a>
+            
+          </li>
+      
+
+      
+        
+        <li >
+          
+            <a href="/bigquery-workbook/contents.html">
+          
+            Contents
+          
+            </a>
+          
+        </li>
+      
+
+      
+
+      
+        
+
+          
+            
+              <li class="breadcrumb-part">
+                
+                  <a href="/bigquery-workbook/chapters/060-governance/000-index.html">
+                
+                Part 6: Governance
+                
+                  </a>
+                
+              </li>
+            
+          
+
+          
+            <li class="no-arrow">
+              Chapter 21.
+            </li>
+          
+
+        
+      
+    </ul>
+  </nav>
+
+  
+    <h1
+      id="security"
+      data-level="1.1"
+      class="heading-chapter-title no_toc">보안 관리</h1>
+  
+
+
+<section class="normal markdown-section">
+
+  
+    <div class="chapter-abstract color-callout-dark">
+      보안 정책 및 권한 관리
+    </div>
+  
+
+  
+
+  <p>BigQuery에서 데이터 보안, 접근 제어, 개인정보 보호를 위한 종합적인 보안 관리 방법을 다루는 가이드입니다.</p>
+
+<hr />
+
+<h2 id="목차">목차</h2>
+
+<ol>
+  <li><a href="#1-bigquery-보안-개요">BigQuery 보안 개요</a></li>
+  <li><a href="#2-iam-권한-관리">IAM 권한 관리</a></li>
+  <li><a href="#3-데이터세트-및-테이블-보안">데이터세트 및 테이블 보안</a></li>
+  <li><a href="#4-행-레벨-보안-rls">행 레벨 보안 (RLS)</a></li>
+  <li><a href="#5-컬럼-레벨-보안-cls">컬럼 레벨 보안 (CLS)</a></li>
+  <li><a href="#6-데이터-분류-및-태깅">데이터 분류 및 태깅</a></li>
+  <li><a href="#7-암호화-및-키-관리">암호화 및 키 관리</a></li>
+  <li><a href="#8-감사-로그-및-모니터링">감사 로그 및 모니터링</a></li>
+  <li><a href="#9-개인정보-보호-privacy">개인정보 보호 (Privacy)</a></li>
+  <li><a href="#10-보안-모범-사례">보안 모범 사례</a></li>
+</ol>
+
+<hr />
+
+<h2 id="1-bigquery-보안-개요">1. BigQuery 보안 개요</h2>
+
+<h3 id="11-보안-계층-구조">1.1 보안 계층 구조</h3>
+
+<p>BigQuery는 다중 계층 보안 모델을 제공합니다:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>┌─ Organization Level (조직)
+│  ├─ Project Level (프로젝트)  
+│  │  ├─ Dataset Level (데이터세트)
+│  │  │  ├─ Table/View Level (테이블/뷰)
+│  │  │  │  ├─ Row Level (행 레벨)
+│  │  │  │  └─ Column Level (컬럼 레벨)
+</code></pre></div></div>
+
+<h3 id="12-주요-보안-기능">1.2 주요 보안 기능</h3>
+
+<ul>
+  <li><strong>Identity and Access Management (IAM)</strong>: 역할 기반 접근 제어</li>
+  <li><strong>Row-Level Security (RLS)</strong>: 행 단위 접근 제어</li>
+  <li><strong>Column-Level Security (CLS)</strong>: 컬럼 단위 접근 제어</li>
+  <li><strong>Data Classification</strong>: 자동 데이터 분류 및 태깅</li>
+  <li><strong>Encryption</strong>: 전송 중/저장 중 암호화</li>
+  <li><strong>Audit Logs</strong>: 모든 접근 및 작업 감사</li>
+  <li><strong>VPC Service Controls</strong>: 네트워크 수준 보안</li>
+</ul>
+
+<hr />
+
+<h2 id="2-iam-권한-관리">2. IAM 권한 관리</h2>
+
+<h3 id="21-기본-역할-primitive-roles">2.1 기본 역할 (Primitive Roles)</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 프로젝트 수준 기본 역할</span>
+<span class="c"># Viewer (뷰어) - 읽기 전용</span>
+gcloud projects add-iam-policy-binding PROJECT_ID <span class="se">\</span>
+  <span class="nt">--member</span><span class="o">=</span><span class="s2">"user:viewer@company.com"</span> <span class="se">\</span>
+  <span class="nt">--role</span><span class="o">=</span><span class="s2">"roles/viewer"</span>
+
+<span class="c"># Editor (편집자) - 읽기/쓰기</span>
+gcloud projects add-iam-policy-binding PROJECT_ID <span class="se">\</span>
+  <span class="nt">--member</span><span class="o">=</span><span class="s2">"user:editor@company.com"</span> <span class="se">\</span>
+  <span class="nt">--role</span><span class="o">=</span><span class="s2">"roles/editor"</span>
+
+<span class="c"># Owner (소유자) - 모든 권한</span>
+gcloud projects add-iam-policy-binding PROJECT_ID <span class="se">\</span>
+  <span class="nt">--member</span><span class="o">=</span><span class="s2">"user:owner@company.com"</span> <span class="se">\</span>
+  <span class="nt">--role</span><span class="o">=</span><span class="s2">"roles/owner"</span>
+</code></pre></div></div>
+
+<h3 id="22-사전-정의된-bigquery-역할">2.2 사전 정의된 BigQuery 역할</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># BigQuery 관리자 - 모든 BigQuery 리소스 관리</span>
+gcloud projects add-iam-policy-binding PROJECT_ID <span class="se">\</span>
+  <span class="nt">--member</span><span class="o">=</span><span class="s2">"user:admin@company.com"</span> <span class="se">\</span>
+  <span class="nt">--role</span><span class="o">=</span><span class="s2">"roles/bigquery.admin"</span>
+
+<span class="c"># BigQuery 사용자 - 쿼리 실행, 데이터세트/테이블 생성</span>
+gcloud projects add-iam-policy-binding PROJECT_ID <span class="se">\</span>
+  <span class="nt">--member</span><span class="o">=</span><span class="s2">"user:analyst@company.com"</span> <span class="se">\</span>
+  <span class="nt">--role</span><span class="o">=</span><span class="s2">"roles/bigquery.user"</span>
+
+<span class="c"># BigQuery 데이터 뷰어 - 데이터 읽기 전용</span>
+gcloud projects add-iam-policy-binding PROJECT_ID <span class="se">\</span>
+  <span class="nt">--member</span><span class="o">=</span><span class="s2">"user:viewer@company.com"</span> <span class="se">\</span>
+  <span class="nt">--role</span><span class="o">=</span><span class="s2">"roles/bigquery.dataViewer"</span>
+
+<span class="c"># BigQuery 데이터 편집자 - 데이터 읽기/쓰기</span>
+gcloud projects add-iam-policy-binding PROJECT_ID <span class="se">\</span>
+  <span class="nt">--member</span><span class="o">=</span><span class="s2">"user:editor@company.com"</span> <span class="se">\</span>
+  <span class="nt">--role</span><span class="o">=</span><span class="s2">"roles/bigquery.dataEditor"</span>
+
+<span class="c"># BigQuery 작업 사용자 - 쿼리 실행만 가능</span>
+gcloud projects add-iam-policy-binding PROJECT_ID <span class="se">\</span>
+  <span class="nt">--member</span><span class="o">=</span><span class="s2">"user:query-runner@company.com"</span> <span class="se">\</span>
+  <span class="nt">--role</span><span class="o">=</span><span class="s2">"roles/bigquery.jobUser"</span>
+</code></pre></div></div>
+
+<h3 id="23-커스텀-역할-생성">2.3 커스텀 역할 생성</h3>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># custom-bigquery-analyst.yaml</span>
+<span class="na">title</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Custom</span><span class="nv"> </span><span class="s">BigQuery</span><span class="nv"> </span><span class="s">Analyst"</span>
+<span class="na">description</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Limited</span><span class="nv"> </span><span class="s">BigQuery</span><span class="nv"> </span><span class="s">access</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">analysts"</span>
+<span class="na">stage</span><span class="pi">:</span> <span class="s2">"</span><span class="s">GA"</span>
+<span class="na">includedPermissions</span><span class="pi">:</span>
+  <span class="c1"># 쿼리 관련</span>
+  <span class="pi">-</span> <span class="s">bigquery.jobs.create</span>
+  <span class="pi">-</span> <span class="s">bigquery.jobs.get</span>
+  <span class="pi">-</span> <span class="s">bigquery.jobs.list</span>
+  
+  <span class="c1"># 데이터 읽기</span>
+  <span class="pi">-</span> <span class="s">bigquery.tables.get</span>
+  <span class="pi">-</span> <span class="s">bigquery.tables.getData</span>
+  <span class="pi">-</span> <span class="s">bigquery.tables.list</span>
+  
+  <span class="c1"># 스키마 정보</span>
+  <span class="pi">-</span> <span class="s">bigquery.datasets.get</span>
+  <span class="pi">-</span> <span class="s">bigquery.routines.get</span>
+  <span class="pi">-</span> <span class="s">bigquery.routines.list</span>
+  
+  <span class="c1"># 뷰 생성 (임시 분석용)</span>
+  <span class="pi">-</span> <span class="s">bigquery.tables.create</span>
+  <span class="pi">-</span> <span class="s">bigquery.tables.update</span>
+  <span class="pi">-</span> <span class="s">bigquery.tables.delete</span>
+</code></pre></div></div>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 커스텀 역할 생성</span>
+gcloud iam roles create customBigqueryAnalyst <span class="se">\</span>
+  <span class="nt">--project</span><span class="o">=</span>PROJECT_ID <span class="se">\</span>
+  <span class="nt">--file</span><span class="o">=</span>custom-bigquery-analyst.yaml
+
+<span class="c"># 역할 할당</span>
+gcloud projects add-iam-policy-binding PROJECT_ID <span class="se">\</span>
+  <span class="nt">--member</span><span class="o">=</span><span class="s2">"group:analysts@company.com"</span> <span class="se">\</span>
+  <span class="nt">--role</span><span class="o">=</span><span class="s2">"projects/PROJECT_ID/roles/customBigqueryAnalyst"</span>
+</code></pre></div></div>
+
+<h3 id="24-서비스-계정-보안">2.4 서비스 계정 보안</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 서비스 계정 생성</span>
+gcloud iam service-accounts create bigquery-etl-service <span class="se">\</span>
+  <span class="nt">--description</span><span class="o">=</span><span class="s2">"ETL pipeline service account"</span> <span class="se">\</span>
+  <span class="nt">--display-name</span><span class="o">=</span><span class="s2">"BigQuery ETL Service"</span>
+
+<span class="c"># 최소 권한 할당</span>
+gcloud projects add-iam-policy-binding PROJECT_ID <span class="se">\</span>
+  <span class="nt">--member</span><span class="o">=</span><span class="s2">"serviceAccount:bigquery-etl-service@PROJECT_ID.iam.gserviceaccount.com"</span> <span class="se">\</span>
+  <span class="nt">--role</span><span class="o">=</span><span class="s2">"roles/bigquery.dataEditor"</span>
+
+<span class="c"># 특정 데이터세트에만 권한 부여</span>
+bq add-iam-policy-binding <span class="se">\</span>
+  <span class="nt">--member</span><span class="o">=</span><span class="s2">"serviceAccount:bigquery-etl-service@PROJECT_ID.iam.gserviceaccount.com"</span> <span class="se">\</span>
+  <span class="nt">--role</span><span class="o">=</span><span class="s2">"roles/bigquery.dataEditor"</span> <span class="se">\</span>
+  PROJECT_ID:etl_dataset
+
+<span class="c"># 키 회전 설정 (90일마다)</span>
+gcloud iam service-accounts keys create key.json <span class="se">\</span>
+  <span class="nt">--iam-account</span><span class="o">=</span>bigquery-etl-service@PROJECT_ID.iam.gserviceaccount.com <span class="se">\</span>
+  <span class="nt">--key-file-type</span><span class="o">=</span>json
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="3-데이터세트-및-테이블-보안">3. 데이터세트 및 테이블 보안</h2>
+
+<h3 id="31-데이터세트-수준-권한">3.1 데이터세트 수준 권한</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 데이터세트 생성 시 접근 제어 설정</span>
+<span class="k">CREATE</span> <span class="k">SCHEMA</span> <span class="nv">`project.sensitive_data`</span>
+<span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="n">description</span> <span class="o">=</span> <span class="nv">"Sensitive customer data with restricted access"</span><span class="p">,</span>
+  <span class="k">location</span> <span class="o">=</span> <span class="nv">"US"</span><span class="p">,</span>
+  <span class="n">default_table_expiration_days</span> <span class="o">=</span> <span class="mi">365</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># CLI를 통한 데이터세트 권한 설정</span>
+<span class="c"># 특정 그룹에 읽기 권한 부여</span>
+bq add-iam-policy-binding <span class="se">\</span>
+  <span class="nt">--member</span><span class="o">=</span><span class="s2">"group:analysts@company.com"</span> <span class="se">\</span>
+  <span class="nt">--role</span><span class="o">=</span><span class="s2">"roles/bigquery.dataViewer"</span> <span class="se">\</span>
+  PROJECT_ID:sensitive_data
+
+<span class="c"># 개별 사용자에게 관리 권한</span>
+bq add-iam-policy-binding <span class="se">\</span>
+  <span class="nt">--member</span><span class="o">=</span><span class="s2">"user:data-owner@company.com"</span> <span class="se">\</span>
+  <span class="nt">--role</span><span class="o">=</span><span class="s2">"roles/bigquery.dataOwner"</span> <span class="se">\</span>
+  PROJECT_ID:sensitive_data
+
+<span class="c"># 권한 확인</span>
+bq get-iam-policy PROJECT_ID:sensitive_data
+</code></pre></div></div>
+
+<h3 id="32-테이블-수준-권한">3.2 테이블 수준 권한</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 테이블별 세밀한 권한 제어</span>
+<span class="c1">-- 특정 테이블에만 접근 가능한 뷰 생성</span>
+<span class="k">CREATE</span> <span class="k">VIEW</span> <span class="nv">`project.public_views.customer_summary`</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">customer_name</span><span class="p">,</span>
+  <span class="n">registration_date</span><span class="p">,</span>
+  <span class="n">total_orders</span><span class="p">,</span>
+  <span class="c1">-- 민감한 정보는 제외</span>
+  <span class="c1">-- email, phone, address 제외</span>
+<span class="k">FROM</span> <span class="nv">`project.sensitive_data.customers`</span>
+<span class="k">WHERE</span> <span class="n">status</span> <span class="o">=</span> <span class="s1">'active'</span><span class="p">;</span>
+
+<span class="c1">-- 뷰에 대한 권한 부여</span>
+<span class="k">GRANT</span> <span class="nv">`roles/bigquery.dataViewer`</span> <span class="k">ON</span> <span class="k">TABLE</span> <span class="nv">`project.public_views.customer_summary`</span>
+<span class="k">TO</span> <span class="s1">'group:marketing@company.com'</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="33-임시-테이블-보안">3.3 임시 테이블 보안</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 임시 테이블 생성 시 보안 설정</span>
+<span class="k">CREATE</span> <span class="k">TEMP</span> <span class="k">TABLE</span> <span class="n">temp_analysis</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">anonymized_user_id</span><span class="p">,</span>  <span class="c1">-- 익명화된 ID 사용</span>
+  <span class="n">DATE_TRUNC</span><span class="p">(</span><span class="n">event_date</span><span class="p">,</span> <span class="n">WEEK</span><span class="p">)</span> <span class="k">as</span> <span class="n">week</span><span class="p">,</span>  <span class="c1">-- 날짜 일반화</span>
+  <span class="n">event_count</span>
+<span class="k">FROM</span> <span class="nv">`project.raw_data.user_events`</span>
+<span class="k">WHERE</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">event_date</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">30</span> <span class="k">DAY</span><span class="p">);</span>
+
+<span class="c1">-- 세션 종료 시 자동 삭제됨</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="4-행-레벨-보안-rls">4. 행 레벨 보안 (RLS)</h2>
+
+<h3 id="41-행-레벨-보안-정책-생성">4.1 행 레벨 보안 정책 생성</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 1. 행 레벨 보안 정책 테이블 생성</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="nv">`project.security.row_access_policies`</span> <span class="p">(</span>
+  <span class="n">user_email</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">allowed_regions</span> <span class="n">ARRAY</span><span class="o">&lt;</span><span class="n">STRING</span><span class="o">&gt;</span><span class="p">,</span>
+  <span class="n">allowed_departments</span> <span class="n">ARRAY</span><span class="o">&lt;</span><span class="n">STRING</span><span class="o">&gt;</span><span class="p">,</span>
+  <span class="n">data_access_level</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">effective_from</span> <span class="nb">DATE</span><span class="p">,</span>
+  <span class="n">effective_to</span> <span class="nb">DATE</span>
+<span class="p">);</span>
+
+<span class="c1">-- 정책 데이터 삽입</span>
+<span class="k">INSERT</span> <span class="k">INTO</span> <span class="nv">`project.security.row_access_policies`</span> <span class="k">VALUES</span>
+<span class="p">(</span><span class="s1">'analyst1@company.com'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'US'</span><span class="p">,</span> <span class="s1">'CA'</span><span class="p">],</span> <span class="p">[</span><span class="s1">'Sales'</span><span class="p">,</span> <span class="s1">'Marketing'</span><span class="p">],</span> <span class="s1">'STANDARD'</span><span class="p">,</span> <span class="s1">'2024-01-01'</span><span class="p">,</span> <span class="s1">'2024-12-31'</span><span class="p">),</span>
+<span class="p">(</span><span class="s1">'manager1@company.com'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'US'</span><span class="p">,</span> <span class="s1">'CA'</span><span class="p">,</span> <span class="s1">'EU'</span><span class="p">],</span> <span class="p">[</span><span class="s1">'Sales'</span><span class="p">,</span> <span class="s1">'Marketing'</span><span class="p">,</span> <span class="s1">'Support'</span><span class="p">],</span> <span class="s1">'ELEVATED'</span><span class="p">,</span> <span class="s1">'2024-01-01'</span><span class="p">,</span> <span class="s1">'2024-12-31'</span><span class="p">),</span>
+<span class="p">(</span><span class="s1">'admin1@company.com'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'US'</span><span class="p">,</span> <span class="s1">'CA'</span><span class="p">,</span> <span class="s1">'EU'</span><span class="p">,</span> <span class="s1">'APAC'</span><span class="p">],</span> <span class="p">[</span><span class="s1">'Sales'</span><span class="p">,</span> <span class="s1">'Marketing'</span><span class="p">,</span> <span class="s1">'Support'</span><span class="p">,</span> <span class="s1">'Engineering'</span><span class="p">],</span> <span class="s1">'FULL'</span><span class="p">,</span> <span class="s1">'2024-01-01'</span><span class="p">,</span> <span class="s1">'2024-12-31'</span><span class="p">);</span>
+
+<span class="c1">-- 2. 행 레벨 보안 함수 생성</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">FUNCTION</span> <span class="nv">`project.security.check_row_access`</span><span class="p">(</span>
+  <span class="n">user_region</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">user_department</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">data_sensitivity</span> <span class="n">STRING</span>
+<span class="p">)</span>
+<span class="k">RETURNS</span> <span class="nb">BOOL</span>
+<span class="k">LANGUAGE</span> <span class="k">SQL</span>
+<span class="k">AS</span> <span class="p">(</span>
+  <span class="k">EXISTS</span> <span class="p">(</span>
+    <span class="k">SELECT</span> <span class="mi">1</span> 
+    <span class="k">FROM</span> <span class="nv">`project.security.row_access_policies`</span> <span class="n">p</span>
+    <span class="k">WHERE</span> <span class="n">p</span><span class="p">.</span><span class="n">user_email</span> <span class="o">=</span> <span class="k">SESSION_USER</span><span class="p">()</span>
+      <span class="k">AND</span> <span class="n">user_region</span> <span class="k">IN</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">allowed_regions</span><span class="p">)</span>
+      <span class="k">AND</span> <span class="n">user_department</span> <span class="k">IN</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">allowed_departments</span><span class="p">)</span>
+      <span class="k">AND</span> <span class="p">(</span>
+        <span class="n">data_sensitivity</span> <span class="o">=</span> <span class="s1">'PUBLIC'</span> <span class="k">OR</span>
+        <span class="p">(</span><span class="n">data_sensitivity</span> <span class="o">=</span> <span class="s1">'INTERNAL'</span> <span class="k">AND</span> <span class="n">p</span><span class="p">.</span><span class="n">data_access_level</span> <span class="k">IN</span> <span class="p">(</span><span class="s1">'ELEVATED'</span><span class="p">,</span> <span class="s1">'FULL'</span><span class="p">))</span> <span class="k">OR</span>
+        <span class="p">(</span><span class="n">data_sensitivity</span> <span class="o">=</span> <span class="s1">'CONFIDENTIAL'</span> <span class="k">AND</span> <span class="n">p</span><span class="p">.</span><span class="n">data_access_level</span> <span class="o">=</span> <span class="s1">'FULL'</span><span class="p">)</span>
+      <span class="p">)</span>
+      <span class="k">AND</span> <span class="k">CURRENT_DATE</span><span class="p">()</span> <span class="k">BETWEEN</span> <span class="n">p</span><span class="p">.</span><span class="n">effective_from</span> <span class="k">AND</span> <span class="n">p</span><span class="p">.</span><span class="n">effective_to</span>
+  <span class="p">)</span>
+<span class="p">);</span>
+
+<span class="c1">-- 3. 행 필터 정책 적용</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">ROW</span> <span class="k">ACCESS</span> <span class="n">POLICY</span> <span class="n">regional_department_filter</span>
+<span class="k">ON</span> <span class="nv">`project.data.employee_records`</span>
+<span class="k">GRANT</span> <span class="k">TO</span> <span class="p">(</span><span class="s1">'group:all-users@company.com'</span><span class="p">)</span>
+<span class="n">FILTER</span> <span class="k">USING</span> <span class="p">(</span>
+  <span class="nv">`project.security.check_row_access`</span><span class="p">(</span><span class="n">region</span><span class="p">,</span> <span class="n">department</span><span class="p">,</span> <span class="n">sensitivity_level</span><span class="p">)</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="42-동적-행-레벨-보안">4.2 동적 행 레벨 보안</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 사용자별 동적 데이터 필터링</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">ROW</span> <span class="k">ACCESS</span> <span class="n">POLICY</span> <span class="n">user_data_filter</span>
+<span class="k">ON</span> <span class="nv">`project.data.user_transactions`</span>
+<span class="k">GRANT</span> <span class="k">TO</span> <span class="p">(</span><span class="s1">'group:analysts@company.com'</span><span class="p">)</span>
+<span class="n">FILTER</span> <span class="k">USING</span> <span class="p">(</span>
+  <span class="c1">-- 사용자는 자신의 데이터만 볼 수 있음</span>
+  <span class="n">user_id</span> <span class="k">IN</span> <span class="p">(</span>
+    <span class="k">SELECT</span> <span class="n">allowed_user_id</span> 
+    <span class="k">FROM</span> <span class="nv">`project.security.user_data_access`</span>
+    <span class="k">WHERE</span> <span class="n">analyst_email</span> <span class="o">=</span> <span class="k">SESSION_USER</span><span class="p">()</span>
+      <span class="k">AND</span> <span class="n">access_granted</span> <span class="o">=</span> <span class="k">true</span>
+      <span class="k">AND</span> <span class="k">CURRENT_DATE</span><span class="p">()</span> <span class="k">BETWEEN</span> <span class="n">start_date</span> <span class="k">AND</span> <span class="n">end_date</span>
+  <span class="p">)</span>
+<span class="p">);</span>
+
+<span class="c1">-- 시간 기반 접근 제한</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">ROW</span> <span class="k">ACCESS</span> <span class="n">POLICY</span> <span class="n">time_based_filter</span>  
+<span class="k">ON</span> <span class="nv">`project.data.real_time_events`</span>
+<span class="k">GRANT</span> <span class="k">TO</span> <span class="p">(</span><span class="s1">'group:business-users@company.com'</span><span class="p">)</span>
+<span class="n">FILTER</span> <span class="k">USING</span> <span class="p">(</span>
+  <span class="c1">-- 업무 시간에만 접근 가능</span>
+  <span class="k">EXTRACT</span><span class="p">(</span><span class="n">HOUR</span> <span class="k">FROM</span> <span class="n">CURRENT_DATETIME</span><span class="p">())</span> <span class="k">BETWEEN</span> <span class="mi">8</span> <span class="k">AND</span> <span class="mi">18</span>
+  <span class="k">AND</span> <span class="k">EXTRACT</span><span class="p">(</span><span class="n">DAYOFWEEK</span> <span class="k">FROM</span> <span class="k">CURRENT_DATE</span><span class="p">())</span> <span class="k">BETWEEN</span> <span class="mi">2</span> <span class="k">AND</span> <span class="mi">6</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="43-행-레벨-보안-관리">4.3 행 레벨 보안 관리</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 현재 적용된 행 접근 정책 확인</span>
+<span class="k">SELECT</span> 
+  <span class="n">row_access_policy_name</span><span class="p">,</span>
+  <span class="n">grantee_list</span><span class="p">,</span>
+  <span class="n">filter_predicate</span><span class="p">,</span>
+  <span class="n">creation_time</span><span class="p">,</span>
+  <span class="n">last_modified_time</span>
+<span class="k">FROM</span> <span class="nv">`project.data.INFORMATION_SCHEMA.ROW_ACCESS_POLICIES`</span>
+<span class="k">WHERE</span> <span class="k">table_name</span> <span class="o">=</span> <span class="s1">'sensitive_table'</span><span class="p">;</span>
+
+<span class="c1">-- 정책 비활성화</span>
+<span class="k">DROP</span> <span class="k">ROW</span> <span class="k">ACCESS</span> <span class="n">POLICY</span> <span class="n">IF</span> <span class="k">EXISTS</span> <span class="n">regional_department_filter</span>
+<span class="k">ON</span> <span class="nv">`project.data.employee_records`</span><span class="p">;</span>
+
+<span class="c1">-- 정책 수정</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">ROW</span> <span class="k">ACCESS</span> <span class="n">POLICY</span> <span class="n">updated_filter</span>
+<span class="k">ON</span> <span class="nv">`project.data.employee_records`</span>
+<span class="k">GRANT</span> <span class="k">TO</span> <span class="p">(</span><span class="s1">'group:hr-team@company.com'</span><span class="p">)</span>
+<span class="n">FILTER</span> <span class="k">USING</span> <span class="p">(</span>
+  <span class="n">department</span> <span class="k">IN</span> <span class="p">(</span><span class="s1">'HR'</span><span class="p">,</span> <span class="s1">'Legal'</span><span class="p">)</span> <span class="k">OR</span> 
+  <span class="n">employee_level</span> <span class="o">&gt;=</span> <span class="s1">'SENIOR'</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="5-컬럼-레벨-보안-cls">5. 컬럼 레벨 보안 (CLS)</h2>
+
+<h3 id="51-컬럼-레벨-보안-정책">5.1 컬럼 레벨 보안 정책</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 1. 민감한 데이터가 포함된 테이블 생성</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="nv">`project.hr.employee_data`</span> <span class="p">(</span>
+  <span class="n">employee_id</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">first_name</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">last_name</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">email</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">ssn</span> <span class="n">STRING</span><span class="p">,</span>           <span class="c1">-- 민감 정보</span>
+  <span class="n">salary</span> <span class="nb">NUMERIC</span><span class="p">,</span>       <span class="c1">-- 민감 정보  </span>
+  <span class="n">performance_rating</span> <span class="n">STRING</span><span class="p">,</span> <span class="c1">-- 민감 정보</span>
+  <span class="n">department</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">hire_date</span> <span class="nb">DATE</span><span class="p">,</span>
+  <span class="n">manager_id</span> <span class="n">STRING</span>
+<span class="p">);</span>
+
+<span class="c1">-- 2. 컬럼 접근 정책 생성</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">COLUMN</span> <span class="k">ACCESS</span> <span class="n">POLICY</span> <span class="n">pii_access_policy</span>
+<span class="k">ON</span> <span class="nv">`project.hr.employee_data`</span>
+<span class="k">FOR</span> <span class="n">COLUMNS</span> <span class="p">(</span><span class="n">ssn</span><span class="p">,</span> <span class="n">salary</span><span class="p">,</span> <span class="n">performance_rating</span><span class="p">)</span>
+<span class="k">GRANT</span> <span class="k">TO</span> <span class="p">(</span><span class="s1">'group:hr-managers@company.com'</span><span class="p">,</span> <span class="s1">'group:payroll@company.com'</span><span class="p">)</span>
+<span class="n">FILTER</span> <span class="k">USING</span> <span class="p">(</span>
+  <span class="c1">-- 추가 조건: 본인 데이터이거나 관리자인 경우</span>
+  <span class="n">employee_id</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="k">SELECT</span> <span class="n">emp_id</span> <span class="k">FROM</span> <span class="nv">`project.hr.user_mapping`</span> 
+    <span class="k">WHERE</span> <span class="n">email</span> <span class="o">=</span> <span class="k">SESSION_USER</span><span class="p">()</span>
+  <span class="p">)</span>
+  <span class="k">OR</span> 
+  <span class="k">SESSION_USER</span><span class="p">()</span> <span class="k">IN</span> <span class="p">(</span>
+    <span class="k">SELECT</span> <span class="n">manager_email</span> <span class="k">FROM</span> <span class="nv">`project.hr.managers`</span>
+    <span class="k">WHERE</span> <span class="n">department</span> <span class="o">=</span> <span class="p">(</span>
+      <span class="k">SELECT</span> <span class="n">dept</span> <span class="k">FROM</span> <span class="nv">`project.hr.employee_data`</span> <span class="n">e</span> 
+      <span class="k">WHERE</span> <span class="n">e</span><span class="p">.</span><span class="n">employee_id</span> <span class="o">=</span> <span class="n">employee_id</span>
+    <span class="p">)</span>
+  <span class="p">)</span>
+<span class="p">);</span>
+
+<span class="c1">-- 3. 일반 사용자용 뷰 생성 (민감 정보 마스킹)</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">VIEW</span> <span class="nv">`project.hr.employee_directory`</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">employee_id</span><span class="p">,</span>
+  <span class="n">first_name</span><span class="p">,</span>
+  <span class="n">last_name</span><span class="p">,</span>
+  <span class="k">CASE</span> 
+    <span class="k">WHEN</span> <span class="k">SESSION_USER</span><span class="p">()</span> <span class="k">IN</span> <span class="p">(</span>
+      <span class="k">SELECT</span> <span class="n">email</span> <span class="k">FROM</span> <span class="nv">`project.hr.authorized_users`</span> 
+      <span class="k">WHERE</span> <span class="n">access_level</span> <span class="o">&gt;=</span> <span class="s1">'MANAGER'</span>
+    <span class="p">)</span>
+    <span class="k">THEN</span> <span class="n">email</span>
+    <span class="k">ELSE</span> <span class="n">CONCAT</span><span class="p">(</span><span class="n">SUBSTR</span><span class="p">(</span><span class="n">email</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">'***@'</span><span class="p">,</span> 
+         <span class="n">SUBSTR</span><span class="p">(</span><span class="n">email</span><span class="p">,</span> <span class="n">STRPOS</span><span class="p">(</span><span class="n">email</span><span class="p">,</span> <span class="s1">'@'</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="k">LENGTH</span><span class="p">(</span><span class="n">email</span><span class="p">)))</span>
+  <span class="k">END</span> <span class="k">as</span> <span class="n">email</span><span class="p">,</span>
+  <span class="s1">'***-**-****'</span> <span class="k">as</span> <span class="n">ssn_masked</span><span class="p">,</span>  <span class="c1">-- SSN 마스킹</span>
+  <span class="k">CASE</span> 
+    <span class="k">WHEN</span> <span class="k">SESSION_USER</span><span class="p">()</span> <span class="k">IN</span> <span class="p">(</span><span class="k">SELECT</span> <span class="n">email</span> <span class="k">FROM</span> <span class="nv">`project.hr.salary_viewers`</span><span class="p">)</span>
+    <span class="k">THEN</span> <span class="k">CAST</span><span class="p">(</span><span class="n">salary</span> <span class="k">AS</span> <span class="n">STRING</span><span class="p">)</span>
+    <span class="k">ELSE</span> <span class="s1">'CONFIDENTIAL'</span>
+  <span class="k">END</span> <span class="k">as</span> <span class="n">salary_info</span><span class="p">,</span>
+  <span class="n">department</span><span class="p">,</span>
+  <span class="n">hire_date</span>
+<span class="k">FROM</span> <span class="nv">`project.hr.employee_data`</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="52-동적-데이터-마스킹">5.2 동적 데이터 마스킹</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- UDF를 활용한 동적 마스킹</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">FUNCTION</span> <span class="nv">`project.security.mask_pii`</span><span class="p">(</span>
+  <span class="k">data</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">data_type</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">user_role</span> <span class="n">STRING</span>
+<span class="p">)</span>
+<span class="k">RETURNS</span> <span class="n">STRING</span>
+<span class="k">LANGUAGE</span> <span class="k">SQL</span>
+<span class="k">AS</span> <span class="p">(</span>
+  <span class="k">CASE</span> 
+    <span class="k">WHEN</span> <span class="n">user_role</span> <span class="o">=</span> <span class="s1">'ADMIN'</span> <span class="k">THEN</span> <span class="k">data</span>
+    <span class="k">WHEN</span> <span class="n">data_type</span> <span class="o">=</span> <span class="s1">'EMAIL'</span> <span class="k">THEN</span> 
+      <span class="n">CONCAT</span><span class="p">(</span><span class="n">SUBSTR</span><span class="p">(</span><span class="k">data</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s1">'***@'</span><span class="p">,</span> <span class="n">SUBSTR</span><span class="p">(</span><span class="k">data</span><span class="p">,</span> <span class="n">STRPOS</span><span class="p">(</span><span class="k">data</span><span class="p">,</span> <span class="s1">'@'</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="k">LENGTH</span><span class="p">(</span><span class="k">data</span><span class="p">)))</span>
+    <span class="k">WHEN</span> <span class="n">data_type</span> <span class="o">=</span> <span class="s1">'PHONE'</span> <span class="k">THEN</span> 
+      <span class="n">CONCAT</span><span class="p">(</span><span class="s1">'***-***-'</span><span class="p">,</span> <span class="n">SUBSTR</span><span class="p">(</span><span class="k">data</span><span class="p">,</span> <span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="k">WHEN</span> <span class="n">data_type</span> <span class="o">=</span> <span class="s1">'SSN'</span> <span class="k">THEN</span> 
+      <span class="s1">'***-**-****'</span>
+    <span class="k">WHEN</span> <span class="n">data_type</span> <span class="o">=</span> <span class="s1">'CREDIT_CARD'</span> <span class="k">THEN</span> 
+      <span class="n">CONCAT</span><span class="p">(</span><span class="s1">'****-****-****-'</span><span class="p">,</span> <span class="n">SUBSTR</span><span class="p">(</span><span class="k">data</span><span class="p">,</span> <span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="k">ELSE</span> <span class="s1">'REDACTED'</span>
+  <span class="k">END</span>
+<span class="p">);</span>
+
+<span class="c1">-- 마스킹 적용 뷰</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">VIEW</span> <span class="nv">`project.public.customer_info`</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">customer_name</span><span class="p">,</span>
+  <span class="nv">`project.security.mask_pii`</span><span class="p">(</span>
+    <span class="n">email</span><span class="p">,</span> <span class="s1">'EMAIL'</span><span class="p">,</span> 
+    <span class="p">(</span><span class="k">SELECT</span> <span class="k">role</span> <span class="k">FROM</span> <span class="nv">`project.security.user_roles`</span> 
+     <span class="k">WHERE</span> <span class="n">user_email</span> <span class="o">=</span> <span class="k">SESSION_USER</span><span class="p">())</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">email</span><span class="p">,</span>
+  <span class="nv">`project.security.mask_pii`</span><span class="p">(</span>
+    <span class="n">phone</span><span class="p">,</span> <span class="s1">'PHONE'</span><span class="p">,</span>
+    <span class="p">(</span><span class="k">SELECT</span> <span class="k">role</span> <span class="k">FROM</span> <span class="nv">`project.security.user_roles`</span> 
+     <span class="k">WHERE</span> <span class="n">user_email</span> <span class="o">=</span> <span class="k">SESSION_USER</span><span class="p">())</span>
+  <span class="p">)</span> <span class="k">as</span> <span class="n">phone</span><span class="p">,</span>
+  <span class="n">registration_date</span>
+<span class="k">FROM</span> <span class="nv">`project.raw.customers`</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="53-조건부-컬럼-접근">5.3 조건부 컬럼 접근</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 지역/부서별 컬럼 접근 제한</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">VIEW</span> <span class="nv">`project.analytics.sales_data`</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">order_id</span><span class="p">,</span>
+  <span class="n">product_id</span><span class="p">,</span>
+  <span class="n">quantity</span><span class="p">,</span>
+  <span class="c1">-- 지역별 가격 정보 접근 제한</span>
+  <span class="k">CASE</span> 
+    <span class="k">WHEN</span> <span class="k">SESSION_USER</span><span class="p">()</span> <span class="k">IN</span> <span class="p">(</span>
+      <span class="k">SELECT</span> <span class="n">user_email</span> <span class="k">FROM</span> <span class="nv">`project.security.regional_access`</span>
+      <span class="k">WHERE</span> <span class="n">allowed_regions</span> <span class="k">LIKE</span> <span class="s1">'%'</span> <span class="o">||</span> 
+        <span class="p">(</span><span class="k">SELECT</span> <span class="n">region</span> <span class="k">FROM</span> <span class="nv">`project.raw.orders`</span> <span class="n">o</span> <span class="k">WHERE</span> <span class="n">o</span><span class="p">.</span><span class="n">order_id</span> <span class="o">=</span> <span class="n">order_id</span><span class="p">)</span> <span class="o">||</span> <span class="s1">'%'</span>
+    <span class="p">)</span>
+    <span class="k">THEN</span> <span class="n">price</span>
+    <span class="k">ELSE</span> <span class="k">NULL</span>
+  <span class="k">END</span> <span class="k">as</span> <span class="n">price</span><span class="p">,</span>
+  <span class="c1">-- 부서별 고객 정보 접근 제한  </span>
+  <span class="k">CASE</span>
+    <span class="k">WHEN</span> <span class="k">SESSION_USER</span><span class="p">()</span> <span class="k">IN</span> <span class="p">(</span>
+      <span class="k">SELECT</span> <span class="n">user_email</span> <span class="k">FROM</span> <span class="nv">`project.security.department_access`</span>
+      <span class="k">WHERE</span> <span class="n">department</span> <span class="k">IN</span> <span class="p">(</span><span class="s1">'Sales'</span><span class="p">,</span> <span class="s1">'Marketing'</span><span class="p">,</span> <span class="s1">'Customer Service'</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="k">THEN</span> <span class="n">customer_id</span>
+    <span class="k">ELSE</span> <span class="s1">'REDACTED'</span>
+  <span class="k">END</span> <span class="k">as</span> <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">order_date</span>
+<span class="k">FROM</span> <span class="nv">`project.raw.orders`</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="6-데이터-분류-및-태깅">6. 데이터 분류 및 태깅</h2>
+
+<h3 id="61-자동-데이터-분류-설정">6.1 자동 데이터 분류 설정</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Data Loss Prevention (DLP) API 활성화</span>
+gcloud services <span class="nb">enable </span>dlp.googleapis.com
+
+<span class="c"># 데이터 분류 스캔 작업 생성</span>
+<span class="nb">cat</span> <span class="o">&gt;</span> dlp_bigquery_scan.json <span class="o">&lt;&lt;</span> <span class="no">EOF</span><span class="sh">
+{
+  "parent": "projects/PROJECT_ID/locations/LOCATION",
+  "inspectJob": {
+    "storageConfig": {
+      "bigQueryOptions": {
+        "tableReference": {
+          "projectId": "PROJECT_ID",
+          "datasetId": "DATASET_ID",
+          "tableId": "TABLE_ID"
+        }
+      }
+    },
+    "inspectConfig": {
+      "infoTypes": [
+        {"name": "EMAIL_ADDRESS"},
+        {"name": "PHONE_NUMBER"}, 
+        {"name": "CREDIT_CARD_NUMBER"},
+        {"name": "US_SOCIAL_SECURITY_NUMBER"},
+        {"name": "PERSON_NAME"}
+      ],
+      "minLikelihood": "LIKELY",
+      "limits": {
+        "maxFindingsPerRequest": 1000
+      }
+    }
+  }
+}
+</span><span class="no">EOF
+
+</span>gcloud dlp <span class="nb">jobs </span>create PROJECT_ID dlp_bigquery_scan.json
+</code></pre></div></div>
+
+<h3 id="62-수동-데이터-분류-및-태깅">6.2 수동 데이터 분류 및 태깅</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 테이블 라벨을 사용한 분류</span>
+<span class="k">ALTER</span> <span class="k">TABLE</span> <span class="nv">`project.dataset.table_name`</span>
+<span class="k">SET</span> <span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="nv">"data_classification"</span><span class="p">,</span> <span class="nv">"confidential"</span><span class="p">),</span>
+    <span class="p">(</span><span class="nv">"data_category"</span><span class="p">,</span> <span class="nv">"pii"</span><span class="p">),</span>
+    <span class="p">(</span><span class="nv">"retention_period"</span><span class="p">,</span> <span class="nv">"7_years"</span><span class="p">),</span>
+    <span class="p">(</span><span class="nv">"compliance"</span><span class="p">,</span> <span class="nv">"gdpr"</span><span class="p">),</span>
+    <span class="p">(</span><span class="nv">"owner"</span><span class="p">,</span> <span class="nv">"data_team"</span><span class="p">)</span>
+  <span class="p">]</span>
+<span class="p">);</span>
+
+<span class="c1">-- 컬럼 설명을 통한 분류 정보 제공</span>
+<span class="k">ALTER</span> <span class="k">TABLE</span> <span class="nv">`project.dataset.customers`</span>
+<span class="k">ALTER</span> <span class="k">COLUMN</span> <span class="n">email</span> <span class="k">SET</span> <span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="n">description</span> <span class="o">=</span> <span class="nv">"Customer email address - PII:EMAIL - GDPR:YES - Retention:7years"</span>
+<span class="p">);</span>
+
+<span class="k">ALTER</span> <span class="k">TABLE</span> <span class="nv">`project.dataset.customers`</span>  
+<span class="k">ALTER</span> <span class="k">COLUMN</span> <span class="n">ssn</span> <span class="k">SET</span> <span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="n">description</span> <span class="o">=</span> <span class="nv">"Social Security Number - PII:SSN - Classification:CONFIDENTIAL - Access:HR_ONLY"</span>
+<span class="p">);</span>
+
+<span class="c1">-- 메타데이터 쿼리로 분류 정보 확인</span>
+<span class="k">SELECT</span> 
+  <span class="k">table_name</span><span class="p">,</span>
+  <span class="k">column_name</span><span class="p">,</span>
+  <span class="n">data_type</span><span class="p">,</span>
+  <span class="n">description</span><span class="p">,</span>
+  <span class="n">REGEXP_EXTRACT</span><span class="p">(</span><span class="n">description</span><span class="p">,</span> <span class="n">r</span><span class="s1">'PII:(</span><span class="se">\w</span><span class="s1">+)'</span><span class="p">)</span> <span class="k">as</span> <span class="n">pii_type</span><span class="p">,</span>
+  <span class="n">REGEXP_EXTRACT</span><span class="p">(</span><span class="n">description</span><span class="p">,</span> <span class="n">r</span><span class="s1">'Classification:(</span><span class="se">\w</span><span class="s1">+)'</span><span class="p">)</span> <span class="k">as</span> <span class="n">classification</span><span class="p">,</span>
+  <span class="n">REGEXP_EXTRACT</span><span class="p">(</span><span class="n">description</span><span class="p">,</span> <span class="n">r</span><span class="s1">'Access:(</span><span class="se">\w</span><span class="s1">+)'</span><span class="p">)</span> <span class="k">as</span> <span class="n">access_level</span>
+<span class="k">FROM</span> <span class="nv">`project.dataset.INFORMATION_SCHEMA.COLUMNS`</span>
+<span class="k">WHERE</span> <span class="k">table_name</span> <span class="o">=</span> <span class="s1">'customers'</span>
+  <span class="k">AND</span> <span class="n">description</span> <span class="k">LIKE</span> <span class="s1">'%PII:%'</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="63-데이터-거버넌스-정책">6.3 데이터 거버넌스 정책</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 데이터 분류별 보존 정책</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">PROCEDURE</span> <span class="nv">`project.governance.apply_retention_policy`</span><span class="p">()</span>
+<span class="k">BEGIN</span>
+  <span class="c1">-- PII 데이터는 7년 후 자동 삭제</span>
+  <span class="k">DECLARE</span> <span class="n">retention_query</span> <span class="n">STRING</span><span class="p">;</span>
+  
+  <span class="k">FOR</span> <span class="n">record</span> <span class="k">IN</span> <span class="p">(</span>
+    <span class="k">SELECT</span> <span class="n">table_schema</span><span class="p">,</span> <span class="k">table_name</span>
+    <span class="k">FROM</span> <span class="nv">`project.INFORMATION_SCHEMA.TABLES`</span> <span class="n">t</span>
+    <span class="k">JOIN</span> <span class="nv">`project.INFORMATION_SCHEMA.TABLE_OPTIONS`</span> <span class="n">o</span>
+      <span class="k">ON</span> <span class="n">t</span><span class="p">.</span><span class="n">table_schema</span> <span class="o">=</span> <span class="n">o</span><span class="p">.</span><span class="n">table_schema</span> 
+      <span class="k">AND</span> <span class="n">t</span><span class="p">.</span><span class="k">table_name</span> <span class="o">=</span> <span class="n">o</span><span class="p">.</span><span class="k">table_name</span>
+    <span class="k">WHERE</span> <span class="n">o</span><span class="p">.</span><span class="n">option_name</span> <span class="o">=</span> <span class="s1">'labels'</span>
+      <span class="k">AND</span> <span class="n">o</span><span class="p">.</span><span class="n">option_value</span> <span class="k">LIKE</span> <span class="s1">'%"data_category":"pii"%'</span>
+  <span class="p">)</span>
+  <span class="k">DO</span>
+    <span class="k">SET</span> <span class="n">retention_query</span> <span class="o">=</span> <span class="n">FORMAT</span><span class="p">(</span>
+      <span class="nv">"ALTER TABLE `%s.%s` SET OPTIONS (partition_expiration_days = %d)"</span><span class="p">,</span>
+      <span class="n">record</span><span class="p">.</span><span class="n">table_schema</span><span class="p">,</span> 
+      <span class="n">record</span><span class="p">.</span><span class="k">table_name</span><span class="p">,</span>
+      <span class="mi">365</span> <span class="o">*</span> <span class="mi">7</span>  <span class="c1">-- 7년</span>
+    <span class="p">);</span>
+    <span class="k">EXECUTE</span> <span class="k">IMMEDIATE</span> <span class="n">retention_query</span><span class="p">;</span>
+  <span class="k">END</span> <span class="k">FOR</span><span class="p">;</span>
+<span class="k">END</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="7-암호화-및-키-관리">7. 암호화 및 키 관리</h2>
+
+<h3 id="71-고객-관리형-암호화-키-cmek">7.1 고객 관리형 암호화 키 (CMEK)</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># KMS 키 링 생성</span>
+gcloud kms keyrings create bigquery-keyring <span class="se">\</span>
+  <span class="nt">--location</span><span class="o">=</span>global
+
+<span class="c"># 암호화 키 생성</span>
+gcloud kms keys create bigquery-key <span class="se">\</span>
+  <span class="nt">--location</span><span class="o">=</span>global <span class="se">\</span>
+  <span class="nt">--keyring</span><span class="o">=</span>bigquery-keyring <span class="se">\</span>
+  <span class="nt">--purpose</span><span class="o">=</span>encryption
+
+<span class="c"># BigQuery 서비스 계정에 키 사용 권한 부여</span>
+<span class="nv">PROJECT_NUMBER</span><span class="o">=</span><span class="si">$(</span>gcloud projects describe PROJECT_ID <span class="nt">--format</span><span class="o">=</span><span class="s2">"value(projectNumber)"</span><span class="si">)</span>
+gcloud kms keys add-iam-policy-binding bigquery-key <span class="se">\</span>
+  <span class="nt">--location</span><span class="o">=</span>global <span class="se">\</span>
+  <span class="nt">--keyring</span><span class="o">=</span>bigquery-keyring <span class="se">\</span>
+  <span class="nt">--member</span><span class="o">=</span><span class="s2">"serviceAccount:bq-</span><span class="nv">$PROJECT_NUMBER</span><span class="s2">@bigquery-encryption.iam.gserviceaccount.com"</span> <span class="se">\</span>
+  <span class="nt">--role</span><span class="o">=</span><span class="s2">"roles/cloudkms.cryptoKeyEncrypterDecrypter"</span>
+</code></pre></div></div>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- CMEK로 암호화된 데이터세트 생성</span>
+<span class="k">CREATE</span> <span class="k">SCHEMA</span> <span class="nv">`project.encrypted_dataset`</span>
+<span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="k">location</span> <span class="o">=</span> <span class="nv">"US"</span><span class="p">,</span>
+  <span class="n">default_kms_key_name</span> <span class="o">=</span> <span class="nv">"projects/PROJECT_ID/locations/global/keyRings/bigquery-keyring/cryptoKeys/bigquery-key"</span>
+<span class="p">);</span>
+
+<span class="c1">-- CMEK로 암호화된 테이블 생성</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="nv">`project.encrypted_dataset.sensitive_data`</span> <span class="p">(</span>
+  <span class="n">id</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">encrypted_data</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">created_at</span> <span class="nb">TIMESTAMP</span>
+<span class="p">)</span>
+<span class="k">OPTIONS</span> <span class="p">(</span>
+  <span class="n">kms_key_name</span> <span class="o">=</span> <span class="nv">"projects/PROJECT_ID/locations/global/keyRings/bigquery-keyring/cryptoKeys/bigquery-key"</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="72-어플리케이션-레벨-암호화">7.2 어플리케이션 레벨 암호화</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- UDF를 사용한 필드 레벨 암호화</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">FUNCTION</span> <span class="nv">`project.security.encrypt_pii`</span><span class="p">(</span>
+  <span class="n">plaintext</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">key_name</span> <span class="n">STRING</span>
+<span class="p">)</span>
+<span class="k">RETURNS</span> <span class="n">STRING</span>
+<span class="k">LANGUAGE</span> <span class="k">SQL</span>
+<span class="k">AS</span> <span class="p">(</span>
+  <span class="c1">-- 실제 구현에서는 외부 KMS 서비스 호출</span>
+  <span class="c1">-- 여기서는 예시를 위한 간단한 해싱</span>
+  <span class="n">TO_BASE64</span><span class="p">(</span><span class="n">SHA256</span><span class="p">(</span><span class="n">CONCAT</span><span class="p">(</span><span class="n">plaintext</span><span class="p">,</span> <span class="n">key_name</span><span class="p">)))</span>
+<span class="p">);</span>
+
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">FUNCTION</span> <span class="nv">`project.security.decrypt_pii`</span><span class="p">(</span>
+  <span class="n">ciphertext</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">key_name</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">authorized_user</span> <span class="n">STRING</span>  
+<span class="p">)</span>
+<span class="k">RETURNS</span> <span class="n">STRING</span>
+<span class="k">LANGUAGE</span> <span class="k">SQL</span>  
+<span class="k">AS</span> <span class="p">(</span>
+  <span class="c1">-- 권한 확인 후 복호화</span>
+  <span class="k">CASE</span> 
+    <span class="k">WHEN</span> <span class="k">SESSION_USER</span><span class="p">()</span> <span class="o">=</span> <span class="n">authorized_user</span> <span class="k">THEN</span> 
+      <span class="c1">-- 실제 복호화 로직 (KMS 호출)</span>
+      <span class="n">CONCAT</span><span class="p">(</span><span class="s1">'DECRYPTED:'</span><span class="p">,</span> <span class="n">ciphertext</span><span class="p">)</span>
+    <span class="k">ELSE</span> <span class="s1">'ACCESS_DENIED'</span>
+  <span class="k">END</span>
+<span class="p">);</span>
+
+<span class="c1">-- 암호화된 데이터 삽입</span>
+<span class="k">INSERT</span> <span class="k">INTO</span> <span class="nv">`project.secure.customers`</span> <span class="p">(</span>
+  <span class="n">customer_id</span><span class="p">,</span>
+  <span class="n">encrypted_email</span><span class="p">,</span>
+  <span class="n">encrypted_phone</span>
+<span class="p">)</span> <span class="k">VALUES</span> <span class="p">(</span>
+  <span class="s1">'CUST001'</span><span class="p">,</span>
+  <span class="nv">`project.security.encrypt_pii`</span><span class="p">(</span><span class="s1">'user@example.com'</span><span class="p">,</span> <span class="s1">'email_key'</span><span class="p">),</span>
+  <span class="nv">`project.security.encrypt_pii`</span><span class="p">(</span><span class="s1">'555-1234'</span><span class="p">,</span> <span class="s1">'phone_key'</span><span class="p">)</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="73-키-회전-및-관리">7.3 키 회전 및 관리</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 키 버전 생성 (회전)</span>
+gcloud kms keys versions create <span class="se">\</span>
+  <span class="nt">--location</span><span class="o">=</span>global <span class="se">\</span>
+  <span class="nt">--keyring</span><span class="o">=</span>bigquery-keyring <span class="se">\</span>
+  <span class="nt">--key</span><span class="o">=</span>bigquery-key
+
+<span class="c"># 키 회전 자동화 스케줄 설정</span>
+gcloud kms keys update bigquery-key <span class="se">\</span>
+  <span class="nt">--location</span><span class="o">=</span>global <span class="se">\</span>
+  <span class="nt">--keyring</span><span class="o">=</span>bigquery-keyring <span class="se">\</span>
+  <span class="nt">--rotation-period</span><span class="o">=</span>90d <span class="se">\</span>
+  <span class="nt">--next-rotation-time</span><span class="o">=</span>2024-04-01T00:00:00Z
+
+<span class="c"># 키 사용량 모니터링</span>
+gcloud logging <span class="nb">read</span> <span class="s1">'resource.type="bigquery_dataset" AND 
+  protoPayload.methodName="google.cloud.bigquery.v2.TableService.GetTable" AND
+  protoPayload.resourceName=~"encrypted_dataset"'</span> <span class="se">\</span>
+  <span class="nt">--limit</span><span class="o">=</span>50 <span class="se">\</span>
+  <span class="nt">--format</span><span class="o">=</span><span class="s2">"table(timestamp,protoPayload.authenticationInfo.principalEmail)"</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="8-감사-로그-및-모니터링">8. 감사 로그 및 모니터링</h2>
+
+<h3 id="81-bigquery-감사-로그-설정">8.1 BigQuery 감사 로그 설정</h3>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># audit_policy.yaml</span>
+<span class="na">auditConfigs</span><span class="pi">:</span>
+<span class="pi">-</span> <span class="na">service</span><span class="pi">:</span> <span class="s">bigquery.googleapis.com</span>
+  <span class="na">auditLogConfigs</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">logType</span><span class="pi">:</span> <span class="s">DATA_READ</span>
+    <span class="na">exemptedMembers</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="s">serviceAccount:monitoring@project.iam.gserviceaccount.com</span>
+  <span class="pi">-</span> <span class="na">logType</span><span class="pi">:</span> <span class="s">DATA_WRITE</span>
+  <span class="pi">-</span> <span class="na">logType</span><span class="pi">:</span> <span class="s">ADMIN_READ</span>
+</code></pre></div></div>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 감사 정책 적용</span>
+gcloud projects set-iam-policy PROJECT_ID audit_policy.yaml
+</code></pre></div></div>
+
+<h3 id="82-실시간-보안-모니터링">8.2 실시간 보안 모니터링</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 의심스러운 활동 탐지 쿼리</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">VIEW</span> <span class="nv">`project.security.suspicious_activity`</span> <span class="k">AS</span>
+<span class="k">WITH</span> <span class="n">query_stats</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">protopayload_auditlog</span><span class="p">.</span><span class="n">authenticationInfo</span><span class="p">.</span><span class="n">principalEmail</span> <span class="k">as</span> <span class="n">user_email</span><span class="p">,</span>
+    <span class="n">protopayload_auditlog</span><span class="p">.</span><span class="n">resourceName</span> <span class="k">as</span> <span class="n">resource</span><span class="p">,</span>
+    <span class="n">protopayload_auditlog</span><span class="p">.</span><span class="n">methodName</span> <span class="k">as</span> <span class="k">method</span><span class="p">,</span>
+    <span class="n">protopayload_auditlog</span><span class="p">.</span><span class="n">requestMetadata</span><span class="p">.</span><span class="n">callerIp</span> <span class="k">as</span> <span class="n">ip_address</span><span class="p">,</span>
+    <span class="nb">TIMESTAMP</span><span class="p">(</span><span class="n">receiveTimestamp</span><span class="p">)</span> <span class="k">as</span> <span class="n">event_time</span><span class="p">,</span>
+    <span class="c1">-- JSON 추출을 통한 쿼리 정보</span>
+    <span class="n">JSON_EXTRACT_SCALAR</span><span class="p">(</span><span class="n">protopayload_auditlog</span><span class="p">.</span><span class="n">servicedata_v1_bigquery</span><span class="p">.</span><span class="n">jobCompletedEvent</span><span class="p">.</span><span class="n">job</span><span class="p">.</span><span class="n">jobConfiguration</span><span class="p">.</span><span class="n">query</span><span class="p">.</span><span class="n">query</span><span class="p">)</span> <span class="k">as</span> <span class="n">query_text</span>
+  <span class="k">FROM</span> <span class="nv">`project.logs.cloudaudit_googleapis_com_data_access`</span>
+  <span class="k">WHERE</span> <span class="nb">DATE</span><span class="p">(</span><span class="nb">TIMESTAMP</span><span class="p">(</span><span class="n">receiveTimestamp</span><span class="p">))</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">7</span> <span class="k">DAY</span><span class="p">)</span>
+    <span class="k">AND</span> <span class="n">protopayload_auditlog</span><span class="p">.</span><span class="n">serviceName</span> <span class="o">=</span> <span class="s1">'bigquery.googleapis.com'</span>
+    <span class="k">AND</span> <span class="n">protopayload_auditlog</span><span class="p">.</span><span class="n">methodName</span> <span class="o">=</span> <span class="s1">'jobservice.jobcompleted'</span>
+<span class="p">),</span>
+<span class="n">anomaly_detection</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">user_email</span><span class="p">,</span>
+    <span class="n">resource</span><span class="p">,</span>
+    <span class="n">ip_address</span><span class="p">,</span>
+    <span class="n">event_time</span><span class="p">,</span>
+    <span class="n">query_text</span><span class="p">,</span>
+    <span class="c1">-- 이상 징후 탐지</span>
+    <span class="k">CASE</span> 
+      <span class="k">WHEN</span> <span class="n">query_text</span> <span class="k">LIKE</span> <span class="s1">'%SELECT *%'</span> 
+           <span class="k">AND</span> <span class="n">REGEXP_CONTAINS</span><span class="p">(</span><span class="n">resource</span><span class="p">,</span> <span class="n">r</span><span class="s1">'sensitive|pii|confidential'</span><span class="p">)</span> <span class="k">THEN</span> <span class="s1">'BULK_PII_ACCESS'</span>
+      <span class="k">WHEN</span> <span class="k">EXTRACT</span><span class="p">(</span><span class="n">HOUR</span> <span class="k">FROM</span> <span class="n">event_time</span><span class="p">)</span> <span class="k">NOT</span> <span class="k">BETWEEN</span> <span class="mi">6</span> <span class="k">AND</span> <span class="mi">22</span> <span class="k">THEN</span> <span class="s1">'OFF_HOURS_ACCESS'</span>
+      <span class="k">WHEN</span> <span class="n">REGEXP_CONTAINS</span><span class="p">(</span><span class="n">query_text</span><span class="p">,</span> <span class="n">r</span><span class="s1">'DROP|DELETE|TRUNCATE'</span><span class="p">)</span> 
+           <span class="k">AND</span> <span class="n">user_email</span> <span class="k">NOT</span> <span class="k">LIKE</span> <span class="s1">'%admin%'</span> <span class="k">THEN</span> <span class="s1">'UNAUTHORIZED_MODIFICATION'</span>
+      <span class="k">WHEN</span> <span class="k">LENGTH</span><span class="p">(</span><span class="n">query_text</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">10000</span> <span class="k">THEN</span> <span class="s1">'COMPLEX_QUERY'</span>
+    <span class="k">END</span> <span class="k">as</span> <span class="n">anomaly_type</span>
+  <span class="k">FROM</span> <span class="n">query_stats</span>
+<span class="p">),</span>
+<span class="n">ip_analysis</span> <span class="k">AS</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">user_email</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">ip_address</span><span class="p">)</span> <span class="k">as</span> <span class="n">unique_ips</span><span class="p">,</span>
+    <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_queries</span><span class="p">,</span>
+    <span class="n">ARRAY_AGG</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">ip_address</span> <span class="k">ORDER</span> <span class="k">BY</span> <span class="n">ip_address</span><span class="p">)</span> <span class="k">as</span> <span class="n">ip_list</span>
+  <span class="k">FROM</span> <span class="n">query_stats</span>
+  <span class="k">WHERE</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">event_time</span><span class="p">)</span> <span class="o">=</span> <span class="k">CURRENT_DATE</span><span class="p">()</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="n">user_email</span>
+  <span class="k">HAVING</span> <span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span> <span class="n">ip_address</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">3</span>  <span class="c1">-- 하루에 3개 이상 IP 사용</span>
+<span class="p">)</span>
+<span class="k">SELECT</span> 
+  <span class="n">a</span><span class="p">.</span><span class="n">user_email</span><span class="p">,</span>
+  <span class="n">a</span><span class="p">.</span><span class="n">event_time</span><span class="p">,</span>
+  <span class="n">a</span><span class="p">.</span><span class="n">anomaly_type</span><span class="p">,</span>
+  <span class="n">a</span><span class="p">.</span><span class="n">resource</span><span class="p">,</span>
+  <span class="n">a</span><span class="p">.</span><span class="n">ip_address</span><span class="p">,</span>
+  <span class="n">a</span><span class="p">.</span><span class="n">query_text</span><span class="p">,</span>
+  <span class="n">i</span><span class="p">.</span><span class="n">unique_ips</span><span class="p">,</span>
+  <span class="n">i</span><span class="p">.</span><span class="n">ip_list</span>
+<span class="k">FROM</span> <span class="n">anomaly_detection</span> <span class="n">a</span>
+<span class="k">LEFT</span> <span class="k">JOIN</span> <span class="n">ip_analysis</span> <span class="n">i</span> <span class="k">ON</span> <span class="n">a</span><span class="p">.</span><span class="n">user_email</span> <span class="o">=</span> <span class="n">i</span><span class="p">.</span><span class="n">user_email</span>
+<span class="k">WHERE</span> <span class="n">a</span><span class="p">.</span><span class="n">anomaly_type</span> <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+<span class="k">ORDER</span> <span class="k">BY</span> <span class="n">a</span><span class="p">.</span><span class="n">event_time</span> <span class="k">DESC</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="83-알림-및-대응-자동화">8.3 알림 및 대응 자동화</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 보안 이벤트 알림 프로시저</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">PROCEDURE</span> <span class="nv">`project.security.security_alert_handler`</span><span class="p">(</span>
+  <span class="n">alert_type</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">user_email</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">resource_name</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">severity</span> <span class="n">STRING</span>
+<span class="p">)</span>
+<span class="k">BEGIN</span>
+  <span class="c1">-- 보안 이벤트 로그 기록</span>
+  <span class="k">INSERT</span> <span class="k">INTO</span> <span class="nv">`project.security.security_events`</span> <span class="p">(</span>
+    <span class="n">event_time</span><span class="p">,</span>
+    <span class="n">alert_type</span><span class="p">,</span>
+    <span class="n">user_email</span><span class="p">,</span>
+    <span class="n">resource_name</span><span class="p">,</span>
+    <span class="n">severity</span><span class="p">,</span>
+    <span class="n">status</span>
+  <span class="p">)</span> <span class="k">VALUES</span> <span class="p">(</span>
+    <span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span>
+    <span class="n">alert_type</span><span class="p">,</span>
+    <span class="n">user_email</span><span class="p">,</span>
+    <span class="n">resource_name</span><span class="p">,</span>
+    <span class="n">severity</span><span class="p">,</span>
+    <span class="s1">'DETECTED'</span>
+  <span class="p">);</span>
+  
+  <span class="c1">-- 심각도별 자동 대응</span>
+  <span class="n">IF</span> <span class="n">severity</span> <span class="o">=</span> <span class="s1">'CRITICAL'</span> <span class="k">THEN</span>
+    <span class="c1">-- 사용자 계정 임시 비활성화 (외부 API 호출 필요)</span>
+    <span class="k">CALL</span> <span class="nv">`project.security.disable_user_access`</span><span class="p">(</span><span class="n">user_email</span><span class="p">);</span>
+    
+    <span class="c1">-- 즉시 알림 발송</span>
+    <span class="k">CALL</span> <span class="nv">`project.notifications.send_immediate_alert`</span><span class="p">(</span>
+      <span class="n">CONCAT</span><span class="p">(</span><span class="s1">'CRITICAL SECURITY ALERT: '</span><span class="p">,</span> <span class="n">alert_type</span><span class="p">),</span>
+      <span class="n">CONCAT</span><span class="p">(</span><span class="s1">'User: '</span><span class="p">,</span> <span class="n">user_email</span><span class="p">,</span> <span class="s1">' Resource: '</span><span class="p">,</span> <span class="n">resource_name</span><span class="p">)</span>
+    <span class="p">);</span>
+    
+  <span class="n">ELSEIF</span> <span class="n">severity</span> <span class="o">=</span> <span class="s1">'HIGH'</span> <span class="k">THEN</span>  
+    <span class="c1">-- 추가 인증 요구</span>
+    <span class="k">CALL</span> <span class="nv">`project.security.require_additional_auth`</span><span class="p">(</span><span class="n">user_email</span><span class="p">);</span>
+    
+  <span class="k">END</span> <span class="n">IF</span><span class="p">;</span>
+<span class="k">END</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="9-개인정보-보호-privacy">9. 개인정보 보호 (Privacy)</h2>
+
+<h3 id="91-gdpr-준수를-위한-데이터-처리">9.1 GDPR 준수를 위한 데이터 처리</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 개인정보 식별 및 분류</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">VIEW</span> <span class="nv">`project.privacy.gdpr_data_inventory`</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">table_schema</span><span class="p">,</span>
+  <span class="k">table_name</span><span class="p">,</span>
+  <span class="k">column_name</span><span class="p">,</span>
+  <span class="n">data_type</span><span class="p">,</span>
+  <span class="c1">-- PII 유형 분류</span>
+  <span class="k">CASE</span> 
+    <span class="k">WHEN</span> <span class="k">column_name</span> <span class="k">LIKE</span> <span class="s1">'%email%'</span> <span class="k">THEN</span> <span class="s1">'EMAIL'</span>
+    <span class="k">WHEN</span> <span class="k">column_name</span> <span class="k">LIKE</span> <span class="s1">'%phone%'</span> <span class="k">THEN</span> <span class="s1">'PHONE'</span> 
+    <span class="k">WHEN</span> <span class="k">column_name</span> <span class="k">LIKE</span> <span class="s1">'%address%'</span> <span class="k">THEN</span> <span class="s1">'ADDRESS'</span>
+    <span class="k">WHEN</span> <span class="k">column_name</span> <span class="k">LIKE</span> <span class="s1">'%name%'</span> <span class="k">THEN</span> <span class="s1">'NAME'</span>
+    <span class="k">WHEN</span> <span class="k">column_name</span> <span class="k">LIKE</span> <span class="s1">'%ssn%'</span> <span class="k">THEN</span> <span class="s1">'SSN'</span>
+    <span class="k">WHEN</span> <span class="k">column_name</span> <span class="k">LIKE</span> <span class="s1">'%birth%'</span> <span class="k">THEN</span> <span class="s1">'BIRTH_DATE'</span>
+  <span class="k">END</span> <span class="k">as</span> <span class="n">pii_type</span><span class="p">,</span>
+  <span class="c1">-- GDPR 관련 처리 근거</span>
+  <span class="n">REGEXP_EXTRACT</span><span class="p">(</span><span class="n">description</span><span class="p">,</span> <span class="n">r</span><span class="s1">'GDPR_BASIS:(</span><span class="se">\w</span><span class="s1">+)'</span><span class="p">)</span> <span class="k">as</span> <span class="n">processing_basis</span><span class="p">,</span>
+  <span class="n">REGEXP_EXTRACT</span><span class="p">(</span><span class="n">description</span><span class="p">,</span> <span class="n">r</span><span class="s1">'RETENTION:(</span><span class="se">\w</span><span class="s1">+)'</span><span class="p">)</span> <span class="k">as</span> <span class="n">retention_period</span>
+<span class="k">FROM</span> <span class="nv">`project.INFORMATION_SCHEMA.COLUMNS`</span>
+<span class="k">WHERE</span> <span class="n">table_schema</span> <span class="k">NOT</span> <span class="k">IN</span> <span class="p">(</span><span class="s1">'INFORMATION_SCHEMA'</span><span class="p">,</span> <span class="s1">'logs'</span><span class="p">)</span>
+  <span class="k">AND</span> <span class="p">(</span><span class="k">column_name</span> <span class="k">LIKE</span> <span class="s1">'%email%'</span> 
+       <span class="k">OR</span> <span class="k">column_name</span> <span class="k">LIKE</span> <span class="s1">'%phone%'</span>
+       <span class="k">OR</span> <span class="k">column_name</span> <span class="k">LIKE</span> <span class="s1">'%address%'</span>
+       <span class="k">OR</span> <span class="k">column_name</span> <span class="k">LIKE</span> <span class="s1">'%name%'</span>
+       <span class="k">OR</span> <span class="k">column_name</span> <span class="k">LIKE</span> <span class="s1">'%ssn%'</span>
+       <span class="k">OR</span> <span class="k">column_name</span> <span class="k">LIKE</span> <span class="s1">'%birth%'</span>
+       <span class="k">OR</span> <span class="n">description</span> <span class="k">LIKE</span> <span class="s1">'%PII%'</span><span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="92-데이터-주체-권리-지원">9.2 데이터 주체 권리 지원</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 개인정보 접근 권리 (Right to Access)</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">PROCEDURE</span> <span class="nv">`project.privacy.export_user_data`</span><span class="p">(</span>
+  <span class="n">user_identifier</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">request_id</span> <span class="n">STRING</span>
+<span class="p">)</span>
+<span class="k">BEGIN</span>
+  <span class="k">DECLARE</span> <span class="n">export_query</span> <span class="n">STRING</span><span class="p">;</span>
+  <span class="k">DECLARE</span> <span class="n">table_list</span> <span class="n">ARRAY</span><span class="o">&lt;</span><span class="n">STRING</span><span class="o">&gt;</span><span class="p">;</span>
+  
+  <span class="c1">-- 개인정보가 포함된 모든 테이블 식별</span>
+  <span class="k">SET</span> <span class="n">table_list</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="k">SELECT</span> <span class="n">ARRAY_AGG</span><span class="p">(</span><span class="n">CONCAT</span><span class="p">(</span><span class="n">table_schema</span><span class="p">,</span> <span class="s1">'.'</span><span class="p">,</span> <span class="k">table_name</span><span class="p">))</span>
+    <span class="k">FROM</span> <span class="nv">`project.privacy.gdpr_data_inventory`</span>
+    <span class="k">WHERE</span> <span class="n">pii_type</span> <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+  <span class="p">);</span>
+  
+  <span class="c1">-- 사용자 데이터 추출 및 JSON 형태로 저장</span>
+  <span class="k">FOR</span> <span class="k">table_name</span> <span class="k">IN</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">table_list</span><span class="p">)</span> <span class="k">DO</span>
+    <span class="k">SET</span> <span class="n">export_query</span> <span class="o">=</span> <span class="n">FORMAT</span><span class="p">(</span><span class="nv">"</span><span class="se">""</span><span class="nv">
+      INSERT INTO `project.privacy.data_export_requests` (
+        request_id,
+        table_name,
+        exported_data,
+        export_timestamp
+      )
+      SELECT 
+        '%s' as request_id,
+        '%s' as table_name,
+        TO_JSON_STRING(STRUCT(*)) as exported_data,
+        CURRENT_TIMESTAMP() as export_timestamp
+      FROM `%s`
+      WHERE user_id = '%s' OR email = '%s'
+    </span><span class="se">""</span><span class="nv">"</span><span class="p">,</span> <span class="n">request_id</span><span class="p">,</span> <span class="k">table_name</span><span class="p">,</span> <span class="k">table_name</span><span class="p">,</span> <span class="n">user_identifier</span><span class="p">,</span> <span class="n">user_identifier</span><span class="p">);</span>
+    
+    <span class="k">EXECUTE</span> <span class="k">IMMEDIATE</span> <span class="n">export_query</span><span class="p">;</span>
+  <span class="k">END</span> <span class="k">FOR</span><span class="p">;</span>
+<span class="k">END</span><span class="p">;</span>
+
+<span class="c1">-- 삭제 권리 (Right to Erasure)</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">PROCEDURE</span> <span class="nv">`project.privacy.delete_user_data`</span><span class="p">(</span>
+  <span class="n">user_identifier</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">deletion_reason</span> <span class="n">STRING</span>
+<span class="p">)</span>
+<span class="k">BEGIN</span>
+  <span class="k">DECLARE</span> <span class="n">deletion_log</span> <span class="n">STRING</span><span class="p">;</span>
+  
+  <span class="c1">-- 삭제 로그 기록</span>
+  <span class="k">INSERT</span> <span class="k">INTO</span> <span class="nv">`project.privacy.deletion_log`</span> <span class="p">(</span>
+    <span class="n">deletion_timestamp</span><span class="p">,</span>
+    <span class="n">user_identifier</span><span class="p">,</span>
+    <span class="n">reason</span><span class="p">,</span>
+    <span class="n">status</span>
+  <span class="p">)</span> <span class="k">VALUES</span> <span class="p">(</span>
+    <span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span>
+    <span class="n">user_identifier</span><span class="p">,</span>
+    <span class="n">deletion_reason</span><span class="p">,</span>
+    <span class="s1">'INITIATED'</span>
+  <span class="p">);</span>
+  
+  <span class="c1">-- 개인정보 포함 테이블에서 데이터 삭제</span>
+  <span class="k">DELETE</span> <span class="k">FROM</span> <span class="nv">`project.data.customers`</span> 
+  <span class="k">WHERE</span> <span class="n">customer_id</span> <span class="o">=</span> <span class="n">user_identifier</span> <span class="k">OR</span> <span class="n">email</span> <span class="o">=</span> <span class="n">user_identifier</span><span class="p">;</span>
+  
+  <span class="k">DELETE</span> <span class="k">FROM</span> <span class="nv">`project.data.orders`</span> 
+  <span class="k">WHERE</span> <span class="n">customer_id</span> <span class="o">=</span> <span class="n">user_identifier</span><span class="p">;</span>
+  
+  <span class="k">DELETE</span> <span class="k">FROM</span> <span class="nv">`project.data.user_events`</span> 
+  <span class="k">WHERE</span> <span class="n">user_id</span> <span class="o">=</span> <span class="n">user_identifier</span><span class="p">;</span>
+  
+  <span class="c1">-- 익명화 처리 (완전 삭제가 어려운 경우)</span>
+  <span class="k">UPDATE</span> <span class="nv">`project.analytics.user_behavior`</span>
+  <span class="k">SET</span> 
+    <span class="n">user_id</span> <span class="o">=</span> <span class="n">CONCAT</span><span class="p">(</span><span class="s1">'ANONYMIZED_'</span><span class="p">,</span> <span class="n">GENERATE_UUID</span><span class="p">()),</span>
+    <span class="n">email</span> <span class="o">=</span> <span class="k">NULL</span><span class="p">,</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s1">'ANONYMIZED_USER'</span>
+  <span class="k">WHERE</span> <span class="n">user_id</span> <span class="o">=</span> <span class="n">user_identifier</span><span class="p">;</span>
+  
+  <span class="c1">-- 완료 로그 업데이트</span>
+  <span class="k">UPDATE</span> <span class="nv">`project.privacy.deletion_log`</span>
+  <span class="k">SET</span> <span class="n">status</span> <span class="o">=</span> <span class="s1">'COMPLETED'</span>
+  <span class="k">WHERE</span> <span class="n">user_identifier</span> <span class="o">=</span> <span class="n">user_identifier</span>
+    <span class="k">AND</span> <span class="n">status</span> <span class="o">=</span> <span class="s1">'INITIATED'</span><span class="p">;</span>
+<span class="k">END</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="93-데이터-익명화-및-가명처리">9.3 데이터 익명화 및 가명처리</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- k-익명성을 보장하는 데이터 익명화</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">FUNCTION</span> <span class="nv">`project.privacy.k_anonymize`</span><span class="p">(</span>
+  <span class="n">age</span> <span class="n">INT64</span><span class="p">,</span>
+  <span class="n">zip_code</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">k_value</span> <span class="n">INT64</span>
+<span class="p">)</span>
+<span class="k">RETURNS</span> <span class="n">STRUCT</span><span class="o">&lt;</span><span class="n">age_group</span> <span class="n">STRING</span><span class="p">,</span> <span class="n">zip_prefix</span> <span class="n">STRING</span><span class="o">&gt;</span>
+<span class="k">LANGUAGE</span> <span class="k">SQL</span>
+<span class="k">AS</span> <span class="p">(</span>
+  <span class="c1">-- 연령대 그룹화 (k=5 기준)</span>
+  <span class="n">STRUCT</span><span class="p">(</span>
+    <span class="k">CASE</span> 
+      <span class="k">WHEN</span> <span class="n">age</span> <span class="o">&lt;</span> <span class="mi">18</span> <span class="k">THEN</span> <span class="s1">'UNDER_18'</span>
+      <span class="k">WHEN</span> <span class="n">age</span> <span class="k">BETWEEN</span> <span class="mi">18</span> <span class="k">AND</span> <span class="mi">25</span> <span class="k">THEN</span> <span class="s1">'18-25'</span>
+      <span class="k">WHEN</span> <span class="n">age</span> <span class="k">BETWEEN</span> <span class="mi">26</span> <span class="k">AND</span> <span class="mi">35</span> <span class="k">THEN</span> <span class="s1">'26-35'</span>
+      <span class="k">WHEN</span> <span class="n">age</span> <span class="k">BETWEEN</span> <span class="mi">36</span> <span class="k">AND</span> <span class="mi">45</span> <span class="k">THEN</span> <span class="s1">'36-45'</span>
+      <span class="k">WHEN</span> <span class="n">age</span> <span class="k">BETWEEN</span> <span class="mi">46</span> <span class="k">AND</span> <span class="mi">55</span> <span class="k">THEN</span> <span class="s1">'46-55'</span>
+      <span class="k">WHEN</span> <span class="n">age</span> <span class="k">BETWEEN</span> <span class="mi">56</span> <span class="k">AND</span> <span class="mi">65</span> <span class="k">THEN</span> <span class="s1">'56-65'</span>
+      <span class="k">ELSE</span> <span class="s1">'OVER_65'</span>
+    <span class="k">END</span> <span class="k">as</span> <span class="n">age_group</span><span class="p">,</span>
+    <span class="c1">-- 우편번호 앞 3자리만 사용</span>
+    <span class="n">SUBSTR</span><span class="p">(</span><span class="n">zip_code</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="k">as</span> <span class="n">zip_prefix</span>
+  <span class="p">)</span>
+<span class="p">);</span>
+
+<span class="c1">-- 차등 프라이버시 적용 함수</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">FUNCTION</span> <span class="nv">`project.privacy.add_noise`</span><span class="p">(</span>
+  <span class="n">value</span> <span class="n">FLOAT64</span><span class="p">,</span>
+  <span class="n">epsilon</span> <span class="n">FLOAT64</span><span class="p">,</span>
+  <span class="n">sensitivity</span> <span class="n">FLOAT64</span>
+<span class="p">)</span>
+<span class="k">RETURNS</span> <span class="n">FLOAT64</span>
+<span class="k">LANGUAGE</span> <span class="k">SQL</span>
+<span class="k">AS</span> <span class="p">(</span>
+  <span class="c1">-- 라플라스 분포를 근사한 노이즈 추가</span>
+  <span class="n">value</span> <span class="o">+</span> <span class="p">(</span><span class="n">sensitivity</span> <span class="o">/</span> <span class="n">epsilon</span><span class="p">)</span> <span class="o">*</span> 
+  <span class="p">(</span><span class="n">RAND</span><span class="p">()</span> <span class="o">-</span> <span class="n">RAND</span><span class="p">())</span>  <span class="c1">-- 간단한 노이즈 (실제로는 더 정교한 구현 필요)</span>
+<span class="p">);</span>
+
+<span class="c1">-- 익명화된 분석용 뷰</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">VIEW</span> <span class="nv">`project.analytics.anonymized_user_stats`</span> <span class="k">AS</span>
+<span class="k">SELECT</span> 
+  <span class="n">anonymized</span><span class="p">.</span><span class="n">age_group</span><span class="p">,</span>
+  <span class="n">anonymized</span><span class="p">.</span><span class="n">zip_prefix</span><span class="p">,</span>
+  <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="k">as</span> <span class="n">user_count</span><span class="p">,</span>
+  <span class="nv">`project.privacy.add_noise`</span><span class="p">(</span><span class="k">AVG</span><span class="p">(</span><span class="n">total_spent</span><span class="p">),</span> <span class="mi">0</span><span class="p">.</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span> <span class="k">as</span> <span class="n">avg_spent_noisy</span><span class="p">,</span>
+  <span class="nv">`project.privacy.add_noise`</span><span class="p">(</span><span class="k">SUM</span><span class="p">(</span><span class="n">total_spent</span><span class="p">),</span> <span class="mi">0</span><span class="p">.</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span> <span class="k">as</span> <span class="n">total_spent_noisy</span>
+<span class="k">FROM</span> <span class="p">(</span>
+  <span class="k">SELECT</span> 
+    <span class="n">user_id</span><span class="p">,</span>
+    <span class="nv">`project.privacy.k_anonymize`</span><span class="p">(</span><span class="n">age</span><span class="p">,</span> <span class="n">zip_code</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span> <span class="k">as</span> <span class="n">anonymized</span><span class="p">,</span>
+    <span class="n">total_spent</span>
+  <span class="k">FROM</span> <span class="nv">`project.data.customers`</span>
+<span class="p">)</span> 
+<span class="k">GROUP</span> <span class="k">BY</span> <span class="n">anonymized</span><span class="p">.</span><span class="n">age_group</span><span class="p">,</span> <span class="n">anonymized</span><span class="p">.</span><span class="n">zip_prefix</span>
+<span class="k">HAVING</span> <span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">5</span><span class="p">;</span>  <span class="c1">-- k-익명성 보장</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="10-보안-모범-사례">10. 보안 모범 사례</h2>
+
+<h3 id="101-최소-권한-원칙">10.1 최소 권한 원칙</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 역할별 최소 권한 매트릭스</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="nv">`project.security.role_permissions`</span> <span class="p">(</span>
+  <span class="n">role_name</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">resource_type</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">permissions</span> <span class="n">ARRAY</span><span class="o">&lt;</span><span class="n">STRING</span><span class="o">&gt;</span><span class="p">,</span>
+  <span class="n">restrictions</span> <span class="n">ARRAY</span><span class="o">&lt;</span><span class="n">STRING</span><span class="o">&gt;</span>
+<span class="p">);</span>
+
+<span class="k">INSERT</span> <span class="k">INTO</span> <span class="nv">`project.security.role_permissions`</span> <span class="k">VALUES</span>
+<span class="p">(</span><span class="s1">'data_analyst'</span><span class="p">,</span> <span class="s1">'dataset'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'bigquery.tables.getData'</span><span class="p">,</span> <span class="s1">'bigquery.jobs.create'</span><span class="p">],</span> <span class="p">[</span><span class="s1">'no_export'</span><span class="p">,</span> <span class="s1">'view_only'</span><span class="p">]),</span>
+<span class="p">(</span><span class="s1">'data_scientist'</span><span class="p">,</span> <span class="s1">'dataset'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'bigquery.tables.getData'</span><span class="p">,</span> <span class="s1">'bigquery.tables.create'</span><span class="p">,</span> <span class="s1">'bigquery.jobs.create'</span><span class="p">],</span> <span class="p">[</span><span class="s1">'temp_tables_only'</span><span class="p">]),</span>
+<span class="p">(</span><span class="s1">'data_engineer'</span><span class="p">,</span> <span class="s1">'dataset'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'bigquery.tables.*'</span><span class="p">,</span> <span class="s1">'bigquery.datasets.create'</span><span class="p">],</span> <span class="p">[</span><span class="s1">'no_sensitive_data'</span><span class="p">]),</span>
+<span class="p">(</span><span class="s1">'business_user'</span><span class="p">,</span> <span class="s1">'view'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'bigquery.tables.getData'</span><span class="p">],</span> <span class="p">[</span><span class="s1">'predefined_views_only'</span><span class="p">]);</span>
+
+<span class="c1">-- 권한 검증 함수</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">FUNCTION</span> <span class="nv">`project.security.check_permission`</span><span class="p">(</span>
+  <span class="n">user_role</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">resource_type</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">requested_permission</span> <span class="n">STRING</span>
+<span class="p">)</span>
+<span class="k">RETURNS</span> <span class="nb">BOOL</span>
+<span class="k">LANGUAGE</span> <span class="k">SQL</span>
+<span class="k">AS</span> <span class="p">(</span>
+  <span class="n">requested_permission</span> <span class="k">IN</span> <span class="p">(</span>
+    <span class="k">SELECT</span> <span class="n">permission</span>
+    <span class="k">FROM</span> <span class="nv">`project.security.role_permissions`</span><span class="p">,</span>
+    <span class="k">UNNEST</span><span class="p">(</span><span class="n">permissions</span><span class="p">)</span> <span class="k">as</span> <span class="n">permission</span>
+    <span class="k">WHERE</span> <span class="n">role_name</span> <span class="o">=</span> <span class="n">user_role</span> 
+      <span class="k">AND</span> <span class="n">resource_type</span> <span class="o">=</span> <span class="n">resource_type</span>
+  <span class="p">)</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="102-정기-보안-감사">10.2 정기 보안 감사</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 정기 보안 감사 리포트</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">PROCEDURE</span> <span class="nv">`project.security.generate_audit_report`</span><span class="p">()</span>
+<span class="k">BEGIN</span>
+  <span class="c1">-- 1. 권한 분석</span>
+  <span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="nv">`project.security.audit_permissions`</span> <span class="k">AS</span>
+  <span class="k">SELECT</span> 
+    <span class="n">member</span><span class="p">,</span>
+    <span class="k">role</span><span class="p">,</span>
+    <span class="n">resource</span><span class="p">,</span>
+    <span class="k">CURRENT_TIMESTAMP</span><span class="p">()</span> <span class="k">as</span> <span class="n">audit_timestamp</span>
+  <span class="k">FROM</span> <span class="p">(</span>
+    <span class="c1">-- BigQuery IAM 권한 추출 (실제로는 API 호출 필요)</span>
+    <span class="k">SELECT</span> <span class="s1">'user:analyst@company.com'</span> <span class="k">as</span> <span class="n">member</span><span class="p">,</span> <span class="s1">'roles/bigquery.dataViewer'</span> <span class="k">as</span> <span class="k">role</span><span class="p">,</span> <span class="s1">'project:dataset'</span> <span class="k">as</span> <span class="n">resource</span>
+  <span class="p">);</span>
+  
+  <span class="c1">-- 2. 미사용 권한 식별</span>
+  <span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="nv">`project.security.unused_permissions`</span> <span class="k">AS</span>
+  <span class="k">SELECT</span> 
+    <span class="n">p</span><span class="p">.</span><span class="n">member</span><span class="p">,</span>
+    <span class="n">p</span><span class="p">.</span><span class="k">role</span><span class="p">,</span>
+    <span class="n">p</span><span class="p">.</span><span class="n">resource</span><span class="p">,</span>
+    <span class="n">TIMESTAMP_DIFF</span><span class="p">(</span><span class="k">CURRENT_TIMESTAMP</span><span class="p">(),</span> <span class="k">MAX</span><span class="p">(</span><span class="n">l</span><span class="p">.</span><span class="n">event_time</span><span class="p">),</span> <span class="k">DAY</span><span class="p">)</span> <span class="k">as</span> <span class="n">days_since_last_use</span>
+  <span class="k">FROM</span> <span class="nv">`project.security.audit_permissions`</span> <span class="n">p</span>
+  <span class="k">LEFT</span> <span class="k">JOIN</span> <span class="nv">`project.security.access_logs`</span> <span class="n">l</span> <span class="k">ON</span> <span class="n">p</span><span class="p">.</span><span class="n">member</span> <span class="o">=</span> <span class="n">l</span><span class="p">.</span><span class="n">user_email</span>
+  <span class="k">GROUP</span> <span class="k">BY</span> <span class="n">p</span><span class="p">.</span><span class="n">member</span><span class="p">,</span> <span class="n">p</span><span class="p">.</span><span class="k">role</span><span class="p">,</span> <span class="n">p</span><span class="p">.</span><span class="n">resource</span>
+  <span class="k">HAVING</span> <span class="n">days_since_last_use</span> <span class="o">&gt;</span> <span class="mi">90</span> <span class="k">OR</span> <span class="n">days_since_last_use</span> <span class="k">IS</span> <span class="k">NULL</span><span class="p">;</span>
+  
+  <span class="c1">-- 3. 권한 승급 검토</span>
+  <span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">TABLE</span> <span class="nv">`project.security.privilege_escalation`</span> <span class="k">AS</span>
+  <span class="k">SELECT</span> 
+    <span class="n">user_email</span><span class="p">,</span>
+    <span class="n">old_role</span><span class="p">,</span>
+    <span class="n">new_role</span><span class="p">,</span>
+    <span class="n">change_timestamp</span><span class="p">,</span>
+    <span class="n">approver</span>
+  <span class="k">FROM</span> <span class="nv">`project.security.role_changes`</span>
+  <span class="k">WHERE</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">change_timestamp</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">DATE_SUB</span><span class="p">(</span><span class="k">CURRENT_DATE</span><span class="p">(),</span> <span class="n">INTERVAL</span> <span class="mi">30</span> <span class="k">DAY</span><span class="p">)</span>
+    <span class="k">AND</span> <span class="n">new_role</span> <span class="k">IN</span> <span class="p">(</span><span class="s1">'roles/bigquery.admin'</span><span class="p">,</span> <span class="s1">'roles/owner'</span><span class="p">,</span> <span class="s1">'roles/editor'</span><span class="p">);</span>
+<span class="k">END</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h3 id="103-보안-자동화">10.3 보안 자동화</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 자동 보안 정책 적용</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">PROCEDURE</span> <span class="nv">`project.security.auto_security_enforcement`</span><span class="p">()</span>
+<span class="k">BEGIN</span>
+  <span class="c1">-- 1. 새 테이블에 기본 보안 정책 적용</span>
+  <span class="k">FOR</span> <span class="n">record</span> <span class="k">IN</span> <span class="p">(</span>
+    <span class="k">SELECT</span> <span class="n">table_schema</span><span class="p">,</span> <span class="k">table_name</span><span class="p">,</span> <span class="n">creation_time</span>
+    <span class="k">FROM</span> <span class="nv">`project.INFORMATION_SCHEMA.TABLES`</span>
+    <span class="k">WHERE</span> <span class="nb">DATE</span><span class="p">(</span><span class="n">creation_time</span><span class="p">)</span> <span class="o">=</span> <span class="k">CURRENT_DATE</span><span class="p">()</span>
+      <span class="k">AND</span> <span class="n">table_type</span> <span class="o">=</span> <span class="s1">'BASE TABLE'</span>
+      <span class="k">AND</span> <span class="n">table_schema</span> <span class="k">NOT</span> <span class="k">LIKE</span> <span class="s1">'%temp%'</span>
+  <span class="p">)</span>
+  <span class="k">DO</span>
+    <span class="c1">-- PII 가능성이 있는 컬럼 확인</span>
+    <span class="n">IF</span> <span class="k">EXISTS</span> <span class="p">(</span>
+      <span class="k">SELECT</span> <span class="mi">1</span> <span class="k">FROM</span> <span class="nv">`project.INFORMATION_SCHEMA.COLUMNS`</span>
+      <span class="k">WHERE</span> <span class="n">table_schema</span> <span class="o">=</span> <span class="n">record</span><span class="p">.</span><span class="n">table_schema</span> 
+        <span class="k">AND</span> <span class="k">table_name</span> <span class="o">=</span> <span class="n">record</span><span class="p">.</span><span class="k">table_name</span>
+        <span class="k">AND</span> <span class="p">(</span><span class="k">column_name</span> <span class="k">LIKE</span> <span class="s1">'%email%'</span> 
+             <span class="k">OR</span> <span class="k">column_name</span> <span class="k">LIKE</span> <span class="s1">'%phone%'</span>
+             <span class="k">OR</span> <span class="k">column_name</span> <span class="k">LIKE</span> <span class="s1">'%ssn%'</span><span class="p">)</span>
+    <span class="p">)</span> <span class="k">THEN</span>
+      <span class="c1">-- 자동으로 제한적 접근 권한 설정</span>
+      <span class="k">EXECUTE</span> <span class="k">IMMEDIATE</span> <span class="n">FORMAT</span><span class="p">(</span>
+        <span class="nv">"GRANT `roles/bigquery.dataViewer` ON TABLE `%s.%s` TO 'group:data-governance@company.com'"</span><span class="p">,</span>
+        <span class="n">record</span><span class="p">.</span><span class="n">table_schema</span><span class="p">,</span> <span class="n">record</span><span class="p">.</span><span class="k">table_name</span>
+      <span class="p">);</span>
+    <span class="k">END</span> <span class="n">IF</span><span class="p">;</span>
+  <span class="k">END</span> <span class="k">FOR</span><span class="p">;</span>
+  
+  <span class="c1">-- 2. 기본 행 레벨 보안 정책 적용</span>
+  <span class="c1">-- 3. 데이터 분류 태그 자동 적용</span>
+  <span class="c1">-- 4. 보존 정책 자동 설정</span>
+<span class="k">END</span><span class="p">;</span>
+
+<span class="c1">-- 일일 보안 체크 스케줄링</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="n">EVENT</span> <span class="nv">`project.security.daily_security_check`</span>
+<span class="k">ON</span> <span class="n">SCHEDULE</span> <span class="k">EVERY</span> <span class="mi">1</span> <span class="k">DAY</span>
+<span class="k">DO</span>
+  <span class="k">CALL</span> <span class="nv">`project.security.auto_security_enforcement`</span><span class="p">();</span>
+</code></pre></div></div>
+
+<h3 id="104-사고-대응-절차">10.4 사고 대응 절차</h3>
+
+<div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">-- 보안 사고 대응 플레이북</span>
+<span class="k">CREATE</span> <span class="k">OR</span> <span class="k">REPLACE</span> <span class="k">PROCEDURE</span> <span class="nv">`project.security.incident_response`</span><span class="p">(</span>
+  <span class="n">incident_type</span> <span class="n">STRING</span><span class="p">,</span>
+  <span class="n">affected_resources</span> <span class="n">ARRAY</span><span class="o">&lt;</span><span class="n">STRING</span><span class="o">&gt;</span><span class="p">,</span>
+  <span class="n">severity_level</span> <span class="n">STRING</span>
+<span class="p">)</span>
+<span class="k">BEGIN</span>
+  <span class="k">DECLARE</span> <span class="n">incident_id</span> <span class="n">STRING</span> <span class="k">DEFAULT</span> <span class="n">GENERATE_UUID</span><span class="p">();</span>
+  
+  <span class="c1">-- 1. 사고 기록</span>
+  <span class="k">INSERT</span> <span class="k">INTO</span> <span class="nv">`project.security.incidents`</span> <span class="p">(</span>
+    <span class="n">incident_id</span><span class="p">,</span>
+    <span class="n">incident_type</span><span class="p">,</span>
+    <span class="n">affected_resources</span><span class="p">,</span>
+    <span class="n">severity_level</span><span class="p">,</span>
+    <span class="n">status</span><span class="p">,</span>
+    <span class="n">created_at</span>
+  <span class="p">)</span> <span class="k">VALUES</span> <span class="p">(</span>
+    <span class="n">incident_id</span><span class="p">,</span>
+    <span class="n">incident_type</span><span class="p">,</span>
+    <span class="n">affected_resources</span><span class="p">,</span>
+    <span class="n">severity_level</span><span class="p">,</span>
+    <span class="s1">'ACTIVE'</span><span class="p">,</span>
+    <span class="k">CURRENT_TIMESTAMP</span><span class="p">()</span>
+  <span class="p">);</span>
+  
+  <span class="c1">-- 2. 자동 격리 조치</span>
+  <span class="n">IF</span> <span class="n">severity_level</span> <span class="o">=</span> <span class="s1">'CRITICAL'</span> <span class="k">THEN</span>
+    <span class="c1">-- 영향받은 리소스에 대한 접근 차단</span>
+    <span class="k">FOR</span> <span class="n">resource</span> <span class="k">IN</span> <span class="k">UNNEST</span><span class="p">(</span><span class="n">affected_resources</span><span class="p">)</span> <span class="k">DO</span>
+      <span class="k">CALL</span> <span class="nv">`project.security.block_resource_access`</span><span class="p">(</span><span class="n">resource</span><span class="p">);</span>
+    <span class="k">END</span> <span class="k">FOR</span><span class="p">;</span>
+  <span class="k">END</span> <span class="n">IF</span><span class="p">;</span>
+  
+  <span class="c1">-- 3. 알림 발송</span>
+  <span class="k">CALL</span> <span class="nv">`project.notifications.send_incident_alert`</span><span class="p">(</span>
+    <span class="n">incident_id</span><span class="p">,</span>
+    <span class="n">incident_type</span><span class="p">,</span>
+    <span class="n">severity_level</span>
+  <span class="p">);</span>
+  
+  <span class="c1">-- 4. 포렌식 데이터 수집</span>
+  <span class="k">CALL</span> <span class="nv">`project.security.collect_forensic_data`</span><span class="p">(</span>
+    <span class="n">incident_id</span><span class="p">,</span>
+    <span class="n">affected_resources</span>
+  <span class="p">);</span>
+<span class="k">END</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr />
+
+<p>BigQuery의 다층적 보안 기능을 적절히 활용하면 데이터의 기밀성, 무결성, 가용성을 보장하면서도 필요한 사용자들이 효율적으로 데이터를 활용할 수 있는 환경을 구축할 수 있습니다. 지속적인 보안 모니터링과 정책 업데이트를 통해 진화하는 보안 위협에 대응하는 것이 중요합니다.</p>
+
+
+  
+</section>
+
+
+  <div class="chapter-pager">
+
+    
+      
+      <a
+        href="/bigquery-workbook/chapters/070-operations/000-index.html"
+        class="chapter-next "
+        aria-label="Next page: Operations"
+        data-level="1.1"
+        data-path="/bigquery-workbook/chapters/070-operations/000-index.html">
+        <div class="pager-arrow">
+          <i class="fa fa-arrow-right"></i>
+        </div>
+        <div class="pager-labels">
+          <div class="part">
+            Next:
+            
+              Part 7.
+            
+          </div>
+          <div class="chapter-label">
+            Operations
+          </div>
+        </div>
+      </a>
+    
+
+    
+      
+      <a
+        href="/bigquery-workbook/chapters/060-governance/010-data-governance.html"
+        class="chapter-prev "
+        aria-label="Previous page: 데이터 거버넌스"
+        data-level="1.1"
+        data-path="/bigquery-workbook/chapters/060-governance/010-data-governance.html">
+        <div class="pager-arrow">
+          <i class="fa fa-arrow-left"></i>
+        </div>
+        <div class="pager-labels">
+          <div class="part">
+            Previous:
+            
+              
+                Governance
+                &#8250;
+              
+              Chapter 20.
+            
+          </div>
+          <div class="chapter-label">
+            데이터 거버넌스
+          </div>
+        </div>
+      </a>
+    
+
+    <div style="clear: both;"></div>
+  </div>
+  <!-- .chapter-pager -->
+
+
+
+              
+
+            </div>
+            <!-- .page-inner -->
+          </div>
+          <!-- .page-wrapper -->
+        </div>
+        <!-- .body-inner -->
+        <div class="page-footer">
+          <div class="google-colors">
+  <span class="blue"></span>
+  <span class="red"></span>
+  <span class="yellow"></span>
+  <span class="green"></span>
+</div>
+
+
+          <div class="bottom-nav">
+            <a href="/bigquery-workbook/index.html" class="book-title">BigQuery Workbook</a>
+            <span class="copyright">&copy; 2026 Seonghak Hong</span>
+          </div>
+
+          
+            <div class="copyright">
+              
+              
+              
+              &copy;
+              
+                
+                -
+              2026
+              Seonghak Hong
+              
+            </div>
+          
+
+        </div>
+        <!-- .chapter-footer -->
+
+      </div>
+      <!-- .book-body -->
+    </div>
+    <!-- .book --><!--
+<script src="/bigquery-workbook/assets/chapterbook/require.js"></script>
+<script src="/bigquery-workbook/assets/chapterbook/jquery-3.6.0.min.js"></script>
+-->
+
+<script src="/bigquery-workbook/assets/gitbook/gitbook.js"></script>
+<script src="/bigquery-workbook/assets/gitbook/theme.js"></script>
+
+<script src="/bigquery-workbook/assets/chapterbook/chapterbook.js"></script>
+
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-fontsettings/fontsettings.js"></script>
+
+<!--
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-sharing/buttons.js"></script>
+-->
+
+<!-- <script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
+<script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
+<script src="../gitbook/gitbook-plugin-search/search.js"></script> -->
+
+<!-- // JG
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/jquery.mark.min.js"></script>
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-search-pro/search.js"></script>
+-->
+<script src="/bigquery-workbook/assets/gitbook/gitbook-plugin-back-to-top-button/plugin.js"></script>
+
+<!--
+<script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+-->
+
+
+<script>
+      // var gitbook = gitbook || [];
+      gitbook.push(function() {
+        gitbook.page.hasChanged({
+  "page": {
+    "title": "Introduction",
+    "level": "1.1",
+    "depth": 1,
+    "dir": "ltr"
+  },
+
+  "config": {
+   "plugins": ["fontsettings"],
+    "styles": {
+      "ebook": "styles/ebook.css",
+      "epub": "styles/epub.css",
+      "mobi": "styles/mobi.css",
+      "pdf": "styles/pdf.css",
+      "print": "styles/print.css",
+      "website": "styles/website.css"
+    },
+    "pluginsConfig": {
+      "fontsettings": {
+        "family": "sans",
+        "size": 0,
+        "theme": "white"
+      },
+      "theme-default": {
+        "showLevel": false,
+        "styles": {
+          "ebook": "styles/ebook.css",
+          "epub": "styles/epub.css",
+          "mobi": "styles/mobi.css",
+          "pdf": "styles/pdf.css",
+          "print": "styles/print.css",
+          "website": "styles/website.css"
+        }
+      }
+    },
+    "theme": "default",
+    "author": "",
+    "pdf": {
+      "pageNumbers": true,
+      "fontSize": 12,
+      "fontFamily": "Arial",
+      "paperSize": "a4",
+      "chapterMark": "pagebreak",
+      "pageBreaksBefore": "/",
+      "margin": {
+        "right": 62,
+        "left": 62,
+        "top": 56,
+        "bottom": 56
+      }
+    },
+    "structure": {
+      "langs": "LANGS.md",
+      "readme": "README.md",
+    },
+    "variables": {},
+    "title": "BigQuery Workbook",
+    "language": "en",
+    "gitbook": "*"
+  },
+  "file": {
+    "path": "_chapters/060-governance/020-security.md",
+    "mtime": "2026-01-21 20:14:15 +0900",
+    "type": "markdown"
+  },
+  "gitbook": {
+    "version": "",
+    "time": "2026-01-21 20:14:15 +0900"
+  },
+  "basePath": "/bigquery-workbook",
+  "book": {
+    "language": ""
+  }
+}
+);
+      });
+    </script>
+  </body>
+</html>
